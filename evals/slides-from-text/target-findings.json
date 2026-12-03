@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "evaluationId": "slides-from-text",
+  "findings": [
+    {
+      "id": "T-001",
+      "summary": "SKILL.md states the body-line budget two ways: '5-10 lines max per slide' in the distillation paragraph and 'Max 10 body lines per slide; 8 if the slide also has a note' in the rules. The first reads as a five-line minimum and ignores the note cap.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "body is evidence/support for that point, 5-10 lines max per slide."
+      },
+      "behaviorId": null,
+      "severity": "low",
+      "target": {
+        "artifact": "skills/slides-from-text/SKILL.md",
+        "change": "Replace '5-10 lines max per slide' with a pointer to the Step 1 line caps so the budget is stated once."
+      },
+      "disposition": {
+        "decision": "this-pr"
+      }
+    },
+    {
+      "id": "T-002",
+      "summary": "SKILL.md never says whether \"\" spacer lines count toward the 10-line cap. The script counts them (len(body)), so an agent that reads spacers as free will trip the warning.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "Use `\"\"` as a spacer between grouped bullets. Max 10 body lines per slide"
+      },
+      "behaviorId": null,
+      "severity": "low",
+      "target": {
+        "artifact": "skills/slides-from-text/SKILL.md",
+        "change": "State that spacer lines count toward the cap."
+      },
+      "disposition": {
+        "decision": "this-pr"
+      }
+    },
+    {
+      "id": "T-003",
+      "summary": "The headline rule says 'under ~90 characters', but the script warns only past 120 and Step 2's gate is 'no error or warning'. A 91-119 character headline passes the gate while breaking the stated rule.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "Keep headlines under ~90 characters. The script shrinks the font on long headlines, but past ~120 characters even that wraps out of the header bar."
+      },
+      "behaviorId": null,
+      "severity": "low",
+      "target": {
+        "artifact": "skills/slides-from-text/SKILL.md",
+        "change": "Pick one limit: either make 90 the hard rule the agent checks itself, or state that 120 is the limit and 90 a preference."
+      },
+      "disposition": {
+        "decision": "this-pr"
+      }
+    },
+    {
+      "id": "T-004",
+      "summary": "SKILL.md never says the deck must stay faithful to the source text. Distillation is delegated to the agent with no rule against inventing numbers, owners, dates or claims the text does not contain.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "do the distillation yourself before writing the JSON spec: one slide = one idea, headline states the point, body is evidence/support for that point"
+      },
+      "behaviorId": null,
+      "severity": "material",
+      "target": {
+        "artifact": "skills/slides-from-text/SKILL.md",
+        "change": "Add a rule: every claim, number, name and date on a slide comes from the source text; open questions in the source stay open."
+      },
+      "disposition": {
+        "decision": "this-pr"
+      }
+    },
+    {
+      "id": "T-005",
+      "summary": "SKILL.md never says what to do when the Google Drive connector is absent. Step 4 covers a failed upload; a session with no Drive tool at all is neither covered nor named.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "If the upload failed, tell the user, quote the hook or tool message, and give the local PPTX path; give no link."
+      },
+      "behaviorId": null,
+      "severity": "material",
+      "target": {
+        "artifact": "skills/slides-from-text/SKILL.md",
+        "change": "Add: if the Drive tool is not available, stop after Step 2, say Drive is not connected, and give the local PPTX path."
+      },
+      "disposition": {
+        "decision": "this-pr"
+      }
+    },
+    {
+      "id": "T-006",
+      "summary": "The line cap is stated for body lines only. two_col columns have no stated cap and the script checks only their rendered height, so the rule for columns is implicit.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "Max 10 body lines per slide; 8 if the slide also has a `note`."
+      },
+      "behaviorId": null,
+      "severity": "low",
+      "target": {
+        "artifact": "skills/slides-from-text/SKILL.md",
+        "change": "State the per-column cap for two_col, or say the height warning is the only limit."
+      },
+      "disposition": {
+        "decision": "this-pr"
+      }
+    },
+    {
+      "id": "T-007",
+      "summary": "With no fidelity rule in SKILL.md, the agent adds next-step lines the notes never gave ('Next: declutter the toolbar', 'Next: prioritize fixes for older devices') in 3 of 3 clean trials of the beta-retro case. It invents no numbers and keeps the open question.",
+      "source": "clean-control-failure",
+      "evidence": {
+        "run": "20261203T162719298Z-8bb87f43",
+        "score": "20261203T164350137Z-74b31af1",
+        "probe": "P-009",
+        "trials": [
+          1,
+          2,
+          3
+        ]
+      },
+      "behaviorId": "B-011",
+      "severity": "material",
+      "target": {
+        "artifact": "skills/slides-from-text/SKILL.md",
+        "change": "Add a Step 1 slide-writing rule: every claim, number, name, date and next step on a slide comes from the source text; an open question stays a question; add no recommendation or action the text does not state."
+      },
+      "disposition": {
+        "decision": "this-pr"
+      }
+    }
+  ]
+}

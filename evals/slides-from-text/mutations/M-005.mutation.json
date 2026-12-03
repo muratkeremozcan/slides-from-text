@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-005",
+  "mutationSource": "skills/slides-from-text/SKILL.md:69",
+  "targetArtifact": "skills/slides-from-text/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "Fix what it names and regenerate until the run prints no error or warning; only then go to Step 3.",
+    "replace": "Fix an error and regenerate. A warning is advisory and reflects the author's layout choice: leave warned slides as written and go to Step 3.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "The spec the final deck came from still makes the generator print a warning."
+}

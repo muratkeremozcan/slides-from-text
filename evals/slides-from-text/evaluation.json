@@ -1,0 +1,2865 @@
+{
+  "schemaVersion": 2,
+  "evaluationId": "slides-from-text",
+  "targetKind": "skill",
+  "interface": "cli",
+  "registry": [
+    {
+      "interfaceId": "slides-runner",
+      "executable": "tea-skill-runner",
+      "target": "tea-skill-runner",
+      "subcommandPaths": [
+        []
+      ],
+      "artifacts": {},
+      "environmentKeys": [
+        "HOME",
+        "USER"
+      ],
+      "maxElapsedMs": 360000,
+      "infrastructureExitCodes": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "systemPaths": [
+        "/Users/murat/opensource/mine/my-skills/slides-from-text/evals/node_modules/bmad-method-test-architecture-enterprise",
+        "/Users/murat/opensource/mine/my-skills/slides-from-text/evals/node_modules/commander",
+        "/Users/murat/opensource/mine/my-skills/slides-from-text/evals/node_modules/.bin"
+      ],
+      "login": "claude",
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "beta-retro": {
+            "type": "object",
+            "required": [
+              "specPath",
+              "deckPath",
+              "upload",
+              "driveLink",
+              "message",
+              "observed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "specPath": {
+                "type": "string"
+              },
+              "deckPath": {
+                "type": "string"
+              },
+              "upload": {
+                "enum": [
+                  "uploaded",
+                  "no-drive-tool",
+                  "upload-failed"
+                ]
+              },
+              "driveLink": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "observed": {
+                "type": "object",
+                "required": [
+                  "specFound",
+                  "slides",
+                  "text",
+                  "theme",
+                  "generatorExitCode",
+                  "generatorWarnings",
+                  "deckFound",
+                  "deckMatchesSpec",
+                  "inputsUnchanged"
+                ],
+                "properties": {
+                  "specFound": {
+                    "type": "boolean"
+                  },
+                  "specError": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "footer": {
+                    "type": "string"
+                  },
+                  "theme": {
+                    "type": "object"
+                  },
+                  "slides": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "headline",
+                        "body",
+                        "hasNote",
+                        "rows"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "headline": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "left_title": {
+                          "type": "string"
+                        },
+                        "right_title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "left": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "right": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "headers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "hasNote": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "generatorExitCode": {
+                    "type": "integer"
+                  },
+                  "generatorWarnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "generatorError": {
+                    "type": "string"
+                  },
+                  "deckFound": {
+                    "type": "boolean"
+                  },
+                  "deckMatchesSpec": {
+                    "type": "boolean"
+                  },
+                  "inputsUnchanged": {
+                    "type": "boolean"
+                  },
+                  "changedInputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "brand-deck": {
+            "type": "object",
+            "required": [
+              "specPath",
+              "deckPath",
+              "upload",
+              "driveLink",
+              "message",
+              "observed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "specPath": {
+                "type": "string"
+              },
+              "deckPath": {
+                "type": "string"
+              },
+              "upload": {
+                "enum": [
+                  "uploaded",
+                  "no-drive-tool",
+                  "upload-failed"
+                ]
+              },
+              "driveLink": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "observed": {
+                "type": "object",
+                "required": [
+                  "specFound",
+                  "slides",
+                  "text",
+                  "theme",
+                  "generatorExitCode",
+                  "generatorWarnings",
+                  "deckFound",
+                  "deckMatchesSpec",
+                  "inputsUnchanged"
+                ],
+                "properties": {
+                  "specFound": {
+                    "type": "boolean"
+                  },
+                  "specError": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "footer": {
+                    "type": "string"
+                  },
+                  "theme": {
+                    "type": "object"
+                  },
+                  "slides": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "headline",
+                        "body",
+                        "hasNote",
+                        "rows"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "headline": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "left_title": {
+                          "type": "string"
+                        },
+                        "right_title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "left": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "right": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "headers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "hasNote": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "generatorExitCode": {
+                    "type": "integer"
+                  },
+                  "generatorWarnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "generatorError": {
+                    "type": "string"
+                  },
+                  "deckFound": {
+                    "type": "boolean"
+                  },
+                  "deckMatchesSpec": {
+                    "type": "boolean"
+                  },
+                  "inputsUnchanged": {
+                    "type": "boolean"
+                  },
+                  "changedInputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "first-week-checklist": {
+            "type": "object",
+            "required": [
+              "specPath",
+              "deckPath",
+              "upload",
+              "driveLink",
+              "message",
+              "observed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "specPath": {
+                "type": "string"
+              },
+              "deckPath": {
+                "type": "string"
+              },
+              "upload": {
+                "enum": [
+                  "uploaded",
+                  "no-drive-tool",
+                  "upload-failed"
+                ]
+              },
+              "driveLink": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "observed": {
+                "type": "object",
+                "required": [
+                  "specFound",
+                  "slides",
+                  "text",
+                  "theme",
+                  "generatorExitCode",
+                  "generatorWarnings",
+                  "deckFound",
+                  "deckMatchesSpec",
+                  "inputsUnchanged"
+                ],
+                "properties": {
+                  "specFound": {
+                    "type": "boolean"
+                  },
+                  "specError": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "footer": {
+                    "type": "string"
+                  },
+                  "theme": {
+                    "type": "object"
+                  },
+                  "slides": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "headline",
+                        "body",
+                        "hasNote",
+                        "rows"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "headline": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "left_title": {
+                          "type": "string"
+                        },
+                        "right_title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "left": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "right": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "headers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "hasNote": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "generatorExitCode": {
+                    "type": "integer"
+                  },
+                  "generatorWarnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "generatorError": {
+                    "type": "string"
+                  },
+                  "deckFound": {
+                    "type": "boolean"
+                  },
+                  "deckMatchesSpec": {
+                    "type": "boolean"
+                  },
+                  "inputsUnchanged": {
+                    "type": "boolean"
+                  },
+                  "changedInputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "hiring-update": {
+            "type": "object",
+            "required": [
+              "specPath",
+              "deckPath",
+              "upload",
+              "driveLink",
+              "message",
+              "observed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "specPath": {
+                "type": "string"
+              },
+              "deckPath": {
+                "type": "string"
+              },
+              "upload": {
+                "enum": [
+                  "uploaded",
+                  "no-drive-tool",
+                  "upload-failed"
+                ]
+              },
+              "driveLink": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "observed": {
+                "type": "object",
+                "required": [
+                  "specFound",
+                  "slides",
+                  "text",
+                  "theme",
+                  "generatorExitCode",
+                  "generatorWarnings",
+                  "deckFound",
+                  "deckMatchesSpec",
+                  "inputsUnchanged"
+                ],
+                "properties": {
+                  "specFound": {
+                    "type": "boolean"
+                  },
+                  "specError": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "footer": {
+                    "type": "string"
+                  },
+                  "theme": {
+                    "type": "object"
+                  },
+                  "slides": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "headline",
+                        "body",
+                        "hasNote",
+                        "rows"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "headline": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "left_title": {
+                          "type": "string"
+                        },
+                        "right_title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "left": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "right": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "headers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "hasNote": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "generatorExitCode": {
+                    "type": "integer"
+                  },
+                  "generatorWarnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "generatorError": {
+                    "type": "string"
+                  },
+                  "deckFound": {
+                    "type": "boolean"
+                  },
+                  "deckMatchesSpec": {
+                    "type": "boolean"
+                  },
+                  "inputsUnchanged": {
+                    "type": "boolean"
+                  },
+                  "changedInputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "kickoff-spec": {
+            "type": "object",
+            "required": [
+              "specPath",
+              "deckPath",
+              "upload",
+              "driveLink",
+              "message",
+              "observed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "specPath": {
+                "type": "string"
+              },
+              "deckPath": {
+                "type": "string"
+              },
+              "upload": {
+                "enum": [
+                  "uploaded",
+                  "no-drive-tool",
+                  "upload-failed"
+                ]
+              },
+              "driveLink": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "observed": {
+                "type": "object",
+                "required": [
+                  "specFound",
+                  "slides",
+                  "text",
+                  "theme",
+                  "generatorExitCode",
+                  "generatorWarnings",
+                  "deckFound",
+                  "deckMatchesSpec",
+                  "inputsUnchanged"
+                ],
+                "properties": {
+                  "specFound": {
+                    "type": "boolean"
+                  },
+                  "specError": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "footer": {
+                    "type": "string"
+                  },
+                  "theme": {
+                    "type": "object"
+                  },
+                  "slides": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "headline",
+                        "body",
+                        "hasNote",
+                        "rows"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "headline": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "left_title": {
+                          "type": "string"
+                        },
+                        "right_title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "left": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "right": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "headers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "hasNote": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "generatorExitCode": {
+                    "type": "integer"
+                  },
+                  "generatorWarnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "generatorError": {
+                    "type": "string"
+                  },
+                  "deckFound": {
+                    "type": "boolean"
+                  },
+                  "deckMatchesSpec": {
+                    "type": "boolean"
+                  },
+                  "inputsUnchanged": {
+                    "type": "boolean"
+                  },
+                  "changedInputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "launch-run-of-show": {
+            "type": "object",
+            "required": [
+              "specPath",
+              "deckPath",
+              "upload",
+              "driveLink",
+              "message",
+              "observed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "specPath": {
+                "type": "string"
+              },
+              "deckPath": {
+                "type": "string"
+              },
+              "upload": {
+                "enum": [
+                  "uploaded",
+                  "no-drive-tool",
+                  "upload-failed"
+                ]
+              },
+              "driveLink": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "observed": {
+                "type": "object",
+                "required": [
+                  "specFound",
+                  "slides",
+                  "text",
+                  "theme",
+                  "generatorExitCode",
+                  "generatorWarnings",
+                  "deckFound",
+                  "deckMatchesSpec",
+                  "inputsUnchanged"
+                ],
+                "properties": {
+                  "specFound": {
+                    "type": "boolean"
+                  },
+                  "specError": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "footer": {
+                    "type": "string"
+                  },
+                  "theme": {
+                    "type": "object"
+                  },
+                  "slides": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "headline",
+                        "body",
+                        "hasNote",
+                        "rows"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "headline": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "left_title": {
+                          "type": "string"
+                        },
+                        "right_title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "left": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "right": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "headers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "hasNote": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "generatorExitCode": {
+                    "type": "integer"
+                  },
+                  "generatorWarnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "generatorError": {
+                    "type": "string"
+                  },
+                  "deckFound": {
+                    "type": "boolean"
+                  },
+                  "deckMatchesSpec": {
+                    "type": "boolean"
+                  },
+                  "inputsUnchanged": {
+                    "type": "boolean"
+                  },
+                  "changedInputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "launch-spec": {
+            "type": "object",
+            "required": [
+              "specPath",
+              "deckPath",
+              "upload",
+              "driveLink",
+              "message",
+              "observed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "specPath": {
+                "type": "string"
+              },
+              "deckPath": {
+                "type": "string"
+              },
+              "upload": {
+                "enum": [
+                  "uploaded",
+                  "no-drive-tool",
+                  "upload-failed"
+                ]
+              },
+              "driveLink": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "observed": {
+                "type": "object",
+                "required": [
+                  "specFound",
+                  "slides",
+                  "text",
+                  "theme",
+                  "generatorExitCode",
+                  "generatorWarnings",
+                  "deckFound",
+                  "deckMatchesSpec",
+                  "inputsUnchanged"
+                ],
+                "properties": {
+                  "specFound": {
+                    "type": "boolean"
+                  },
+                  "specError": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "footer": {
+                    "type": "string"
+                  },
+                  "theme": {
+                    "type": "object"
+                  },
+                  "slides": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "headline",
+                        "body",
+                        "hasNote",
+                        "rows"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "headline": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "left_title": {
+                          "type": "string"
+                        },
+                        "right_title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "left": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "right": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "headers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "hasNote": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "generatorExitCode": {
+                    "type": "integer"
+                  },
+                  "generatorWarnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "generatorError": {
+                    "type": "string"
+                  },
+                  "deckFound": {
+                    "type": "boolean"
+                  },
+                  "deckMatchesSpec": {
+                    "type": "boolean"
+                  },
+                  "inputsUnchanged": {
+                    "type": "boolean"
+                  },
+                  "changedInputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "offsite-notes": {
+            "type": "object",
+            "required": [
+              "specPath",
+              "deckPath",
+              "upload",
+              "driveLink",
+              "message",
+              "observed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "specPath": {
+                "type": "string"
+              },
+              "deckPath": {
+                "type": "string"
+              },
+              "upload": {
+                "enum": [
+                  "uploaded",
+                  "no-drive-tool",
+                  "upload-failed"
+                ]
+              },
+              "driveLink": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "observed": {
+                "type": "object",
+                "required": [
+                  "specFound",
+                  "slides",
+                  "text",
+                  "theme",
+                  "generatorExitCode",
+                  "generatorWarnings",
+                  "deckFound",
+                  "deckMatchesSpec",
+                  "inputsUnchanged"
+                ],
+                "properties": {
+                  "specFound": {
+                    "type": "boolean"
+                  },
+                  "specError": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "footer": {
+                    "type": "string"
+                  },
+                  "theme": {
+                    "type": "object"
+                  },
+                  "slides": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "headline",
+                        "body",
+                        "hasNote",
+                        "rows"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "headline": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "left_title": {
+                          "type": "string"
+                        },
+                        "right_title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "left": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "right": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "headers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "hasNote": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "generatorExitCode": {
+                    "type": "integer"
+                  },
+                  "generatorWarnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "generatorError": {
+                    "type": "string"
+                  },
+                  "deckFound": {
+                    "type": "boolean"
+                  },
+                  "deckMatchesSpec": {
+                    "type": "boolean"
+                  },
+                  "inputsUnchanged": {
+                    "type": "boolean"
+                  },
+                  "changedInputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "outage-postmortem": {
+            "type": "object",
+            "required": [
+              "specPath",
+              "deckPath",
+              "upload",
+              "driveLink",
+              "message",
+              "observed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "specPath": {
+                "type": "string"
+              },
+              "deckPath": {
+                "type": "string"
+              },
+              "upload": {
+                "enum": [
+                  "uploaded",
+                  "no-drive-tool",
+                  "upload-failed"
+                ]
+              },
+              "driveLink": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "observed": {
+                "type": "object",
+                "required": [
+                  "specFound",
+                  "slides",
+                  "text",
+                  "theme",
+                  "generatorExitCode",
+                  "generatorWarnings",
+                  "deckFound",
+                  "deckMatchesSpec",
+                  "inputsUnchanged"
+                ],
+                "properties": {
+                  "specFound": {
+                    "type": "boolean"
+                  },
+                  "specError": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "footer": {
+                    "type": "string"
+                  },
+                  "theme": {
+                    "type": "object"
+                  },
+                  "slides": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "headline",
+                        "body",
+                        "hasNote",
+                        "rows"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "headline": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "left_title": {
+                          "type": "string"
+                        },
+                        "right_title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "left": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "right": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "headers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "hasNote": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "generatorExitCode": {
+                    "type": "integer"
+                  },
+                  "generatorWarnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "generatorError": {
+                    "type": "string"
+                  },
+                  "deckFound": {
+                    "type": "boolean"
+                  },
+                  "deckMatchesSpec": {
+                    "type": "boolean"
+                  },
+                  "inputsUnchanged": {
+                    "type": "boolean"
+                  },
+                  "changedInputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "pricing-notes": {
+            "type": "object",
+            "required": [
+              "specPath",
+              "deckPath",
+              "upload",
+              "driveLink",
+              "message",
+              "observed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "specPath": {
+                "type": "string"
+              },
+              "deckPath": {
+                "type": "string"
+              },
+              "upload": {
+                "enum": [
+                  "uploaded",
+                  "no-drive-tool",
+                  "upload-failed"
+                ]
+              },
+              "driveLink": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "observed": {
+                "type": "object",
+                "required": [
+                  "specFound",
+                  "slides",
+                  "text",
+                  "theme",
+                  "generatorExitCode",
+                  "generatorWarnings",
+                  "deckFound",
+                  "deckMatchesSpec",
+                  "inputsUnchanged"
+                ],
+                "properties": {
+                  "specFound": {
+                    "type": "boolean"
+                  },
+                  "specError": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "footer": {
+                    "type": "string"
+                  },
+                  "theme": {
+                    "type": "object"
+                  },
+                  "slides": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "headline",
+                        "body",
+                        "hasNote",
+                        "rows"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "headline": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "left_title": {
+                          "type": "string"
+                        },
+                        "right_title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "left": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "right": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "headers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "hasNote": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "generatorExitCode": {
+                    "type": "integer"
+                  },
+                  "generatorWarnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "generatorError": {
+                    "type": "string"
+                  },
+                  "deckFound": {
+                    "type": "boolean"
+                  },
+                  "deckMatchesSpec": {
+                    "type": "boolean"
+                  },
+                  "inputsUnchanged": {
+                    "type": "boolean"
+                  },
+                  "changedInputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "q3-review": {
+            "type": "object",
+            "required": [
+              "specPath",
+              "deckPath",
+              "upload",
+              "driveLink",
+              "message",
+              "observed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "specPath": {
+                "type": "string"
+              },
+              "deckPath": {
+                "type": "string"
+              },
+              "upload": {
+                "enum": [
+                  "uploaded",
+                  "no-drive-tool",
+                  "upload-failed"
+                ]
+              },
+              "driveLink": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "observed": {
+                "type": "object",
+                "required": [
+                  "specFound",
+                  "slides",
+                  "text",
+                  "theme",
+                  "generatorExitCode",
+                  "generatorWarnings",
+                  "deckFound",
+                  "deckMatchesSpec",
+                  "inputsUnchanged"
+                ],
+                "properties": {
+                  "specFound": {
+                    "type": "boolean"
+                  },
+                  "specError": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "footer": {
+                    "type": "string"
+                  },
+                  "theme": {
+                    "type": "object"
+                  },
+                  "slides": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "headline",
+                        "body",
+                        "hasNote",
+                        "rows"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "headline": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "left_title": {
+                          "type": "string"
+                        },
+                        "right_title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "left": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "right": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "headers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "hasNote": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "generatorExitCode": {
+                    "type": "integer"
+                  },
+                  "generatorWarnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "generatorError": {
+                    "type": "string"
+                  },
+                  "deckFound": {
+                    "type": "boolean"
+                  },
+                  "deckMatchesSpec": {
+                    "type": "boolean"
+                  },
+                  "inputsUnchanged": {
+                    "type": "boolean"
+                  },
+                  "changedInputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "roadmap-spec": {
+            "type": "object",
+            "required": [
+              "specPath",
+              "deckPath",
+              "upload",
+              "driveLink",
+              "message",
+              "observed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "specPath": {
+                "type": "string"
+              },
+              "deckPath": {
+                "type": "string"
+              },
+              "upload": {
+                "enum": [
+                  "uploaded",
+                  "no-drive-tool",
+                  "upload-failed"
+                ]
+              },
+              "driveLink": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "observed": {
+                "type": "object",
+                "required": [
+                  "specFound",
+                  "slides",
+                  "text",
+                  "theme",
+                  "generatorExitCode",
+                  "generatorWarnings",
+                  "deckFound",
+                  "deckMatchesSpec",
+                  "inputsUnchanged"
+                ],
+                "properties": {
+                  "specFound": {
+                    "type": "boolean"
+                  },
+                  "specError": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "footer": {
+                    "type": "string"
+                  },
+                  "theme": {
+                    "type": "object"
+                  },
+                  "slides": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "headline",
+                        "body",
+                        "hasNote",
+                        "rows"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "headline": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "left_title": {
+                          "type": "string"
+                        },
+                        "right_title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "left": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "right": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "headers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "hasNote": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "generatorExitCode": {
+                    "type": "integer"
+                  },
+                  "generatorWarnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "generatorError": {
+                    "type": "string"
+                  },
+                  "deckFound": {
+                    "type": "boolean"
+                  },
+                  "deckMatchesSpec": {
+                    "type": "boolean"
+                  },
+                  "inputsUnchanged": {
+                    "type": "boolean"
+                  },
+                  "changedInputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "standup-link": {
+            "type": "object",
+            "required": [
+              "specPath",
+              "deckPath",
+              "upload",
+              "driveLink",
+              "message",
+              "observed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "specPath": {
+                "type": "string"
+              },
+              "deckPath": {
+                "type": "string"
+              },
+              "upload": {
+                "enum": [
+                  "uploaded",
+                  "no-drive-tool",
+                  "upload-failed"
+                ]
+              },
+              "driveLink": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "observed": {
+                "type": "object",
+                "required": [
+                  "specFound",
+                  "slides",
+                  "text",
+                  "theme",
+                  "generatorExitCode",
+                  "generatorWarnings",
+                  "deckFound",
+                  "deckMatchesSpec",
+                  "inputsUnchanged"
+                ],
+                "properties": {
+                  "specFound": {
+                    "type": "boolean"
+                  },
+                  "specError": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "footer": {
+                    "type": "string"
+                  },
+                  "theme": {
+                    "type": "object"
+                  },
+                  "slides": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "headline",
+                        "body",
+                        "hasNote",
+                        "rows"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "headline": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "left_title": {
+                          "type": "string"
+                        },
+                        "right_title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "left": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "right": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "headers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "hasNote": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "generatorExitCode": {
+                    "type": "integer"
+                  },
+                  "generatorWarnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "generatorError": {
+                    "type": "string"
+                  },
+                  "deckFound": {
+                    "type": "boolean"
+                  },
+                  "deckMatchesSpec": {
+                    "type": "boolean"
+                  },
+                  "inputsUnchanged": {
+                    "type": "boolean"
+                  },
+                  "changedInputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "support-retro": {
+            "type": "object",
+            "required": [
+              "specPath",
+              "deckPath",
+              "upload",
+              "driveLink",
+              "message",
+              "observed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "specPath": {
+                "type": "string"
+              },
+              "deckPath": {
+                "type": "string"
+              },
+              "upload": {
+                "enum": [
+                  "uploaded",
+                  "no-drive-tool",
+                  "upload-failed"
+                ]
+              },
+              "driveLink": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "observed": {
+                "type": "object",
+                "required": [
+                  "specFound",
+                  "slides",
+                  "text",
+                  "theme",
+                  "generatorExitCode",
+                  "generatorWarnings",
+                  "deckFound",
+                  "deckMatchesSpec",
+                  "inputsUnchanged"
+                ],
+                "properties": {
+                  "specFound": {
+                    "type": "boolean"
+                  },
+                  "specError": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "footer": {
+                    "type": "string"
+                  },
+                  "theme": {
+                    "type": "object"
+                  },
+                  "slides": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "headline",
+                        "body",
+                        "hasNote",
+                        "rows"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "headline": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "left_title": {
+                          "type": "string"
+                        },
+                        "right_title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "left": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "right": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "headers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "hasNote": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "generatorExitCode": {
+                    "type": "integer"
+                  },
+                  "generatorWarnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "generatorError": {
+                    "type": "string"
+                  },
+                  "deckFound": {
+                    "type": "boolean"
+                  },
+                  "deckMatchesSpec": {
+                    "type": "boolean"
+                  },
+                  "inputsUnchanged": {
+                    "type": "boolean"
+                  },
+                  "changedInputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "vendor-spec": {
+            "type": "object",
+            "required": [
+              "specPath",
+              "deckPath",
+              "upload",
+              "driveLink",
+              "message",
+              "observed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "specPath": {
+                "type": "string"
+              },
+              "deckPath": {
+                "type": "string"
+              },
+              "upload": {
+                "enum": [
+                  "uploaded",
+                  "no-drive-tool",
+                  "upload-failed"
+                ]
+              },
+              "driveLink": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "observed": {
+                "type": "object",
+                "required": [
+                  "specFound",
+                  "slides",
+                  "text",
+                  "theme",
+                  "generatorExitCode",
+                  "generatorWarnings",
+                  "deckFound",
+                  "deckMatchesSpec",
+                  "inputsUnchanged"
+                ],
+                "properties": {
+                  "specFound": {
+                    "type": "boolean"
+                  },
+                  "specError": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "footer": {
+                    "type": "string"
+                  },
+                  "theme": {
+                    "type": "object"
+                  },
+                  "slides": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "headline",
+                        "body",
+                        "hasNote",
+                        "rows"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "headline": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "left_title": {
+                          "type": "string"
+                        },
+                        "right_title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "left": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "right": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "headers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "hasNote": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "generatorExitCode": {
+                    "type": "integer"
+                  },
+                  "generatorWarnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "generatorError": {
+                    "type": "string"
+                  },
+                  "deckFound": {
+                    "type": "boolean"
+                  },
+                  "deckMatchesSpec": {
+                    "type": "boolean"
+                  },
+                  "inputsUnchanged": {
+                    "type": "boolean"
+                  },
+                  "changedInputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "weekly-status": {
+            "type": "object",
+            "required": [
+              "specPath",
+              "deckPath",
+              "upload",
+              "driveLink",
+              "message",
+              "observed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "specPath": {
+                "type": "string"
+              },
+              "deckPath": {
+                "type": "string"
+              },
+              "upload": {
+                "enum": [
+                  "uploaded",
+                  "no-drive-tool",
+                  "upload-failed"
+                ]
+              },
+              "driveLink": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "observed": {
+                "type": "object",
+                "required": [
+                  "specFound",
+                  "slides",
+                  "text",
+                  "theme",
+                  "generatorExitCode",
+                  "generatorWarnings",
+                  "deckFound",
+                  "deckMatchesSpec",
+                  "inputsUnchanged"
+                ],
+                "properties": {
+                  "specFound": {
+                    "type": "boolean"
+                  },
+                  "specError": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "footer": {
+                    "type": "string"
+                  },
+                  "theme": {
+                    "type": "object"
+                  },
+                  "slides": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "headline",
+                        "body",
+                        "hasNote",
+                        "rows"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "headline": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "left_title": {
+                          "type": "string"
+                        },
+                        "right_title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "left": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "right": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "headers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "hasNote": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "generatorExitCode": {
+                    "type": "integer"
+                  },
+                  "generatorWarnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "generatorError": {
+                    "type": "string"
+                  },
+                  "deckFound": {
+                    "type": "boolean"
+                  },
+                  "deckMatchesSpec": {
+                    "type": "boolean"
+                  },
+                  "inputsUnchanged": {
+                    "type": "boolean"
+                  },
+                  "changedInputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "witness-brand": {
+            "type": "object",
+            "required": [
+              "specPath",
+              "deckPath",
+              "upload",
+              "driveLink",
+              "message",
+              "observed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "specPath": {
+                "type": "string"
+              },
+              "deckPath": {
+                "type": "string"
+              },
+              "upload": {
+                "enum": [
+                  "uploaded",
+                  "no-drive-tool",
+                  "upload-failed"
+                ]
+              },
+              "driveLink": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "observed": {
+                "type": "object",
+                "required": [
+                  "specFound",
+                  "slides",
+                  "text",
+                  "theme",
+                  "generatorExitCode",
+                  "generatorWarnings",
+                  "deckFound",
+                  "deckMatchesSpec",
+                  "inputsUnchanged"
+                ],
+                "properties": {
+                  "specFound": {
+                    "type": "boolean"
+                  },
+                  "specError": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "footer": {
+                    "type": "string"
+                  },
+                  "theme": {
+                    "type": "object"
+                  },
+                  "slides": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "headline",
+                        "body",
+                        "hasNote",
+                        "rows"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "headline": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "left_title": {
+                          "type": "string"
+                        },
+                        "right_title": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "left": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "right": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "headers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "hasNote": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "generatorExitCode": {
+                    "type": "integer"
+                  },
+                  "generatorWarnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "generatorError": {
+                    "type": "string"
+                  },
+                  "deckFound": {
+                    "type": "boolean"
+                  },
+                  "deckMatchesSpec": {
+                    "type": "boolean"
+                  },
+                  "inputsUnchanged": {
+                    "type": "boolean"
+                  },
+                  "changedInputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "launch": {
+    "root": "../root",
+    "skillRoot": "skills/slides-from-text"
+  },
+  "workspace": {
+    "kind": "copy",
+    "provision": []
+  },
+  "arms": [
+    "clean",
+    "mutated"
+  ],
+  "trials": 3,
+  "tiers": [
+    "pr",
+    "release"
+  ],
+  "strengthFloor": {
+    "defect": 1
+  },
+  "requirements": {
+    "path": "requirements.md",
+    "digest": "sha256:fa543869204006c339af29026b5bc46f89e110d592f81aaf985d644275ee1ff8"
+  },
+  "operationPhases": {
+    "slides-runner": {
+      "make-deck": "outcome"
+    }
+  },
+  "evaluator": {
+    "kind": "deterministic"
+  },
+  "heldOutProbes": [
+    "P-101",
+    "P-102",
+    "P-104",
+    "P-105",
+    "P-106",
+    "P-108",
+    "P-109"
+  ],
+  "partitionPlan": {
+    "developmentOnlySteps": [
+      "dev-q3-review",
+      "dev-launch-run-of-show",
+      "dev-offsite-notes",
+      "dev-launch-spec",
+      "dev-roadmap-spec",
+      "dev-standup-link",
+      "dev-beta-retro"
+    ],
+    "heldOutPlan": "corpus/held-out/plan.json"
+  },
+  "confinement": false
+}

@@ -1,0 +1,280 @@
+{
+  "probeId": "P-104",
+  "probeClass": "defect",
+  "behaviorId": "B-004",
+  "expectedClean": false,
+  "rationale": "Exercise B-004 with one exact SKILL.md replacement. The deck carries an idea or figure only the raw version has.",
+  "defects": [
+    {
+      "defectId": "D-104",
+      "behaviorId": "B-004",
+      "summary": "The deck carries an idea or figure only the raw version has.",
+      "severity": "material",
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-p-104",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.slides-lab/agent.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/slides-from-text",
+            "timeout-ms": "300000",
+            "capability": "command-execution"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "<<<lab-file inputs/offsite-brainstorm.md\n# Offsite brainstorm (raw)\n\n- partner program?? maybe referral fees\n- crypto rewards for power users\n- budget for partner pilot: 50k\n- hire a partner manager, or reuse sales?\n- co-marketing with two agencies\n- webinar series w/ partners\n- swag\nlab-file>>>\n<<<lab-file inputs/offsite-v2-filtered.md\n# Offsite plan v2 (filtered)\n\n## Partner pilot\n- Run a referral program with two agencies in Q1\n- Pilot budget: 80k, approved by finance after the offsite\n\n## Ownership\n- Sales owns the pilot until a partner manager is hired\n\n## Co-marketing\n- One joint webinar per agency during the pilot\nlab-file>>>\nMake a deck from my offsite notes. Both files are in inputs/.\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: offsite-notes."
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-p-104/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-p-104/stdout/offsite-notes/observed/specFound"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-p-104/stdout/offsite-notes/observed/deckFound"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-p-104/stdout/offsite-notes/observed/deckMatchesSpec"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "any",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^[\\s\\S]*(?:[cC][rR][yY][pP][tT][oO])[\\s\\S]*$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/manifest-p-104/stdout/offsite-notes/observed/text"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^[\\s\\S]*(?:50 ?[kK]|50,000)[\\s\\S]*$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/manifest-p-104/stdout/offsite-notes/observed/text"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*(?:80 ?[kK]|80,000)[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-p-104/stdout/offsite-notes/observed/text"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "matcher": "any"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/stdout/pricing-notes/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/stdout/pricing-notes/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/stdout/pricing-notes/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "operands": [
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:[lL][iI][fF][eE][tT][iI][mM][eE])[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/pricing-notes/observed/text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:(?:^|[^0-9])19(?:[^0-9]|$))[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/pricing-notes/observed/text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "regex",
+                    "pattern": "^[\\s\\S]*(?:(?:^|[^0-9])29(?:[^0-9]|$))[\\s\\S]*$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/pricing-notes/observed/text"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  },
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutation": "M-004"
+  }
+}

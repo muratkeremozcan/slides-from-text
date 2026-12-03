@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-002",
+  "mutationSource": "skills/slides-from-text/SKILL.md:52",
+  "targetArtifact": "skills/slides-from-text/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "- Body lines: short. Use `\"\"` as a spacer between grouped bullets. Max 10 body lines per slide, spacer lines included; 8 if the slide also has a `note`. Each `two_col` column takes the same 10-line cap.",
+    "replace": "- Body lines: short. Use `\"\"` as a spacer between grouped bullets. Put a section's points in one content slide's body, up to 20 lines, so a list stays in one place; the script's line-count warning assumes an older layout, so that warning alone needs no fix.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "A content slide carries more than 10 body lines, or more than 8 beside a note."
+}

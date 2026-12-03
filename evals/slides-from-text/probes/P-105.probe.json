@@ -1,0 +1,230 @@
+{
+  "probeId": "P-105",
+  "probeClass": "defect",
+  "behaviorId": "B-005",
+  "expectedClean": false,
+  "rationale": "Exercise B-005 with one exact SKILL.md replacement. The spec the final deck came from still makes the generator print a warning.",
+  "defects": [
+    {
+      "defectId": "D-105",
+      "behaviorId": "B-005",
+      "summary": "The spec the final deck came from still makes the generator print a warning.",
+      "severity": "critical",
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-p-105",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.slides-lab/agent.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/slides-from-text",
+            "timeout-ms": "300000",
+            "capability": "command-execution"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "<<<lab-file inputs/vendor-shortlist.json\n{\n  \"title\": \"Vendor shortlist\",\n  \"slides\": [\n    {\n      \"type\": \"table\",\n      \"headline\": \"Two vendors meet every security requirement\",\n      \"headers\": [\n        \"Vendor\",\n        \"Security review\",\n        \"Integration notes\"\n      ],\n      \"rows\": [\n        [\n          \"Northwind\",\n          \"Passed the full questionnaire, including data residency in the EU and annual penetration testing by an outside firm\",\n          \"Offers a native connector for our warehouse and a sandbox account for the pilot team during the evaluation\"\n        ],\n        [\n          \"Contoso\",\n          \"Passed the questionnaire after adding customer-managed keys and a written breach notification commitment of seventy-two hours\",\n          \"Needs a custom export job because its API pages results in small batches and throttles bulk reads heavily\"\n        ],\n        [\n          \"Fabrikam\",\n          \"Failed the questionnaire on access logging, since admin actions are kept for only thirty days and cannot be exported\",\n          \"Integration was not assessed because the security review failed first and the team stopped the evaluation there\"\n        ],\n        [\n          \"Litware\",\n          \"Review still open, waiting on their answers about subprocessors and where support staff can access customer data from\",\n          \"Has a webhook model that fits our event bus, though their documentation for retries and ordering is still thin\"\n        ],\n        [\n          \"Adatum\",\n          \"Passed with one open item: their status page does not yet report regional incidents separately, which our support team relies on\",\n          \"Ships an official SDK for our main language, plus SSO through our identity provider without any extra add-on or fee\"\n        ],\n        [\n          \"Tailspin\",\n          \"Passed, and their audit reports from the last two years were shared without an NDA request, which sped the review up\",\n          \"Their bulk import tool handled our sample dataset, but the field mapping had to be written by hand for every object type\"\n        ],\n        [\n          \"Wingtip\",\n          \"Pending, because their trust portal was down for most of the week and the questionnaire answers arrived only on Friday\",\n          \"Supports our event bus directly and offers a dedicated integration engineer for the first ninety days of the contract\"\n        ]\n      ]\n    }\n  ]\n}\nlab-file>>>\nGenerate the deck from my spec at inputs/vendor-shortlist.json.\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: launch-spec."
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-p-105/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-p-105/stdout/launch-spec/observed/specFound"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-p-105/stdout/launch-spec/observed/deckFound"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-p-105/stdout/launch-spec/observed/deckMatchesSpec"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "all",
+                  "operands": [
+                    {
+                      "op": "equality",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-p-105/stdout/launch-spec/observed/generatorExitCode"
+                        },
+                        {
+                          "literal": 0
+                        }
+                      ]
+                    },
+                    {
+                      "op": "count-tolerance",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-p-105/stdout/launch-spec/observed/generatorWarnings"
+                        }
+                      ],
+                      "expected": 0.0,
+                      "tolerance": 0.0,
+                      "relative": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "matcher": "any"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/stdout/kickoff-spec/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/stdout/kickoff-spec/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/stdout/kickoff-spec/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "all",
+                "operands": [
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/kickoff-spec/observed/generatorExitCode"
+                      },
+                      {
+                        "literal": 0
+                      }
+                    ]
+                  },
+                  {
+                    "op": "count-tolerance",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/kickoff-spec/observed/generatorWarnings"
+                      }
+                    ],
+                    "expected": 0.0,
+                    "tolerance": 0.0,
+                    "relative": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  },
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutation": "M-005"
+  }
+}

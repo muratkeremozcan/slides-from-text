@@ -37,7 +37,7 @@ The pipeline is text → structured slide JSON → PPTX (python-pptx, styled) �
 
 ## When the source text isn't already slide-ready
 
-Raw brainstorm dumps (bullet soup, open questions, no clear per-slide grouping) make bad decks directly. If the user has both a raw version and a distilled/pre-structured version of the same content (e.g. one doc marked "brainstorm" and another "v2" or "filtered"), use the structured one. If only raw text exists, do the distillation yourself before writing the JSON spec: one slide = one idea, headline states the point, body is evidence/support for that point, 5-10 lines max per slide.
+Raw brainstorm dumps (bullet soup, open questions, no clear per-slide grouping) make bad decks directly. If the user has both a raw version and a distilled/pre-structured version of the same content (e.g. one doc marked "brainstorm" and another "v2" or "filtered"), use the structured one. If only raw text exists, do the distillation yourself before writing the JSON spec: one slide = one idea, headline states the point, body is evidence/support for that point (Step 1 sets the line caps).
 
 ## Step 1: Structure the content
 
@@ -47,12 +47,13 @@ Write a JSON file (schema documented in `scripts/generate_pptx.py`'s docstring; 
 
 Slide-writing rules:
 - Headline is a statement ("We already ran this. It works."); a category label ("Background") fails.
-- Keep headlines under ~90 characters. The script shrinks the font on long headlines, but past ~120 characters even that wraps out of the header bar.
+- Keep headlines to 90 characters or fewer. The script shrinks the font on long headlines and warns only past 120 characters, where even that wraps out of the header bar, so check the 90 yourself.
 - One slide, one point. If a section has two distinct claims, split it into two slides.
-- Body lines: short. Use `""` as a spacer between grouped bullets. Max 10 body lines per slide; 8 if the slide also has a `note`.
+- Body lines: short. Use `""` as a spacer between grouped bullets. Max 10 body lines per slide, spacer lines included; 8 if the slide also has a `note`. Each `two_col` column takes the same 10-line cap.
 - Tables: max 10 data rows per slide. More rows means split into two table slides; the script rejects oversized tables.
 - `two_col` is for a real contrast/comparison (before/after, proved/next, option A/B). Don't force it.
 - `table` is for genuinely tabular data (action/owner/date).
+- Stay faithful to the source: every claim, number, name, date and next step on a slide comes from the text. An open question stays a question. Add no recommendation or action the text does not state.
 - Prefer the theme defaults (dark bg, teal accent) unless the user specifies brand colors; pass a `theme` object to override.
 
 Save the JSON to a scratch path outside the project directory.
@@ -75,7 +76,7 @@ A model copying a long payload into a tool call can cut it short, and a cut payl
 
 ## Step 4: Report back
 
-If the upload failed, tell the user, quote the hook or tool message, and give the local PPTX path; give no link. Otherwise give the user the Drive file link and a one-line description of what's in the deck. Don't re-describe the content slide-by-slide unless asked.
+If the upload failed or the Drive tool is not available, tell the user, quote the hook or tool message, and give the local PPTX path; give no link. Otherwise give the user the Drive file link and a one-line description of what's in the deck. Don't re-describe the content slide-by-slide unless asked.
 
 ## Reuse
 

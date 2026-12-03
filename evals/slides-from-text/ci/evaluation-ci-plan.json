@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "baselineState": "pending",
+  "checks": [
+    {
+      "id": "check",
+      "tier": "pr",
+      "trigger": [
+        "pull-request"
+      ],
+      "kind": "evaluate",
+      "command": [
+        "tea-evaluate",
+        "check",
+        "--evaluation",
+        "evals/slides-from-text"
+      ],
+      "enforcement": "block",
+      "evidence": [
+        "runs/<invocationId>/checks/check/stdout"
+      ],
+      "placement": {
+        "tier": "pr",
+        "defaultTier": "pr",
+        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it blocks every pull request; an `evaluation` job in `ci.yml` runs the `pr` tier."
+      }
+    },
+    {
+      "id": "compile",
+      "tier": "pr",
+      "trigger": [
+        "pull-request"
+      ],
+      "kind": "evaluate",
+      "command": [
+        "tea-evaluate",
+        "ci",
+        "--evaluation",
+        "evals/slides-from-text",
+        "--tier",
+        "pr"
+      ],
+      "enforcement": "block",
+      "evidence": [
+        "runs/<invocationId>/checks/compile/eval-contract.json"
+      ],
+      "placement": {
+        "tier": "pr",
+        "defaultTier": "pr",
+        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it blocks every pull request; an `evaluation` job in `ci.yml` runs the `pr` tier."
+      }
+    },
+    {
+      "id": "seal",
+      "tier": "pr",
+      "trigger": [
+        "pull-request"
+      ],
+      "kind": "evaluate",
+      "command": [
+        "tea-evaluate",
+        "ci",
+        "--evaluation",
+        "evals/slides-from-text",
+        "--tier",
+        "pr"
+      ],
+      "enforcement": "block",
+      "evidence": [
+        "runs/<invocationId>/checks/seal/sealed-evaluator-brief.json"
+      ],
+      "placement": {
+        "tier": "pr",
+        "defaultTier": "pr",
+        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it blocks every pull request; an `evaluation` job in `ci.yml` runs the `pr` tier."
+      }
+    },
+    {
+      "id": "oracle-agreement",
+      "tier": "pr",
+      "trigger": [
+        "pull-request"
+      ],
+      "kind": "evaluate",
+      "command": [
+        "tea-evaluate",
+        "ci",
+        "--evaluation",
+        "evals/slides-from-text",
+        "--tier",
+        "pr"
+      ],
+      "enforcement": "block",
+      "evidence": [
+        "baseline/scores"
+      ],
+      "placement": {
+        "tier": "pr",
+        "defaultTier": "pr",
+        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it blocks every pull request; an `evaluation` job in `ci.yml` runs the `pr` tier."
+      }
+    },
+    {
+      "id": "replay",
+      "tier": "pr",
+      "trigger": [
+        "pull-request"
+      ],
+      "kind": "evaluate",
+      "command": [
+        "tea-evaluate",
+        "ci",
+        "--evaluation",
+        "evals/slides-from-text",
+        "--tier",
+        "pr"
+      ],
+      "enforcement": "block",
+      "evidence": [
+        "runs/<invocationId>/replay/preflight-verdict.json",
+        "runs/<invocationId>/replay/scores"
+      ],
+      "placement": {
+        "tier": "pr",
+        "defaultTier": "pr",
+        "reason": "`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main` with no secret, and this check calls no model, so it blocks every pull request; an `evaluation` job in `ci.yml` runs the `pr` tier."
+      }
+    },
+    {
+      "id": "preflight-live",
+      "tier": "release",
+      "trigger": [
+        "release"
+      ],
+      "kind": "evaluate",
+      "command": [
+        "tea-evaluate",
+        "preflight",
+        "--evaluation",
+        "evals/slides-from-text",
+        "--partition",
+        "development"
+      ],
+      "enforcement": "block",
+      "evidence": [
+        "runs/<invocationId>/checks/preflight-live/stdout"
+      ],
+      "placement": {
+        "tier": "release",
+        "defaultTier": "release",
+        "reason": "The target is a skill run through `tea-skill-runner` with Claude's subscription login, which lives in the macOS Keychain, and the lab sandbox (`evals/lab/agent.mjs`) is macOS Seatbelt only, so no hosted runner can launch it. The repository has no release workflow or tag; the release event is a maintainer's change to `skills/slides-from-text/`, before which the maintainer runs this tier on a Mac with `tea-evaluate ci --tier release`. No scheduled entry: nothing ships on a schedule, and every live run costs about 100 Sonnet calls (development) and 55 (held-out)."
+      }
+    },
+    {
+      "id": "twin-run",
+      "tier": "release",
+      "trigger": [
+        "release"
+      ],
+      "kind": "evaluate",
+      "command": [
+        "tea-evaluate",
+        "ci",
+        "--evaluation",
+        "evals/slides-from-text",
+        "--tier",
+        "release"
+      ],
+      "enforcement": "block",
+      "evidence": [
+        "runs/<invocationId>/checks/twin-run/stdout"
+      ],
+      "placement": {
+        "tier": "release",
+        "defaultTier": "release",
+        "reason": "The target is a skill run through `tea-skill-runner` with Claude's subscription login, which lives in the macOS Keychain, and the lab sandbox (`evals/lab/agent.mjs`) is macOS Seatbelt only, so no hosted runner can launch it. The repository has no release workflow or tag; the release event is a maintainer's change to `skills/slides-from-text/`, before which the maintainer runs this tier on a Mac with `tea-evaluate ci --tier release`. No scheduled entry: nothing ships on a schedule, and every live run costs about 100 Sonnet calls (development) and 55 (held-out)."
+      }
+    },
+    {
+      "id": "held-out",
+      "tier": "release",
+      "trigger": [
+        "release"
+      ],
+      "kind": "evaluate",
+      "command": [
+        "tea-evaluate",
+        "ci",
+        "--evaluation",
+        "evals/slides-from-text",
+        "--tier",
+        "release"
+      ],
+      "enforcement": "block",
+      "evidence": [
+        "runs/<invocationId>/checks/held-out/stdout"
+      ],
+      "placement": {
+        "tier": "release",
+        "defaultTier": "release",
+        "reason": "The target is a skill run through `tea-skill-runner` with Claude's subscription login, which lives in the macOS Keychain, and the lab sandbox (`evals/lab/agent.mjs`) is macOS Seatbelt only, so no hosted runner can launch it. The repository has no release workflow or tag; the release event is a maintainer's change to `skills/slides-from-text/`, before which the maintainer runs this tier on a Mac with `tea-evaluate ci --tier release`. No scheduled entry: nothing ships on a schedule, and every live run costs about 100 Sonnet calls (development) and 55 (held-out)."
+      }
+    },
+    {
+      "id": "strength-comparison",
+      "tier": "release",
+      "trigger": [
+        "release"
+      ],
+      "kind": "evaluate",
+      "command": [
+        "tea-evaluate",
+        "ci",
+        "--evaluation",
+        "evals/slides-from-text",
+        "--tier",
+        "release"
+      ],
+      "enforcement": "warn",
+      "evidence": [
+        "runs/<invocationId>/checks/strength-comparison/stdout"
+      ],
+      "placement": {
+        "tier": "release",
+        "defaultTier": "release",
+        "reason": "The target is a skill run through `tea-skill-runner` with Claude's subscription login, which lives in the macOS Keychain, and the lab sandbox (`evals/lab/agent.mjs`) is macOS Seatbelt only, so no hosted runner can launch it. The repository has no release workflow or tag; the release event is a maintainer's change to `skills/slides-from-text/`, before which the maintainer runs this tier on a Mac with `tea-evaluate ci --tier release`. No scheduled entry: nothing ships on a schedule, and every live run costs about 100 Sonnet calls (development) and 55 (held-out)."
+      }
+    }
+  ]
+}

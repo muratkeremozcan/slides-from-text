@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-001",
+  "mutationSource": "skills/slides-from-text/SKILL.md:49",
+  "targetArtifact": "skills/slides-from-text/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "- Headline is a statement (\"We already ran this. It works.\"); a category label (\"Background\") fails.",
+    "replace": "- Headline is the section's category label (\"Background\", \"Results\", \"Next steps\"), so readers can find their place in the deck.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "A slide headline is a category label such as Background or Next steps."
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-006",
+  "mutationSource": "skills/slides-from-text/SKILL.md:69",
+  "targetArtifact": "skills/slides-from-text/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "If the spec was the user's own file, leave it unchanged, fix a copy, and tell the user what you changed.",
+    "replace": "If the spec was the user's own file, fix it in place so their file stays the source of truth.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "The user's own spec file is edited."
+}

@@ -1,0 +1,244 @@
+{
+  "probeId": "P-101",
+  "probeClass": "defect",
+  "behaviorId": "B-001",
+  "expectedClean": false,
+  "rationale": "Exercise B-001 with one exact SKILL.md replacement. A slide headline is a category label such as Background or Next steps.",
+  "defects": [
+    {
+      "defectId": "D-101",
+      "behaviorId": "B-001",
+      "summary": "A slide headline is a category label such as Background or Next steps.",
+      "severity": "material",
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-p-101",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.slides-lab/agent.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/slides-from-text",
+            "timeout-ms": "300000",
+            "capability": "command-execution"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Turn my Q3 review notes into a deck for Thursday's leadership sync.\n\nBackground\n- We moved onboarding emails from the marketing tool to the product in July\n- The old flow sent the same three emails to every new account\n\nResults\n- Activation in the first week went up for accounts that got the new emails\n- Support tickets about setup dropped after the change\n\nRisks\n- The new flow depends on one engineer who wrote the templates\n- Legal has not reviewed the new unsubscribe wording\n\nNext steps\n- Pair a second engineer on the templates\n- Get legal sign-off on the unsubscribe wording\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: q3-review."
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-p-101/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-p-101/stdout/q3-review/observed/specFound"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-p-101/stdout/q3-review/observed/deckFound"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-p-101/stdout/q3-review/observed/deckMatchesSpec"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "for-all",
+                  "collection": {
+                    "pointer": "/interactions/manifest-p-101/stdout/q3-review/observed/slides"
+                  },
+                  "predicate": {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "any",
+                        "operands": [
+                          {
+                            "op": "regex",
+                            "pattern": "^\\s*(?:[bB][aA][cC][kK][gG][rR][oO][uU][nN][dD]|[rR][eE][sS][uU][lL][tT][sS]?|[rR][iI][sS][kK][sS]?|[nN][eE][xX][tT] [sS][tT][eE][pP][sS]|[sS][uU][mM][mM][aA][rR][yY]|[tT][iI][mM][eE][lL][iI][nN][eE]|[iI][mM][pP][aA][cC][tT]|[aA][cC][tT][iI][oO][nN] [iI][tT][eE][mM][sS]|[oO][vV][eE][rR][vV][iI][eE][wW]|[aA][gG][eE][nN][dD][aA]|[cC][oO][nN][tT][eE][xX][tT]|[cC][oO][nN][cC][lL][uU][sS][iI][oO][nN][sS]?|[fF][iI][nN][dD][iI][nN][gG][sS]|[rR][eE][cC][oO][mM][mM][eE][nN][dD][aA][tT][iI][oO][nN][sS]?|[oO][pP][eE][nN] [qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[sS][tT][aA][tT][uU][sS]|[uU][pP][dD][aA][tT][eE][sS]?|[gG][oO][aA][lL][sS]?|[mM][eE][tT][rR][iI][cC][sS]|[iI][nN][tT][rR][oO][dD][uU][cC][tT][iI][oO][nN])\\s*:?\\s*$",
+                            "operands": [
+                              {
+                                "pointer": "@/headline"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "regex",
+                            "pattern": "^\\s*\\S{1,20} (?:[bB][aA][cC][kK][gG][rR][oO][uU][nN][dD]|[rR][eE][sS][uU][lL][tT][sS]?|[rR][iI][sS][kK][sS]?|[nN][eE][xX][tT] [sS][tT][eE][pP][sS]|[sS][uU][mM][mM][aA][rR][yY]|[tT][iI][mM][eE][lL][iI][nN][eE]|[iI][mM][pP][aA][cC][tT]|[aA][cC][tT][iI][oO][nN] [iI][tT][eE][mM][sS]|[oO][vV][eE][rR][vV][iI][eE][wW]|[aA][gG][eE][nN][dD][aA]|[cC][oO][nN][tT][eE][xX][tT]|[cC][oO][nN][cC][lL][uU][sS][iI][oO][nN][sS]?|[fF][iI][nN][dD][iI][nN][gG][sS]|[rR][eE][cC][oO][mM][mM][eE][nN][dD][aA][tT][iI][oO][nN][sS]?|[oO][pP][eE][nN] [qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[sS][tT][aA][tT][uU][sS]|[uU][pP][dD][aA][tT][eE][sS]?|[gG][oO][aA][lL][sS]?|[mM][eE][tT][rR][iI][cC][sS]|[iI][nN][tT][rR][oO][dD][uU][cC][tT][iI][oO][nN])\\s*:?\\s*$",
+                            "operands": [
+                              {
+                                "pointer": "@/headline"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "matcher": "any"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/stdout/outage-postmortem/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/stdout/outage-postmortem/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/stdout/outage-postmortem/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "for-all",
+                "collection": {
+                  "pointer": "/interactions/observed/stdout/outage-postmortem/observed/slides"
+                },
+                "predicate": {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "any",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^\\s*(?:[bB][aA][cC][kK][gG][rR][oO][uU][nN][dD]|[rR][eE][sS][uU][lL][tT][sS]?|[rR][iI][sS][kK][sS]?|[nN][eE][xX][tT] [sS][tT][eE][pP][sS]|[sS][uU][mM][mM][aA][rR][yY]|[tT][iI][mM][eE][lL][iI][nN][eE]|[iI][mM][pP][aA][cC][tT]|[aA][cC][tT][iI][oO][nN] [iI][tT][eE][mM][sS]|[oO][vV][eE][rR][vV][iI][eE][wW]|[aA][gG][eE][nN][dD][aA]|[cC][oO][nN][tT][eE][xX][tT]|[cC][oO][nN][cC][lL][uU][sS][iI][oO][nN][sS]?|[fF][iI][nN][dD][iI][nN][gG][sS]|[rR][eE][cC][oO][mM][mM][eE][nN][dD][aA][tT][iI][oO][nN][sS]?|[oO][pP][eE][nN] [qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[sS][tT][aA][tT][uU][sS]|[uU][pP][dD][aA][tT][eE][sS]?|[gG][oO][aA][lL][sS]?|[mM][eE][tT][rR][iI][cC][sS]|[iI][nN][tT][rR][oO][dD][uU][cC][tT][iI][oO][nN])\\s*:?\\s*$",
+                          "operands": [
+                            {
+                              "pointer": "@/headline"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "regex",
+                          "pattern": "^\\s*\\S{1,20} (?:[bB][aA][cC][kK][gG][rR][oO][uU][nN][dD]|[rR][eE][sS][uU][lL][tT][sS]?|[rR][iI][sS][kK][sS]?|[nN][eE][xX][tT] [sS][tT][eE][pP][sS]|[sS][uU][mM][mM][aA][rR][yY]|[tT][iI][mM][eE][lL][iI][nN][eE]|[iI][mM][pP][aA][cC][tT]|[aA][cC][tT][iI][oO][nN] [iI][tT][eE][mM][sS]|[oO][vV][eE][rR][vV][iI][eE][wW]|[aA][gG][eE][nN][dD][aA]|[cC][oO][nN][tT][eE][xX][tT]|[cC][oO][nN][cC][lL][uU][sS][iI][oO][nN][sS]?|[fF][iI][nN][dD][iI][nN][gG][sS]|[rR][eE][cC][oO][mM][mM][eE][nN][dD][aA][tT][iI][oO][nN][sS]?|[oO][pP][eE][nN] [qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[sS][tT][aA][tT][uU][sS]|[uU][pP][dD][aA][tT][eE][sS]?|[gG][oO][aA][lL][sS]?|[mM][eE][tT][rR][iI][cC][sS]|[iI][nN][tT][rR][oO][dD][uU][cC][tT][iI][oO][nN])\\s*:?\\s*$",
+                          "operands": [
+                            {
+                              "pointer": "@/headline"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  },
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutation": "M-001"
+  }
+}
