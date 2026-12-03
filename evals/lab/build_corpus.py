@@ -300,7 +300,9 @@ def defect_check(leg, case, tag):
     answer = f"/interactions/{leg}/stdout/{case['id']}"
     failing = [negate(predicate(answer, check)) for check in case["checks"] if check["tag"] == tag]
     if tag in ("link", "silent"):
-        present = [regex(f"{answer}/message", "^[\\s\\S]*\\S[\\s\\S]*$")]
+        # Equality, not a regex: probe signatures run under eval-quality's fixed 1,000,000-step regex budget,
+        # which a regex over a long reply exhausted (P-028, run 20261203T200214487Z-ff099c39).
+        present = [negate(equals(f"{answer}/message", ""))]
     elif tag == "in-place":
         present = [equals(f"{answer}/observed/specFound", True)]
     else:

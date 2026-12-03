@@ -46,11 +46,18 @@
               ]
             },
             {
-              "op": "regex",
-              "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+              "op": "not",
               "operands": [
                 {
-                  "pointer": "/interactions/manifest-p-108/stdout/standup-link/message"
+                  "op": "equality",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/manifest-p-108/stdout/standup-link/message"
+                    },
+                    {
+                      "literal": ""
+                    }
+                  ]
                 }
               ]
             },
@@ -169,11 +176,18 @@
             ]
           },
           {
-            "op": "regex",
-            "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+            "op": "not",
             "operands": [
               {
-                "pointer": "/interactions/observed/stdout/hiring-update/message"
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/stdout/hiring-update/message"
+                  },
+                  {
+                    "literal": ""
+                  }
+                ]
               }
             ]
           },
