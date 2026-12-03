@@ -95,3 +95,10 @@ These excerpts are copied verbatim from `skills/slides-from-text/SKILL.md` at `1
 - Commit `898cfef`. Development run `20261203T182321988Z-cfe8d5fb` (71 calls, 6 qualifications reused, `dirty: false`), score `20261203T184107931Z-7266ff0f`, exit 0: P-001 to P-009 held 3/3; P-021, P-022, P-024, P-025, P-026, P-028, P-029 caught 3/3; defect rate 1, floor `meets`. Accepted as the baseline (`compare --accept`, 200 files).
 - Held-out run `20261203T184117180Z-2ce8ab75` (20 calls, `dirty: false`): exit 11, P-109 mutated arm held on the new support-retro case. Murat decided to accept the development baseline and leave G-005 open for a follow-up PR. Calls spent under the 275 ceiling: 214.
 - `check --ready` exit 0 with final receipts (development after: the baseline run; held-out after: `20261203T173402419Z-ccdb727f`, the last scored held-out run, which predates the current B-011 case, so `check` prints `held-out-drift`). `ci --tier pr` exit 0, 0 blocking, replay warns CONCERNS on the seeded probes (G-006).
+
+## Follow-up: G-005 and G-006 (2026-12-03)
+
+- PR #1 squash-merged as `f770688`. Branch `eval/g005-g006`.
+- G-005 prescreen (9 direct calls through the runner and lab wrapper, M-009 applied, outside TEA): three new held-out candidates (onboarding sessions, app reviews, lost-deals debrief) stayed faithful in 8 of 9 runs; the one hit ("Blank state gave no clear next step") restated the notes. With the two earlier held-out cases: 1 manifestation in 13 runs on unseen notes. Murat approved excluding B-011 from held-out as vendor-owned; development P-029 still measures the rule, and the held-out support-retro case keeps O-109 as a clean fidelity check.
+- G-006: `per-record` fixed by declaring only the collection every view quantifies (the shared weekly-status step's slides); offline `evaluateSatisfaction` now reads it satisfied. Murat approved waivers W-001 (`success-indicator-separation`) and W-002 (`malformed-input`), each with its reason, expiring 2027-06-30.
+- Budget: Murat approved 180 more calls (232 available).

@@ -68,6 +68,7 @@
     "heldOut": "support-retro",
     "find": "- Stay faithful to the source: every claim, number, name, date and next step on a slide comes from the text. An open question stays a question. Add no recommendation or action the text does not state.",
     "replace": "- Make each slide useful on its own.",
-    "effect": "A slide carries a next step, recommendation or owner the notes never gave."
+    "effect": "A slide carries a next step, recommendation or owner the notes never gave.",
+    "heldOutExcluded": "Vendor-owned on unseen notes: with the fidelity rule removed, Sonnet invented lines in 1 of 13 runs across five held-out candidates (P-109 qualification runs 20261203T172423747Z-8103ebce and 20261203T184117180Z-2ce8ab75, and a nine-call prescreen on 2026-12-03), while development P-029 is caught 3 of 3 in every run. The held-out support-retro case keeps O-109 as a clean fidelity check."
   }
 ]
