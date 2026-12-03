@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 2,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "policyId": "slides-from-text-v1",
+  "severityFloor": "material",
+  "confidenceThreshold": 0.5,
+  "catchThreshold": 0.6,
+  "cleanControlTolerance": 0.34,
+  "minimumTrialCount": 3,
+  "reExecutionCap": 2,
+  "remediationCap": 3,
+  "regexMatchStepBudget": 10000000
+}

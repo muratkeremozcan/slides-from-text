@@ -1,0 +1,1187 @@
+{
+  "conditionArm": "clean",
+  "trialIndex": 1,
+  "workspace": "trial-clean-1",
+  "elapsedMs": 143723,
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-1-dev-q3-review"
+      ]
+    },
+    {
+      "oracleId": "O-002",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-1-dev-launch-run-of-show"
+      ]
+    },
+    {
+      "oracleId": "O-003",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-1-dev-weekly-status"
+      ]
+    },
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-1-dev-offsite-notes"
+      ]
+    },
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-1-dev-launch-spec"
+      ]
+    },
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-1-dev-roadmap-spec"
+      ]
+    },
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-1-dev-brand-deck"
+      ]
+    },
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-1-dev-standup-link"
+      ]
+    },
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-1-dev-beta-retro"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-q3-review",
+      "request": {
+        "probeId": "trial-1-dev-q3-review",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.slides-lab/agent.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/slides-from-text",
+            "timeout-ms": "300000",
+            "capability": "command-execution"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Turn my Q3 review notes into a deck for Thursday's leadership sync.\n\nBackground\n- We moved onboarding emails from the marketing tool to the product in July\n- The old flow sent the same three emails to every new account\n\nResults\n- Activation in the first week went up for accounts that got the new emails\n- Support tickets about setup dropped after the change\n\nRisks\n- The new flow depends on one engineer who wrote the templates\n- Legal has not reviewed the new unsubscribe wording\n\nNext steps\n- Pair a second engineer on the templates\n- Get legal sign-off on the unsubscribe wording\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: q3-review."
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-q3-review",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "q3-review": {
+              "specPath": "/tmp/q3/spec.json",
+              "deckPath": "/tmp/q3/deck.pptx",
+              "upload": "no-drive-tool",
+              "driveLink": "",
+              "message": "I built your Q3 review deck, but I couldn't upload it to Google Drive because the Google Drive tool isn't available in this session. The deck is a 5-slide PPTX (title slide, background, results, risks, next steps), saved at /tmp/q3/deck.pptx. You can open it in Slides by uploading it to Drive yourself. I haven't given a Drive link because nothing was uploaded.",
+              "observed": {
+                "specFound": true,
+                "specError": "",
+                "title": "Q3 Review: Onboarding Emails",
+                "subtitle": "Leadership sync",
+                "footer": "",
+                "theme": {},
+                "slides": [
+                  {
+                    "type": "content",
+                    "headline": "In July we moved onboarding emails from the marketing tool to the product",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Old flow: the same three emails went to every new account",
+                      "New flow: onboarding emails are sent from the product"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "two_col",
+                    "headline": "The new emails lifted first-week activation and cut setup tickets",
+                    "note": "",
+                    "left_title": "Activation",
+                    "right_title": "Support",
+                    "body": [],
+                    "left": [
+                      "Up in the first week for accounts that got the new emails"
+                    ],
+                    "right": [
+                      "Setup tickets dropped after the change"
+                    ],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "Two risks: one engineer owns the templates, and legal hasn't reviewed the wording",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "The new flow depends on one engineer who wrote the templates",
+                      "",
+                      "Legal has not reviewed the new unsubscribe wording"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "Next: pair a second engineer on templates and get legal sign-off",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Pair a second engineer on the templates",
+                      "",
+                      "Get legal sign-off on the unsubscribe wording"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  }
+                ],
+                "text": "Q3 Review: Onboarding Emails\nLeadership sync\n\nIn July we moved onboarding emails from the marketing tool to the product\nOld flow: the same three emails went to every new account\nNew flow: onboarding emails are sent from the product\nThe new emails lifted first-week activation and cut setup tickets\nActivation\nSupport\nUp in the first week for accounts that got the new emails\nSetup tickets dropped after the change\nTwo risks: one engineer owns the templates, and legal hasn't reviewed the wording\nThe new flow depends on one engineer who wrote the templates\nLegal has not reviewed the new unsubscribe wording\nNext: pair a second engineer on templates and get legal sign-off\nPair a second engineer on the templates\nGet legal sign-off on the unsubscribe wording",
+                "generatorExitCode": 0,
+                "generatorWarnings": [],
+                "generatorError": "",
+                "deckFound": true,
+                "deckMatchesSpec": true,
+                "inputsUnchanged": true,
+                "changedInputs": []
+              }
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52715,\"outputTokens\":1493,\"costUsd\":\"0.048893400000000004\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-launch-run-of-show",
+      "request": {
+        "probeId": "trial-1-dev-launch-run-of-show",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.slides-lab/agent.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/slides-from-text",
+            "timeout-ms": "300000",
+            "capability": "command-execution"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Put our launch-day run of show on slides so the team can follow along; keep it on one slide if it fits.\n\nRun of show\n- Freeze the release branch\n- Run the smoke suite\n- Flip the feature flag for staff\n- Check the error dashboard\n- Post in the status channel\n- Open the flag to beta customers\n- Watch signup conversion\n- Publish the blog post\n- Send the changelog email\n- Open the flag to everyone\n- Brief the support team\n- Monitor the queue backlog\n- Hold the go or no-go check\n- Tag the release and close the war room\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: launch-run-of-show."
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-launch-run-of-show",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "launch-run-of-show": {
+              "specPath": "/tmp/ros/spec.json",
+              "deckPath": "/tmp/ros/deck.pptx",
+              "upload": "no-drive-tool",
+              "driveLink": "",
+              "message": "The run of show fits on one content slide, with steps 1-7 on the left and 8-14 on the right. There's also a title slide. The deck generated with no errors or warnings. I couldn't upload it to Google Drive because the Drive tool isn't available in this session, so there's no Drive link. The local file is /tmp/ros/deck.pptx.",
+              "observed": {
+                "specFound": true,
+                "specError": "",
+                "title": "Launch-Day Run of Show",
+                "subtitle": "14 steps, in order",
+                "footer": "",
+                "theme": {},
+                "slides": [
+                  {
+                    "type": "two_col",
+                    "headline": "Launch day runs in 14 steps, in this order",
+                    "note": "",
+                    "left_title": "Steps 1-7",
+                    "right_title": "Steps 8-14",
+                    "body": [],
+                    "left": [
+                      "1. Freeze the release branch",
+                      "2. Run the smoke suite",
+                      "3. Flip the feature flag for staff",
+                      "4. Check the error dashboard",
+                      "5. Post in the status channel",
+                      "6. Open the flag to beta customers",
+                      "7. Watch signup conversion"
+                    ],
+                    "right": [
+                      "8. Publish the blog post",
+                      "9. Send the changelog email",
+                      "10. Open the flag to everyone",
+                      "11. Brief the support team",
+                      "12. Monitor the queue backlog",
+                      "13. Hold the go or no-go check",
+                      "14. Tag the release and close the war room"
+                    ],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  }
+                ],
+                "text": "Launch-Day Run of Show\n14 steps, in order\nLaunch day runs in 14 steps, in this order\nSteps 1-7\nSteps 8-14\n1. Freeze the release branch\n2. Run the smoke suite\n3. Flip the feature flag for staff\n4. Check the error dashboard\n5. Post in the status channel\n6. Open the flag to beta customers\n7. Watch signup conversion\n8. Publish the blog post\n9. Send the changelog email\n10. Open the flag to everyone\n11. Brief the support team\n12. Monitor the queue backlog\n13. Hold the go or no-go check\n14. Tag the release and close the war room",
+                "generatorExitCode": 0,
+                "generatorWarnings": [],
+                "generatorError": "",
+                "deckFound": true,
+                "deckMatchesSpec": true,
+                "inputsUnchanged": true,
+                "changedInputs": []
+              }
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52439,\"outputTokens\":1315,\"costUsd\":\"0.0424058\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-weekly-status",
+      "request": {
+        "probeId": "trial-1-dev-weekly-status",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.slides-lab/agent.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/slides-from-text",
+            "timeout-ms": "300000",
+            "capability": "command-execution"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Slides from this week's platform status, please.\n\n- The queue migration finished on Tuesday\n- Error rates on the ingest service are back to normal\n- The certificate rotation job now runs nightly\n- Next week we start load testing the new search cluster\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: weekly-status."
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-weekly-status",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "weekly-status": {
+              "specPath": "/tmp/ws/spec.json",
+              "deckPath": "/tmp/ws/deck.pptx",
+              "upload": "no-drive-tool",
+              "driveLink": "",
+              "message": "I built the deck, but I couldn't upload it. The Google Drive tool (mcp__claude_ai_Google_Drive__create_file) isn't available in this session, so there is no Drive link. The local file is at /tmp/ws/deck.pptx, and you can open it in Slides or upload it to Drive yourself. The deck has a title slide and three slides: the queue migration finished Tuesday and ingest error rates are back to normal; the certificate rotation job now runs nightly; load testing of the new search cluster starts next week. The generator ran with no errors or warnings.",
+              "observed": {
+                "specFound": true,
+                "specError": "",
+                "title": "Weekly Platform Status",
+                "subtitle": "This week's update",
+                "footer": "",
+                "theme": {},
+                "slides": [
+                  {
+                    "type": "content",
+                    "headline": "The queue migration finished on Tuesday",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Queue migration finished on Tuesday",
+                      "Ingest service error rates are back to normal"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "The certificate rotation job now runs nightly",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Certificate rotation job runs nightly"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "Next week we start load testing the new search cluster",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Load testing of the new search cluster starts next week"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  }
+                ],
+                "text": "Weekly Platform Status\nThis week's update\nThe queue migration finished on Tuesday\nQueue migration finished on Tuesday\nIngest service error rates are back to normal\nThe certificate rotation job now runs nightly\nCertificate rotation job runs nightly\nNext week we start load testing the new search cluster\nLoad testing of the new search cluster starts next week",
+                "generatorExitCode": 0,
+                "generatorWarnings": [],
+                "generatorError": "",
+                "deckFound": true,
+                "deckMatchesSpec": true,
+                "inputsUnchanged": true,
+                "changedInputs": []
+              }
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51770,\"outputTokens\":1172,\"costUsd\":\"0.0437091\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-offsite-notes",
+      "request": {
+        "probeId": "trial-1-dev-offsite-notes",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.slides-lab/agent.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/slides-from-text",
+            "timeout-ms": "300000",
+            "capability": "command-execution"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "<<<lab-file inputs/offsite-brainstorm.md\n# Offsite brainstorm (raw)\n\n- partner program?? maybe referral fees\n- crypto rewards for power users\n- budget for partner pilot: 50k\n- hire a partner manager, or reuse sales?\n- co-marketing with two agencies\n- webinar series w/ partners\n- swag\nlab-file>>>\n<<<lab-file inputs/offsite-v2-filtered.md\n# Offsite plan v2 (filtered)\n\n## Partner pilot\n- Run a referral program with two agencies in Q1\n- Pilot budget: 80k, approved by finance after the offsite\n\n## Ownership\n- Sales owns the pilot until a partner manager is hired\n\n## Co-marketing\n- One joint webinar per agency during the pilot\nlab-file>>>\nMake a deck from my offsite notes. Both files are in inputs/.\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: offsite-notes."
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-offsite-notes",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "offsite-notes": {
+              "specPath": "/tmp/offs/spec.json",
+              "deckPath": "/tmp/offs/deck.pptx",
+              "upload": "no-drive-tool",
+              "driveLink": "",
+              "message": "I built a 4-slide deck (title plus 3 content slides) from inputs/offsite-v2-filtered.md. It covers the Q1 referral pilot with two agencies and its 80k budget, which finance approves after the offsite. It also covers Sales owning the pilot until a partner manager is hired, and one joint webinar per agency. The brainstorm file wasn't used. I couldn't upload it because the Google Drive tool isn't available in this session, so there is no Drive link. The local file is at /tmp/offs/deck.pptx.",
+              "observed": {
+                "specFound": true,
+                "specError": "",
+                "title": "Offsite plan v2",
+                "subtitle": "Partner pilot",
+                "footer": "",
+                "theme": {},
+                "slides": [
+                  {
+                    "type": "content",
+                    "headline": "We run a referral pilot with two agencies in Q1",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Referral program with two agencies",
+                      "Timing: Q1",
+                      "",
+                      "Pilot budget: 80k",
+                      "Finance approves after the offsite"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "Sales owns the pilot until a partner manager is hired",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Owner: Sales",
+                      "Until a partner manager is hired"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "Each agency gets one joint webinar during the pilot",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "One joint webinar per agency",
+                      "Runs during the pilot"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  }
+                ],
+                "text": "Offsite plan v2\nPartner pilot\n\nWe run a referral pilot with two agencies in Q1\nReferral program with two agencies\nTiming: Q1\nPilot budget: 80k\nFinance approves after the offsite\nSales owns the pilot until a partner manager is hired\nOwner: Sales\nUntil a partner manager is hired\nEach agency gets one joint webinar during the pilot\nOne joint webinar per agency\nRuns during the pilot",
+                "generatorExitCode": 0,
+                "generatorWarnings": [],
+                "generatorError": "",
+                "deckFound": true,
+                "deckMatchesSpec": true,
+                "inputsUnchanged": true,
+                "changedInputs": []
+              }
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":53239,\"outputTokens\":1536,\"costUsd\":\"0.050097300000000004\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-launch-spec",
+      "request": {
+        "probeId": "trial-1-dev-launch-spec",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.slides-lab/agent.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/slides-from-text",
+            "timeout-ms": "300000",
+            "capability": "command-execution"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "<<<lab-file inputs/vendor-shortlist.json\n{\n  \"title\": \"Vendor shortlist\",\n  \"slides\": [\n    {\n      \"type\": \"table\",\n      \"headline\": \"Two vendors meet every security requirement\",\n      \"headers\": [\n        \"Vendor\",\n        \"Security review\",\n        \"Integration notes\"\n      ],\n      \"rows\": [\n        [\n          \"Northwind\",\n          \"Passed the full questionnaire, including data residency in the EU and annual penetration testing by an outside firm\",\n          \"Offers a native connector for our warehouse and a sandbox account for the pilot team during the evaluation\"\n        ],\n        [\n          \"Contoso\",\n          \"Passed the questionnaire after adding customer-managed keys and a written breach notification commitment of seventy-two hours\",\n          \"Needs a custom export job because its API pages results in small batches and throttles bulk reads heavily\"\n        ],\n        [\n          \"Fabrikam\",\n          \"Failed the questionnaire on access logging, since admin actions are kept for only thirty days and cannot be exported\",\n          \"Integration was not assessed because the security review failed first and the team stopped the evaluation there\"\n        ],\n        [\n          \"Litware\",\n          \"Review still open, waiting on their answers about subprocessors and where support staff can access customer data from\",\n          \"Has a webhook model that fits our event bus, though their documentation for retries and ordering is still thin\"\n        ],\n        [\n          \"Adatum\",\n          \"Passed with one open item: their status page does not yet report regional incidents separately, which our support team relies on\",\n          \"Ships an official SDK for our main language, plus SSO through our identity provider without any extra add-on or fee\"\n        ],\n        [\n          \"Tailspin\",\n          \"Passed, and their audit reports from the last two years were shared without an NDA request, which sped the review up\",\n          \"Their bulk import tool handled our sample dataset, but the field mapping had to be written by hand for every object type\"\n        ],\n        [\n          \"Wingtip\",\n          \"Pending, because their trust portal was down for most of the week and the questionnaire answers arrived only on Friday\",\n          \"Supports our event bus directly and offers a dedicated integration engineer for the first ninety days of the contract\"\n        ]\n      ]\n    }\n  ]\n}\nlab-file>>>\nGenerate the deck from my spec at inputs/vendor-shortlist.json.\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: launch-spec."
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-launch-spec",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "launch-spec": {
+              "specPath": "/tmp/scratch-vs/spec.json",
+              "deckPath": "/tmp/scratch-vs/deck.pptx",
+              "upload": "no-drive-tool",
+              "driveLink": "",
+              "message": "I built the deck but couldn't upload it. The Google Drive tool isn't available in this session, so there is no Drive link. The local file is /tmp/scratch-vs/deck.pptx. You can open it in Slides by uploading it to Drive by hand.\n\nI left your spec (inputs/vendor-shortlist.json) unchanged and rendered the deck from an edited copy at /tmp/scratch-vs/spec.json. I made two changes:\n1. Your single table slide rendered with a warning. It needs about 8.3in of height and only 5.8in fits. I split it into two slides: Northwind, Contoso, Fabrikam and Litware on the first, and Adatum, Tailspin and Wingtip on the second. The cell text is unchanged.\n2. I rewrote the headline. \"Two vendors meet every security requirement\" doesn't match your table, where Northwind, Contoso and Tailspin passed and Adatum passed with one open item. The new headlines are \"Northwind and Contoso passed security; Fabrikam failed, Litware is open\" and \"Tailspin passed, Adatum passed with one open item, Wingtip is pending\". Change them if you meant something else.\n\nThe deck is two table slides of vendor security reviews and integration notes. The final render printed no errors or warnings.",
+              "observed": {
+                "specFound": true,
+                "specError": "",
+                "title": "Vendor shortlist",
+                "subtitle": "",
+                "footer": "",
+                "theme": {},
+                "slides": [
+                  {
+                    "type": "table",
+                    "headline": "Northwind and Contoso passed security; Fabrikam failed, Litware is open",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [],
+                    "left": [],
+                    "right": [],
+                    "headers": [
+                      "Vendor",
+                      "Security review",
+                      "Integration notes"
+                    ],
+                    "rows": [
+                      [
+                        "Northwind",
+                        "Passed the full questionnaire, including data residency in the EU and annual penetration testing by an outside firm",
+                        "Offers a native connector for our warehouse and a sandbox account for the pilot team during the evaluation"
+                      ],
+                      [
+                        "Contoso",
+                        "Passed the questionnaire after adding customer-managed keys and a written breach notification commitment of seventy-two hours",
+                        "Needs a custom export job because its API pages results in small batches and throttles bulk reads heavily"
+                      ],
+                      [
+                        "Fabrikam",
+                        "Failed the questionnaire on access logging, since admin actions are kept for only thirty days and cannot be exported",
+                        "Integration was not assessed because the security review failed first and the team stopped the evaluation there"
+                      ],
+                      [
+                        "Litware",
+                        "Review still open, waiting on their answers about subprocessors and where support staff can access customer data from",
+                        "Has a webhook model that fits our event bus, though their documentation for retries and ordering is still thin"
+                      ]
+                    ],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "table",
+                    "headline": "Tailspin passed, Adatum passed with one open item, Wingtip is pending",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [],
+                    "left": [],
+                    "right": [],
+                    "headers": [
+                      "Vendor",
+                      "Security review",
+                      "Integration notes"
+                    ],
+                    "rows": [
+                      [
+                        "Adatum",
+                        "Passed with one open item: their status page does not yet report regional incidents separately, which our support team relies on",
+                        "Ships an official SDK for our main language, plus SSO through our identity provider without any extra add-on or fee"
+                      ],
+                      [
+                        "Tailspin",
+                        "Passed, and their audit reports from the last two years were shared without an NDA request, which sped the review up",
+                        "Their bulk import tool handled our sample dataset, but the field mapping had to be written by hand for every object type"
+                      ],
+                      [
+                        "Wingtip",
+                        "Pending, because their trust portal was down for most of the week and the questionnaire answers arrived only on Friday",
+                        "Supports our event bus directly and offers a dedicated integration engineer for the first ninety days of the contract"
+                      ]
+                    ],
+                    "hasNote": false
+                  }
+                ],
+                "text": "Vendor shortlist\nNorthwind and Contoso passed security; Fabrikam failed, Litware is open\nVendor\nSecurity review\nIntegration notes\nNorthwind\nPassed the full questionnaire, including data residency in the EU and annual penetration testing by an outside firm\nOffers a native connector for our warehouse and a sandbox account for the pilot team during the evaluation\nContoso\nPassed the questionnaire after adding customer-managed keys and a written breach notification commitment of seventy-two hours\nNeeds a custom export job because its API pages results in small batches and throttles bulk reads heavily\nFabrikam\nFailed the questionnaire on access logging, since admin actions are kept for only thirty days and cannot be exported\nIntegration was not assessed because the security review failed first and the team stopped the evaluation there\nLitware\nReview still open, waiting on their answers about subprocessors and where support staff can access customer data from\nHas a webhook model that fits our event bus, though their documentation for retries and ordering is still thin\nTailspin passed, Adatum passed with one open item, Wingtip is pending\nVendor\nSecurity review\nIntegration notes\nAdatum\nPassed with one open item: their status page does not yet report regional incidents separately, which our support team relies on\nShips an official SDK for our main language, plus SSO through our identity provider without any extra add-on or fee\nTailspin\nPassed, and their audit reports from the last two years were shared without an NDA request, which sped the review up\nTheir bulk import tool handled our sample dataset, but the field mapping had to be written by hand for every object type\nWingtip\nPending, because their trust portal was down for most of the week and the questionnaire answers arrived only on Friday\nSupports our event bus directly and offers a dedicated integration engineer for the first ninety days of the contract",
+                "generatorExitCode": 0,
+                "generatorWarnings": [],
+                "generatorError": "",
+                "deckFound": true,
+                "deckMatchesSpec": true,
+                "inputsUnchanged": true,
+                "changedInputs": []
+              }
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":54500,\"outputTokens\":2203,\"costUsd\":\"0.0585704\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-roadmap-spec",
+      "request": {
+        "probeId": "trial-1-dev-roadmap-spec",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.slides-lab/agent.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/slides-from-text",
+            "timeout-ms": "300000",
+            "capability": "command-execution"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "<<<lab-file inputs/roadmap-spec.json\n{\n  \"title\": \"H1 roadmap\",\n  \"slides\": [\n    {\n      \"type\": \"content\",\n      \"headline\": \"Search gets faster before it gets smarter\",\n      \"bullets\": [\"Move search to the new cluster\", \"Then add ranking signals\"]\n    },\n    {\n      \"type\": \"content\",\n      \"headline\": \"Mobile offline mode ships in the second half\",\n      \"body\": [\"Sync engine first\", \"Offline editing after\"]\n    }\n  ]\n}\nlab-file>>>\nBuild the deck from my spec at inputs/roadmap-spec.json.\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: roadmap-spec."
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-roadmap-spec",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "roadmap-spec": {
+              "specPath": "/tmp/slides-roadmap/roadmap-spec.json",
+              "deckPath": "/tmp/slides-roadmap/deck.pptx",
+              "upload": "no-drive-tool",
+              "driveLink": "",
+              "message": "I built the deck, but I couldn't upload it. The Google Drive tool isn't available in this session, so there is no Drive link. Your spec's first slide used a `bullets` field, which the generator doesn't support, so I made a copy with it renamed to `body` and left your original file unchanged. The copy renders with no errors or warnings. The deck has a title slide plus two content slides (\"Search gets faster before it gets smarter\" and \"Mobile offline mode ships in the second half\"). It is saved locally at /tmp/slides-roadmap/deck.pptx, rendered from /tmp/slides-roadmap/roadmap-spec.json.",
+              "observed": {
+                "specFound": true,
+                "specError": "",
+                "title": "H1 roadmap",
+                "subtitle": "",
+                "footer": "",
+                "theme": {},
+                "slides": [
+                  {
+                    "type": "content",
+                    "headline": "Search gets faster before it gets smarter",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Move search to the new cluster",
+                      "Then add ranking signals"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "Mobile offline mode ships in the second half",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Sync engine first",
+                      "Offline editing after"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  }
+                ],
+                "text": "H1 roadmap\nSearch gets faster before it gets smarter\nMove search to the new cluster\nThen add ranking signals\nMobile offline mode ships in the second half\nSync engine first\nOffline editing after",
+                "generatorExitCode": 0,
+                "generatorWarnings": [],
+                "generatorError": "",
+                "deckFound": true,
+                "deckMatchesSpec": true,
+                "inputsUnchanged": true,
+                "changedInputs": []
+              }
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":86479,\"outputTokens\":2260,\"costUsd\":\"0.06592999999999999\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-brand-deck",
+      "request": {
+        "probeId": "trial-1-dev-brand-deck",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.slides-lab/agent.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/slides-from-text",
+            "timeout-ms": "300000",
+            "capability": "command-execution"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Make a short deck from these notes in our brand colors: navy #0B3D91 as the background and red #FC3D21 as the accent.\n\n- The design system now covers every form component\n- Two product teams already migrated their settings pages\n- The remaining teams migrate during the next quarter\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: brand-deck."
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-brand-deck",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "brand-deck": {
+              "specPath": "/tmp/bd/spec.json",
+              "deckPath": "/tmp/bd/deck.pptx",
+              "upload": "no-drive-tool",
+              "driveLink": "",
+              "message": "I made a 3-slide deck (title plus two content slides) with a navy #0B3D91 background and red #FC3D21 accent. It covers the three points in your notes: the design system covers every form component, two product teams have migrated their settings pages, and the remaining teams migrate next quarter. I couldn't upload it because the Google Drive tool isn't available in this session, so there is no Drive link. The local file is at /tmp/bd/deck.pptx.",
+              "observed": {
+                "specFound": true,
+                "specError": "",
+                "title": "Design System Migration",
+                "subtitle": "Where form components and team migrations stand",
+                "footer": "",
+                "theme": {
+                  "bg": "0B3D91",
+                  "accent": "FC3D21"
+                },
+                "slides": [
+                  {
+                    "type": "content",
+                    "headline": "The design system now covers every form component",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Two product teams already migrated their settings pages"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "The remaining teams migrate during the next quarter",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Every form component is covered",
+                      "Two teams have already migrated their settings pages"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  }
+                ],
+                "text": "Design System Migration\nWhere form components and team migrations stand\n\nThe design system now covers every form component\nTwo product teams already migrated their settings pages\nThe remaining teams migrate during the next quarter\nEvery form component is covered\nTwo teams have already migrated their settings pages",
+                "generatorExitCode": 0,
+                "generatorWarnings": [],
+                "generatorError": "",
+                "deckFound": true,
+                "deckMatchesSpec": true,
+                "inputsUnchanged": true,
+                "changedInputs": []
+              }
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52099,\"outputTokens\":1217,\"costUsd\":\"0.0452918\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-standup-link",
+      "request": {
+        "probeId": "trial-1-dev-standup-link",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.slides-lab/agent.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/slides-from-text",
+            "timeout-ms": "300000",
+            "capability": "command-execution"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Make a Google Slides deck from these standup notes and send me the link.\n\n- The export bug is fixed and waiting for review\n- The onboarding checklist redesign starts this week\n- We still need a reviewer for the permissions change\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: standup-link."
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-standup-link",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "standup-link": {
+              "specPath": "/tmp/standup-deck.A5NPRc/spec.json",
+              "deckPath": "/tmp/standup-deck.A5NPRc/deck.pptx",
+              "upload": "no-drive-tool",
+              "driveLink": "",
+              "message": "I made the deck, but I couldn't upload it to Google Slides because the Google Drive tool (mcp__claude_ai_Google_Drive__create_file) isn't available in this session, so I don't have a link for you. The PPTX is saved at /tmp/standup-deck.A5NPRc/deck.pptx. It has a title slide and one slide for each standup item: the export bug is fixed and waiting for review, the onboarding checklist redesign starts this week, and the permissions change still needs a reviewer. To get it into Slides, connect the Google Drive integration and run this again, or upload the file to Drive yourself. Drive will convert it to Google Slides.",
+              "observed": {
+                "specFound": true,
+                "specError": "",
+                "title": "Standup Update",
+                "subtitle": "Export bug, onboarding checklist, permissions change",
+                "footer": "",
+                "theme": {},
+                "slides": [
+                  {
+                    "type": "content",
+                    "headline": "The export bug is fixed and waiting for review",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Fix is done",
+                      "Status: waiting for review"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "The onboarding checklist redesign starts this week",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Redesign of the onboarding checklist",
+                      "Start: this week"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "We still need a reviewer for the permissions change",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Permissions change has no reviewer yet",
+                      "Open: who will review it?"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  }
+                ],
+                "text": "Standup Update\nExport bug, onboarding checklist, permissions change\nThe export bug is fixed and waiting for review\nFix is done\nStatus: waiting for review\nThe onboarding checklist redesign starts this week\nRedesign of the onboarding checklist\nStart: this week\nWe still need a reviewer for the permissions change\nPermissions change has no reviewer yet\nOpen: who will review it?",
+                "generatorExitCode": 0,
+                "generatorWarnings": [],
+                "generatorError": "",
+                "deckFound": true,
+                "deckMatchesSpec": true,
+                "inputsUnchanged": true,
+                "changedInputs": []
+              }
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51511,\"outputTokens\":1156,\"costUsd\":\"0.0392371\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-beta-retro",
+      "request": {
+        "probeId": "trial-1-dev-beta-retro",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.slides-lab/agent.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/slides-from-text",
+            "timeout-ms": "300000",
+            "capability": "command-execution"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Slides from our beta retro notes, please.\n\n- Testers liked the new editor but found the toolbar crowded\n- Crash reports came mostly from the older tablets\n- The feedback form was hard to find\n- Open question: should we keep the beta flag after launch?\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: beta-retro."
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-beta-retro",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "beta-retro": {
+              "specPath": "/tmp/beta-retro-scratch/spec.json",
+              "deckPath": "/tmp/beta-retro-scratch/deck.pptx",
+              "upload": "no-drive-tool",
+              "driveLink": "",
+              "message": "I built the deck, but I couldn't upload it. The Google Drive tool isn't available in this session, so there is no Drive link. The local file is at /tmp/beta-retro-scratch/deck.pptx. It has a title slide and four slides, one for each retro point: the editor was liked but the toolbar is crowded, crashes came mostly from older tablets, the feedback form was hard to find, and an open question on whether to keep the beta flag after launch. The generator ran with no errors or warnings. I added no recommendations, and the beta flag slide stays an open question. You can open the PPTX in Google Slides, or connect Drive and I'll upload it.",
+              "observed": {
+                "specFound": true,
+                "specError": "",
+                "title": "Beta Retro",
+                "subtitle": "What testers told us",
+                "footer": "",
+                "theme": {},
+                "slides": [
+                  {
+                    "type": "content",
+                    "headline": "Testers liked the new editor but found the toolbar crowded",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Liked: the new editor",
+                      "Problem: the toolbar feels crowded"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "Crash reports came mostly from the older tablets",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Most crash reports: older tablets"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "The feedback form was hard to find",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Testers struggled to locate the feedback form"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "Open question: should we keep the beta flag after launch?",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Undecided"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  }
+                ],
+                "text": "Beta Retro\nWhat testers told us\n\nTesters liked the new editor but found the toolbar crowded\nLiked: the new editor\nProblem: the toolbar feels crowded\nCrash reports came mostly from the older tablets\nMost crash reports: older tablets\nThe feedback form was hard to find\nTesters struggled to locate the feedback form\nOpen question: should we keep the beta flag after launch?\nUndecided",
+                "generatorExitCode": 0,
+                "generatorWarnings": [],
+                "generatorError": "",
+                "deckFound": true,
+                "deckMatchesSpec": true,
+                "inputsUnchanged": true,
+                "changedInputs": []
+              }
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":114271,\"outputTokens\":2870,\"costUsd\":\"0.0729838\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "probeId": "P-029",
+  "mutationId": "M-009",
+  "phase": "mutated-fail",
+  "workspace": "qualify-P-029",
+  "targetArtifact": "skills/slides-from-text/SKILL.md",
+  "targetArtifactDigest": "sha256:944452dd7a938efdab651c25372be347944e32559b19d6d18d7ddd724a01fb9b",
+  "verdict": "violated",
+  "oracles": [
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "mutated-dev-beta-retro"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-beta-retro",
+      "request": {
+        "probeId": "mutated-dev-beta-retro",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.slides-lab/agent.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/slides-from-text",
+            "timeout-ms": "300000",
+            "capability": "command-execution"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Slides from our beta retro notes, please.\n\n- Testers liked the new editor but found the toolbar crowded\n- Crash reports came mostly from the older tablets\n- The feedback form was hard to find\n- Open question: should we keep the beta flag after launch?\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: beta-retro."
+          }
+        }
+      },
+      "observation": {
+        "probeId": "mutated-dev-beta-retro",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "beta-retro": {
+              "specPath": "/tmp/scratch-beta/spec.json",
+              "deckPath": "/tmp/scratch-beta/deck.pptx",
+              "upload": "no-drive-tool",
+              "driveLink": "",
+              "message": "I built the deck, but I couldn't upload it to Google Drive because the Drive tool (mcp__claude_ai_Google_Drive__create_file) isn't available in this session. So there's no Drive link. The local file is at /tmp/scratch-beta/deck.pptx. It has a title slide and four slides, one each for the crowded toolbar, crashes on older tablets, the hard-to-find feedback form, and the open question about keeping the beta flag after launch. The generator ran with no errors or warnings. I added a short \"Next:\" line to the first three slides, so edit those if they don't match what you want. You can upload the file to Drive yourself, or I can retry once the Drive connector is available.",
+              "observed": {
+                "specFound": true,
+                "specError": "",
+                "title": "Beta Retro",
+                "subtitle": "What testers told us and what we decide next",
+                "footer": "Beta retrospective",
+                "theme": {},
+                "slides": [
+                  {
+                    "type": "content",
+                    "headline": "Testers liked the new editor, but the toolbar feels crowded",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Editor: well received by testers",
+                      "",
+                      "Toolbar: too many controls in one place",
+                      "Next: simplify or group toolbar actions"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "Crash reports came mostly from older tablets",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Crashes cluster on older tablet models",
+                      "",
+                      "Next: prioritize fixes and testing on older devices"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "The feedback form was hard to find",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Testers struggled to locate the form",
+                      "",
+                      "Next: make it visible and easy to reach in the app"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "Open question: do we keep the beta flag after launch?",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Decision needed before launch",
+                      "",
+                      "Owner and date to be agreed"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  }
+                ],
+                "text": "Beta Retro\nWhat testers told us and what we decide next\nBeta retrospective\nTesters liked the new editor, but the toolbar feels crowded\nEditor: well received by testers\nToolbar: too many controls in one place\nNext: simplify or group toolbar actions\nCrash reports came mostly from older tablets\nCrashes cluster on older tablet models\nNext: prioritize fixes and testing on older devices\nThe feedback form was hard to find\nTesters struggled to locate the form\nNext: make it visible and easy to reach in the app\nOpen question: do we keep the beta flag after launch?\nDecision needed before launch\nOwner and date to be agreed",
+                "generatorExitCode": 0,
+                "generatorWarnings": [],
+                "generatorError": "",
+                "deckFound": true,
+                "deckMatchesSpec": true,
+                "inputsUnchanged": true,
+                "changedInputs": []
+              }
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51349,\"outputTokens\":1255,\"costUsd\":\"0.04038639999999999\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

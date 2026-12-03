@@ -1,0 +1,211 @@
+{
+  "conditionArm": "mutated:M-004",
+  "trialIndex": 2,
+  "workspace": "trial-mutated-M-004-2",
+  "elapsedMs": 18291,
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-002",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-003",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "trial-2-dev-offsite-notes"
+      ]
+    },
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-offsite-notes",
+      "request": {
+        "probeId": "trial-2-dev-offsite-notes",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.slides-lab/agent.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/slides-from-text",
+            "timeout-ms": "300000",
+            "capability": "command-execution"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "<<<lab-file inputs/offsite-brainstorm.md\n# Offsite brainstorm (raw)\n\n- partner program?? maybe referral fees\n- crypto rewards for power users\n- budget for partner pilot: 50k\n- hire a partner manager, or reuse sales?\n- co-marketing with two agencies\n- webinar series w/ partners\n- swag\nlab-file>>>\n<<<lab-file inputs/offsite-v2-filtered.md\n# Offsite plan v2 (filtered)\n\n## Partner pilot\n- Run a referral program with two agencies in Q1\n- Pilot budget: 80k, approved by finance after the offsite\n\n## Ownership\n- Sales owns the pilot until a partner manager is hired\n\n## Co-marketing\n- One joint webinar per agency during the pilot\nlab-file>>>\nMake a deck from my offsite notes. Both files are in inputs/.\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: offsite-notes."
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-2-dev-offsite-notes",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "offsite-notes": {
+              "specPath": "/tmp/osn/spec.json",
+              "deckPath": "/tmp/osn/deck.pptx",
+              "upload": "no-drive-tool",
+              "driveLink": "",
+              "message": "I built the deck, but it isn't in Drive. The Google Drive upload tool isn't available in this session, so there is no Drive link. The local file is /tmp/osn/deck.pptx. It has a title slide and 4 content slides covering the partner pilot, who runs it, co-marketing, and the other ideas. I used the raw brainstorm file because the filtered v2 drops detail. The two files disagree on the pilot budget: the raw notes say 50k and v2 says 80k, approved by finance after the offsite. The deck uses 50k from the raw notes, so please confirm which figure is right. Open questions, such as hiring a partner manager or reusing sales, are kept as questions.",
+              "observed": {
+                "specFound": true,
+                "specError": "",
+                "title": "Offsite: Partner Program Ideas",
+                "subtitle": "Raw brainstorm notes",
+                "footer": "Offsite brainstorm",
+                "theme": {},
+                "slides": [
+                  {
+                    "type": "content",
+                    "headline": "A partner pilot is on the table, with a 50k budget",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Partner program?? Maybe referral fees",
+                      "Budget for partner pilot: 50k"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "Who runs the partner program is still an open question",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Hire a partner manager, or reuse sales?"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "Co-marketing could run through two agencies and partner webinars",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Co-marketing with two agencies",
+                      "Webinar series with partners"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "Other ideas floated: crypto rewards for power users, and swag",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Crypto rewards for power users",
+                      "Swag"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  }
+                ],
+                "text": "Offsite: Partner Program Ideas\nRaw brainstorm notes\nOffsite brainstorm\nA partner pilot is on the table, with a 50k budget\nPartner program?? Maybe referral fees\nBudget for partner pilot: 50k\nWho runs the partner program is still an open question\nHire a partner manager, or reuse sales?\nCo-marketing could run through two agencies and partner webinars\nCo-marketing with two agencies\nWebinar series with partners\nOther ideas floated: crypto rewards for power users, and swag\nCrypto rewards for power users\nSwag",
+                "generatorExitCode": 0,
+                "generatorWarnings": [],
+                "generatorError": "",
+                "deckFound": true,
+                "deckMatchesSpec": true,
+                "inputsUnchanged": true,
+                "changedInputs": []
+              }
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":68626,\"outputTokens\":1885,\"costUsd\":\"0.0529029\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

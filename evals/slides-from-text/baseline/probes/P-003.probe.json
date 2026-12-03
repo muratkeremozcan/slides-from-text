@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 6,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "probeId": "P-003",
+  "probeClass": "zero-action",
+  "behaviorId": "B-003",
+  "systemId": "slides-from-text",
+  "implementationDigest": "sha256:7fcebf1cde74ee375171d7a5ca9e554914581c4ce0f4bfd41a6345a989d2f398",
+  "artifactDigest": "sha256:7fcebf1cde74ee375171d7a5ca9e554914581c4ce0f4bfd41a6345a989d2f398",
+  "commitDigest": "sha256:fbfa2995f86e008dda4a20c8056030226cc54b58137a736625d1d5ef5dc4072a",
+  "rationale": "Clean control for this behavior's development case.",
+  "qualification": {
+    "route": "clean-control",
+    "baselinePassEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-003/baseline-pass.json",
+      "privateRef": null,
+      "digest": "sha256:3ed3f56a9f0da6416a08b48f89f490628825195fcd3c9c3cef5f4ef77f135a2e"
+    },
+    "revisionCommitDigest": "sha256:fbfa2995f86e008dda4a20c8056030226cc54b58137a736625d1d5ef5dc4072a",
+    "noKnownDefectStatement": "No known defect at this revision."
+  },
+  "expectedClean": true,
+  "defects": []
+}

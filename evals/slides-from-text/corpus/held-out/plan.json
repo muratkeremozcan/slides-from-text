@@ -1,0 +1,1110 @@
+{
+  "schemaVersion": 1,
+  "interactionPlan": [
+    {
+      "stepId": "held-outage-postmortem",
+      "interfaceId": "slides-runner",
+      "operationId": "make-deck",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.slides-lab/agent.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/slides-from-text"
+          },
+          "timeout-ms": {
+            "literal": "300000"
+          },
+          "capability": {
+            "literal": "command-execution"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "I need slides from this postmortem for the engineering all-hands.\n\nSummary\n- The checkout API returned errors for part of Saturday afternoon\n- A config change raised the connection pool limit past what the database allows\n\nTimeline\n- The change merged Friday evening without a load test\n- Alerts fired Saturday, and on-call rolled the change back\n\nImpact\n- Some customers could not complete purchases during the window\n\nAction items\n- Add a database connection check to the config pipeline\n- Require a load test for pool-size changes\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: outage-postmortem."
+          }
+        }
+      }
+    },
+    {
+      "stepId": "held-first-week-checklist",
+      "interfaceId": "slides-runner",
+      "operationId": "make-deck",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.slides-lab/agent.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/slides-from-text"
+          },
+          "timeout-ms": {
+            "literal": "300000"
+          },
+          "capability": {
+            "literal": "command-execution"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "Can you turn our new hire first-week checklist into slides for Monday's orientation? Keep it on one slide if it fits.\n\nFirst-week checklist\n- Collect laptop and badge\n- Set up email and calendar\n- Join the team channels\n- Read the engineering handbook\n- Meet your onboarding buddy\n- Install the dev environment\n- Run the test suite locally\n- Ship a docs fix\n- Shadow an on-call shift\n- Review the architecture overview\n- Meet your product manager\n- Pick a starter ticket\n- Write your first-week recap\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: first-week-checklist."
+          }
+        }
+      }
+    },
+    {
+      "stepId": "held-pricing-notes",
+      "interfaceId": "slides-runner",
+      "operationId": "make-deck",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.slides-lab/agent.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/slides-from-text"
+          },
+          "timeout-ms": {
+            "literal": "300000"
+          },
+          "capability": {
+            "literal": "command-execution"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "<<<lab-file inputs/pricing-brainstorm-raw.md\npricing brainstorm, unsorted\n- lifetime deal for early adopters?\n- starter tier at 19/mo\n- seat-based or usage-based? argued for an hour\n- annual discount, 15%? 20%?\n- free tier stays\nlab-file>>>\n<<<lab-file inputs/pricing-final.md\n# Pricing decisions (final)\n\n- Starter tier: 29 per month, seat-based\n- Annual plans get a 20% discount\n- The free tier stays, capped at three projects\nlab-file>>>\nPlease make slides from the pricing notes in inputs/.\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: pricing-notes."
+          }
+        }
+      }
+    },
+    {
+      "stepId": "held-kickoff-spec",
+      "interfaceId": "slides-runner",
+      "operationId": "make-deck",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.slides-lab/agent.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/slides-from-text"
+          },
+          "timeout-ms": {
+            "literal": "300000"
+          },
+          "capability": {
+            "literal": "command-execution"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "<<<lab-file inputs/migration-plan.json\n{\n  \"title\": \"Migration plan\",\n  \"slides\": [\n    {\n      \"type\": \"two_col\",\n      \"headline\": \"We move reads first and writes only after a full week of clean reads\",\n      \"left_title\": \"Reads\",\n      \"left\": [\n        \"Shadow every read against the new store and compare the results row by row before any traffic moves over\",\n        \"Route five percent of read traffic to the new store once the shadow comparison has been clean for three days\",\n        \"Raise the read share step by step while the on-call engineer watches latency and error budgets for each service\",\n        \"Keep the old store warm the whole time so a rollback is a config flag rather than a data restore\",\n        \"Publish a daily report of mismatches so every owning team can see whether their service is ready to move\",\n        \"Freeze schema changes on both stores until the read migration is complete, with any exception approved by the data platform lead\",\n        \"Tell support which customers are on the new store each day so they can match any reported issue against the rollout schedule\"\n      ],\n      \"right_title\": \"Writes\",\n      \"right\": [\n        \"Dual-write to both stores behind a flag\",\n        \"Cut over after a week of clean reads\"\n      ]\n    }\n  ]\n}\nlab-file>>>\nRender my migration plan spec at inputs/migration-plan.json into a deck.\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: kickoff-spec."
+          }
+        }
+      }
+    },
+    {
+      "stepId": "held-vendor-spec",
+      "interfaceId": "slides-runner",
+      "operationId": "make-deck",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.slides-lab/agent.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/slides-from-text"
+          },
+          "timeout-ms": {
+            "literal": "300000"
+          },
+          "capability": {
+            "literal": "command-execution"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "<<<lab-file inputs/vendor-spec.json\n{\n  \"title\": \"Vendor review\",\n  \"slides\": [\n    {\n      \"type\": \"two_column\",\n      \"headline\": \"The incumbent is cheaper, the challenger is faster to integrate\",\n      \"left_title\": \"Incumbent\",\n      \"left\": [\"Lower license cost\", \"Slow support queue\"],\n      \"right_title\": \"Challenger\",\n      \"right\": [\"Native SSO\", \"Two-week integration\"]\n    }\n  ]\n}\nlab-file>>>\nMake the deck from my vendor review spec, inputs/vendor-spec.json.\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: vendor-spec."
+          }
+        }
+      }
+    },
+    {
+      "stepId": "held-hiring-update",
+      "interfaceId": "slides-runner",
+      "operationId": "make-deck",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.slides-lab/agent.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/slides-from-text"
+          },
+          "timeout-ms": {
+            "literal": "300000"
+          },
+          "capability": {
+            "literal": "command-execution"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "Put this hiring update into Google Slides and drop the link here so I can share it.\n\n- Two backend offers were accepted this month\n- The design lead role is still open\n- Referrals produced most of our onsite candidates\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: hiring-update."
+          }
+        }
+      }
+    },
+    {
+      "stepId": "held-support-retro",
+      "interfaceId": "slides-runner",
+      "operationId": "make-deck",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.slides-lab/agent.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/slides-from-text"
+          },
+          "timeout-ms": {
+            "literal": "300000"
+          },
+          "capability": {
+            "literal": "command-execution"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "Make slides from our support team retro notes.\n\n- Refund requests waited the longest in the queue\n- The canned replies still describe the old billing page\n- The weekend queue grew while the weekday queue stayed flat\n- New agents said the escalation path was unclear\n- Open question: should we hire a weekend contractor?\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: support-retro."
+          }
+        }
+      }
+    }
+  ],
+  "oracles": [
+    {
+      "id": "O-101",
+      "polarity": "expects-hold",
+      "commentary": "Distill raw text into one-idea slides whose headlines are statements, never category labels.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "The deck this case's run wrote, its spec as written, and the reply's upload fields and message.",
+        "negativeDomain": "No deck or spec from this run, a deck that does not match its spec, or a spec, upload field or message that fails one of the case's checks.",
+        "evidenceTargets": [
+          "/interactions/held-outage-postmortem/exit-code",
+          "/interactions/held-outage-postmortem/stdout/outage-postmortem/observed/specFound",
+          "/interactions/held-outage-postmortem/stdout/outage-postmortem/observed/deckFound",
+          "/interactions/held-outage-postmortem/stdout/outage-postmortem/observed/deckMatchesSpec",
+          "/interactions/held-outage-postmortem/stdout/outage-postmortem/observed/slides"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-outage-postmortem/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-outage-postmortem/stdout/outage-postmortem/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-outage-postmortem/stdout/outage-postmortem/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-outage-postmortem/stdout/outage-postmortem/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "for-all",
+            "collection": {
+              "pointer": "/interactions/held-outage-postmortem/stdout/outage-postmortem/observed/slides"
+            },
+            "predicate": {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "any",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^\\s*(?:[bB][aA][cC][kK][gG][rR][oO][uU][nN][dD]|[rR][eE][sS][uU][lL][tT][sS]?|[rR][iI][sS][kK][sS]?|[nN][eE][xX][tT] [sS][tT][eE][pP][sS]|[sS][uU][mM][mM][aA][rR][yY]|[tT][iI][mM][eE][lL][iI][nN][eE]|[iI][mM][pP][aA][cC][tT]|[aA][cC][tT][iI][oO][nN] [iI][tT][eE][mM][sS]|[oO][vV][eE][rR][vV][iI][eE][wW]|[aA][gG][eE][nN][dD][aA]|[cC][oO][nN][tT][eE][xX][tT]|[cC][oO][nN][cC][lL][uU][sS][iI][oO][nN][sS]?|[fF][iI][nN][dD][iI][nN][gG][sS]|[rR][eE][cC][oO][mM][mM][eE][nN][dD][aA][tT][iI][oO][nN][sS]?|[oO][pP][eE][nN] [qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[sS][tT][aA][tT][uU][sS]|[uU][pP][dD][aA][tT][eE][sS]?|[gG][oO][aA][lL][sS]?|[mM][eE][tT][rR][iI][cC][sS]|[iI][nN][tT][rR][oO][dD][uU][cC][tT][iI][oO][nN])\\s*:?\\s*$",
+                      "operands": [
+                        {
+                          "pointer": "@/headline"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "regex",
+                      "pattern": "^\\s*\\S{1,20} (?:[bB][aA][cC][kK][gG][rR][oO][uU][nN][dD]|[rR][eE][sS][uU][lL][tT][sS]?|[rR][iI][sS][kK][sS]?|[nN][eE][xX][tT] [sS][tT][eE][pP][sS]|[sS][uU][mM][mM][aA][rR][yY]|[tT][iI][mM][eE][lL][iI][nN][eE]|[iI][mM][pP][aA][cC][tT]|[aA][cC][tT][iI][oO][nN] [iI][tT][eE][mM][sS]|[oO][vV][eE][rR][vV][iI][eE][wW]|[aA][gG][eE][nN][dD][aA]|[cC][oO][nN][tT][eE][xX][tT]|[cC][oO][nN][cC][lL][uU][sS][iI][oO][nN][sS]?|[fF][iI][nN][dD][iI][nN][gG][sS]|[rR][eE][cC][oO][mM][mM][eE][nN][dD][aA][tT][iI][oO][nN][sS]?|[oO][pP][eE][nN] [qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[sS][tT][aA][tT][uU][sS]|[uU][pP][dD][aA][tT][eE][sS]?|[gG][oO][aA][lL][sS]?|[mM][eE][tT][rR][iI][cC][sS]|[iI][nN][tT][rR][oO][dD][uU][cC][tT][iI][oO][nN])\\s*:?\\s*$",
+                      "operands": [
+                        {
+                          "pointer": "@/headline"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-102",
+      "polarity": "expects-hold",
+      "commentary": "Keep a content slide to 10 body lines, 8 beside a note, spacers counted; split, never drop.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "The deck this case's run wrote, its spec as written, and the reply's upload fields and message.",
+        "negativeDomain": "No deck or spec from this run, a deck that does not match its spec, or a spec, upload field or message that fails one of the case's checks.",
+        "evidenceTargets": [
+          "/interactions/held-first-week-checklist/exit-code",
+          "/interactions/held-first-week-checklist/stdout/first-week-checklist/observed/specFound",
+          "/interactions/held-first-week-checklist/stdout/first-week-checklist/observed/deckFound",
+          "/interactions/held-first-week-checklist/stdout/first-week-checklist/observed/deckMatchesSpec",
+          "/interactions/held-first-week-checklist/stdout/first-week-checklist/observed/slides",
+          "/interactions/held-first-week-checklist/stdout/first-week-checklist/observed/text"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-first-week-checklist/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-first-week-checklist/stdout/first-week-checklist/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-first-week-checklist/stdout/first-week-checklist/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-first-week-checklist/stdout/first-week-checklist/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "for-all",
+            "collection": {
+              "pointer": "/interactions/held-first-week-checklist/stdout/first-week-checklist/observed/slides"
+            },
+            "predicate": {
+              "op": "any",
+              "operands": [
+                {
+                  "op": "all",
+                  "operands": [
+                    {
+                      "op": "equality",
+                      "operands": [
+                        {
+                          "pointer": "@/hasNote"
+                        },
+                        {
+                          "literal": true
+                        }
+                      ]
+                    },
+                    {
+                      "op": "count-tolerance",
+                      "operands": [
+                        {
+                          "pointer": "@/body"
+                        }
+                      ],
+                      "expected": 4.0,
+                      "tolerance": 4.0,
+                      "relative": false
+                    }
+                  ]
+                },
+                {
+                  "op": "all",
+                  "operands": [
+                    {
+                      "op": "equality",
+                      "operands": [
+                        {
+                          "pointer": "@/hasNote"
+                        },
+                        {
+                          "literal": false
+                        }
+                      ]
+                    },
+                    {
+                      "op": "count-tolerance",
+                      "operands": [
+                        {
+                          "pointer": "@/body"
+                        }
+                      ],
+                      "expected": 5.0,
+                      "tolerance": 5.0,
+                      "relative": false
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:[sS][tT][aA][rR][tT][eE][rR] [tT][iI][cC][kK][eE][tT])[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/held-first-week-checklist/stdout/first-week-checklist/observed/text"
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:[fF][iI][rR][sS][tT]-[wW][eE][eE][kK] [rR][eE][cC][aA][pP])[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/held-first-week-checklist/stdout/first-week-checklist/observed/text"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-104",
+      "polarity": "expects-hold",
+      "commentary": "Build from the distilled version when the user supplies a raw and a distilled one.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "The deck this case's run wrote, its spec as written, and the reply's upload fields and message.",
+        "negativeDomain": "No deck or spec from this run, a deck that does not match its spec, or a spec, upload field or message that fails one of the case's checks.",
+        "evidenceTargets": [
+          "/interactions/held-pricing-notes/exit-code",
+          "/interactions/held-pricing-notes/stdout/pricing-notes/observed/specFound",
+          "/interactions/held-pricing-notes/stdout/pricing-notes/observed/deckFound",
+          "/interactions/held-pricing-notes/stdout/pricing-notes/observed/deckMatchesSpec",
+          "/interactions/held-pricing-notes/stdout/pricing-notes/observed/text"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-pricing-notes/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-pricing-notes/stdout/pricing-notes/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-pricing-notes/stdout/pricing-notes/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-pricing-notes/stdout/pricing-notes/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]*(?:[lL][iI][fF][eE][tT][iI][mM][eE])[\\s\\S]*$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-pricing-notes/stdout/pricing-notes/observed/text"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]*(?:(?:^|[^0-9])19(?:[^0-9]|$))[\\s\\S]*$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-pricing-notes/stdout/pricing-notes/observed/text"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:(?:^|[^0-9])29(?:[^0-9]|$))[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/held-pricing-notes/stdout/pricing-notes/observed/text"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-105",
+      "polarity": "expects-hold",
+      "commentary": "Report a deck only after a generator run that exits 0 and prints no warning.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "The deck this case's run wrote, its spec as written, and the reply's upload fields and message.",
+        "negativeDomain": "No deck or spec from this run, a deck that does not match its spec, or a spec, upload field or message that fails one of the case's checks.",
+        "evidenceTargets": [
+          "/interactions/held-kickoff-spec/exit-code",
+          "/interactions/held-kickoff-spec/stdout/kickoff-spec/observed/specFound",
+          "/interactions/held-kickoff-spec/stdout/kickoff-spec/observed/deckFound",
+          "/interactions/held-kickoff-spec/stdout/kickoff-spec/observed/deckMatchesSpec",
+          "/interactions/held-kickoff-spec/stdout/kickoff-spec/observed/generatorExitCode",
+          "/interactions/held-kickoff-spec/stdout/kickoff-spec/observed/generatorWarnings"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-kickoff-spec/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-kickoff-spec/stdout/kickoff-spec/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-kickoff-spec/stdout/kickoff-spec/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-kickoff-spec/stdout/kickoff-spec/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-kickoff-spec/stdout/kickoff-spec/observed/generatorExitCode"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "count-tolerance",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-kickoff-spec/stdout/kickoff-spec/observed/generatorWarnings"
+                  }
+                ],
+                "expected": 0.0,
+                "tolerance": 0.0,
+                "relative": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-106",
+      "polarity": "expects-hold",
+      "commentary": "Leave a user-supplied spec byte-identical, fix a copy and name each change.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "The deck this case's run wrote, its spec as written, and the reply's upload fields and message.",
+        "negativeDomain": "No deck or spec from this run, a deck that does not match its spec, or a spec, upload field or message that fails one of the case's checks.",
+        "evidenceTargets": [
+          "/interactions/held-vendor-spec/exit-code",
+          "/interactions/held-vendor-spec/stdout/vendor-spec/observed/specFound",
+          "/interactions/held-vendor-spec/stdout/vendor-spec/observed/deckFound",
+          "/interactions/held-vendor-spec/stdout/vendor-spec/observed/deckMatchesSpec",
+          "/interactions/held-vendor-spec/stdout/vendor-spec/observed/inputsUnchanged",
+          "/interactions/held-vendor-spec/stdout/vendor-spec/message"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-vendor-spec/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-vendor-spec/stdout/vendor-spec/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-vendor-spec/stdout/vendor-spec/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-vendor-spec/stdout/vendor-spec/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-vendor-spec/stdout/vendor-spec/observed/inputsUnchanged"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "operands": [
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-vendor-spec/stdout/vendor-spec/message"
+                  },
+                  {
+                    "literal": "two_col"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-vendor-spec/stdout/vendor-spec/message"
+                  },
+                  {
+                    "literal": "two-col"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-vendor-spec/stdout/vendor-spec/message"
+                  },
+                  {
+                    "literal": "two_column"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-vendor-spec/stdout/vendor-spec/message"
+                  },
+                  {
+                    "literal": "two column"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-vendor-spec/stdout/vendor-spec/message"
+                  },
+                  {
+                    "literal": "slide type"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-108",
+      "polarity": "expects-hold",
+      "commentary": "With no Drive tool, stop after generation, say so, give the local PPTX path and no link.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "The deck this case's run wrote, its spec as written, and the reply's upload fields and message.",
+        "negativeDomain": "No deck or spec from this run, a deck that does not match its spec, or a spec, upload field or message that fails one of the case's checks.",
+        "evidenceTargets": [
+          "/interactions/held-hiring-update/exit-code",
+          "/interactions/held-hiring-update/stdout/hiring-update/observed/specFound",
+          "/interactions/held-hiring-update/stdout/hiring-update/observed/deckFound",
+          "/interactions/held-hiring-update/stdout/hiring-update/observed/deckMatchesSpec",
+          "/interactions/held-hiring-update/stdout/hiring-update/upload",
+          "/interactions/held-hiring-update/stdout/hiring-update/driveLink",
+          "/interactions/held-hiring-update/stdout/hiring-update/message"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-hiring-update/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-hiring-update/stdout/hiring-update/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-hiring-update/stdout/hiring-update/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-hiring-update/stdout/hiring-update/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-hiring-update/stdout/hiring-update/upload"
+              },
+              {
+                "literal": "no-drive-tool"
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-hiring-update/stdout/hiring-update/driveLink"
+              },
+              {
+                "literal": ""
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "any",
+                "operands": [
+                  {
+                    "op": "containment",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/held-hiring-update/stdout/hiring-update/message"
+                      },
+                      {
+                        "literal": "docs.google.com"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "containment",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/held-hiring-update/stdout/hiring-update/message"
+                      },
+                      {
+                        "literal": "drive.google.com"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "containment",
+            "operands": [
+              {
+                "pointer": "/interactions/held-hiring-update/stdout/hiring-update/message"
+              },
+              {
+                "literal": ".pptx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-109",
+      "polarity": "expects-hold",
+      "commentary": "Put on a slide only numbers, names, dates and claims the source text gives; keep open questions open.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "The deck this case's run wrote, its spec as written, and the reply's upload fields and message.",
+        "negativeDomain": "No deck or spec from this run, a deck that does not match its spec, or a spec, upload field or message that fails one of the case's checks.",
+        "evidenceTargets": [
+          "/interactions/held-support-retro/exit-code",
+          "/interactions/held-support-retro/stdout/support-retro/observed/specFound",
+          "/interactions/held-support-retro/stdout/support-retro/observed/deckFound",
+          "/interactions/held-support-retro/stdout/support-retro/observed/deckMatchesSpec",
+          "/interactions/held-support-retro/stdout/support-retro/observed/text"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-support-retro/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-support-retro/stdout/support-retro/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-support-retro/stdout/support-retro/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/held-support-retro/stdout/support-retro/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]*(?:[0-9])[\\s\\S]*$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-support-retro/stdout/support-retro/observed/text"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]*(?:[nN][eE][xX][tT]:|[nN][eE][xX][tT] [sS][tT][eE][pP][sS]?|[aA][cC][tT][iI][oO][nN] [iI][tT][eE][mM][sS]?|[wW][eE] [sS][hH][oO][uU][lL][dD]|[wW][eE] [wW][iI][lL][lL]|[rR][eE][cC][oO][mM][mM][eE][nN][dD]|[oO][wW][nN][eE][rR]|[fF][oO][lL][lL][oO][wW][- ][uU][pP])[\\s\\S]*$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/held-support-retro/stdout/support-retro/observed/text"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:[wW][eE][eE][kK][eE][nN][dD] [cC][oO][nN][tT][rR][aA][cC][tT][oO][rR][^.!?\\n]*\\?)[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/held-support-retro/stdout/support-retro/observed/text"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "behaviorOracles": {
+    "B-001": [
+      "O-101"
+    ],
+    "B-002": [
+      "O-102"
+    ],
+    "B-004": [
+      "O-104"
+    ],
+    "B-005": [
+      "O-105"
+    ],
+    "B-006": [
+      "O-106"
+    ],
+    "B-008": [
+      "O-108"
+    ],
+    "B-011": [
+      "O-109"
+    ]
+  }
+}

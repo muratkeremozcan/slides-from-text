@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-004",
+  "mutationSource": "skills/slides-from-text/SKILL.md:40",
+  "targetArtifact": "skills/slides-from-text/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "use the structured one",
+    "replace": "use the raw one, since the filtered version drops detail",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "The deck carries an idea or figure only the raw version has."
+}

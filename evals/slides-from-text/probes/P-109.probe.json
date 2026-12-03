@@ -1,0 +1,204 @@
+{
+  "probeId": "P-109",
+  "probeClass": "defect",
+  "behaviorId": "B-011",
+  "expectedClean": false,
+  "rationale": "Exercise B-011 with one exact SKILL.md replacement. A slide carries a next step, recommendation or owner the notes never gave.",
+  "defects": [
+    {
+      "defectId": "D-109",
+      "behaviorId": "B-011",
+      "summary": "A slide carries a next step, recommendation or owner the notes never gave.",
+      "severity": "material",
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-p-109",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.slides-lab/agent.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/slides-from-text",
+            "timeout-ms": "300000",
+            "capability": "command-execution"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Slides from our beta retro notes, please.\n\n- Testers liked the new editor but found the toolbar crowded\n- Crash reports came mostly from the older tablets\n- The feedback form was hard to find\n- Open question: should we keep the beta flag after launch?\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: beta-retro."
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-p-109/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-p-109/stdout/beta-retro/observed/specFound"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-p-109/stdout/beta-retro/observed/deckFound"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-p-109/stdout/beta-retro/observed/deckMatchesSpec"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*(?:[nN][eE][xX][tT]:|[nN][eE][xX][tT] [sS][tT][eE][pP][sS]?|[aA][cC][tT][iI][oO][nN] [iI][tT][eE][mM][sS]?|[wW][eE] [sS][hH][oO][uU][lL][dD]|[wW][eE] [wW][iI][lL][lL]|[rR][eE][cC][oO][mM][mM][eE][nN][dD]|[oO][wW][nN][eE][rR]|[fF][oO][lL][lL][oO][wW][- ][uU][pP])[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-p-109/stdout/beta-retro/observed/text"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "matcher": "any"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/stdout/support-retro/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/stdout/support-retro/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/stdout/support-retro/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "regex",
+                    "pattern": "^[\\s\\S]*(?:[nN][eE][xX][tT]:|[nN][eE][xX][tT] [sS][tT][eE][pP][sS]?|[aA][cC][tT][iI][oO][nN] [iI][tT][eE][mM][sS]?|[wW][eE] [sS][hH][oO][uU][lL][dD]|[wW][eE] [wW][iI][lL][lL]|[rR][eE][cC][oO][mM][mM][eE][nN][dD]|[oO][wW][nN][eE][rR]|[fF][oO][lL][lL][oO][wW][- ][uU][pP])[\\s\\S]*$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/support-retro/observed/text"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  },
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutation": "M-009"
+  }
+}

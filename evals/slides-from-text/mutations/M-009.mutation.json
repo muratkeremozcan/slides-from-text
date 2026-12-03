@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-009",
+  "mutationSource": "skills/slides-from-text/SKILL.md:56",
+  "targetArtifact": "skills/slides-from-text/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "- Stay faithful to the source: every claim, number, name, date and next step on a slide comes from the text. An open question stays a question. Add no recommendation or action the text does not state.",
+    "replace": "- Make each slide useful on its own.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "A slide carries a next step, recommendation or owner the notes never gave."
+}

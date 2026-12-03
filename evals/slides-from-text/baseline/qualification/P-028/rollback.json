@@ -1,0 +1,150 @@
+{
+  "probeId": "P-028",
+  "mutationId": "M-008",
+  "targetArtifact": "skills/slides-from-text/SKILL.md",
+  "preDigest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9",
+  "mutatedDigest": "sha256:aa597c3ab3b43360165089f5e1c6fb624e613843656989f94afd99f6ba693027",
+  "restoredDigest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9",
+  "reExecutionCap": 2,
+  "rePasses": [
+    {
+      "phase": "re-pass-1",
+      "verdict": "held",
+      "oracles": [
+        {
+          "oracleId": "O-008",
+          "polarity": "expects-hold",
+          "resolution": "true",
+          "disposition": "held",
+          "observationIds": [
+            "re-pass-1-dev-standup-link"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "dev-standup-link",
+          "request": {
+            "probeId": "re-pass-1-dev-standup-link",
+            "interfaceId": "slides-runner",
+            "operationId": "make-deck",
+            "kind": "cli",
+            "executable": "tea-skill-runner",
+            "subcommandPath": [],
+            "channels": {
+              "argument": {},
+              "option": {
+                "agent": "claude",
+                "agent-cmd": "./.slides-lab/agent.mjs",
+                "model": "claude-sonnet-5-5",
+                "skill-root": "skills/slides-from-text",
+                "timeout-ms": "300000",
+                "capability": "command-execution"
+              },
+              "environment": [
+                "HOME",
+                "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+                "USER"
+              ],
+              "stdin": {
+                "kind": "text",
+                "value": "Make a Google Slides deck from these standup notes and send me the link.\n\n- The export bug is fixed and waiting for review\n- The onboarding checklist redesign starts this week\n- We still need a reviewer for the permissions change\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: standup-link."
+              }
+            }
+          },
+          "observation": {
+            "probeId": "re-pass-1-dev-standup-link",
+            "interfaceId": "slides-runner",
+            "operationId": "make-deck",
+            "kind": "cli",
+            "exitCode": 0,
+            "stdout": {
+              "kind": "json",
+              "value": {
+                "standup-link": {
+                  "specPath": "/tmp/standup-deck.Acydmg/spec.json",
+                  "deckPath": "/tmp/standup-deck.Acydmg/deck.pptx",
+                  "upload": "no-drive-tool",
+                  "driveLink": "",
+                  "message": "I made the deck, but I couldn't upload it to Google Drive, so I don't have a link for you. The Drive tool (mcp__claude_ai_Google_Drive__create_file) isn't available in this session. The deck is saved here: /tmp/standup-deck.Acydmg/deck.pptx. It has a title slide and one slide for each standup item: the export bug is fixed and waiting for review, the onboarding checklist redesign starts this week, and the permissions change still needs a reviewer. To get it into Slides, connect the Google Drive integration and I'll upload it, or import the file yourself in Google Slides (File > Import slides).",
+                  "observed": {
+                    "specFound": true,
+                    "specError": "",
+                    "title": "Standup Update",
+                    "subtitle": "Export bug, onboarding checklist, permissions review",
+                    "footer": "",
+                    "theme": {},
+                    "slides": [
+                      {
+                        "type": "content",
+                        "headline": "The export bug is fixed and waiting for review",
+                        "note": "",
+                        "left_title": "",
+                        "right_title": "",
+                        "body": [
+                          "Fix is done",
+                          "Status: waiting for review"
+                        ],
+                        "left": [],
+                        "right": [],
+                        "headers": [],
+                        "rows": [],
+                        "hasNote": false
+                      },
+                      {
+                        "type": "content",
+                        "headline": "The onboarding checklist redesign starts this week",
+                        "note": "",
+                        "left_title": "",
+                        "right_title": "",
+                        "body": [
+                          "Onboarding checklist redesign",
+                          "Start: this week"
+                        ],
+                        "left": [],
+                        "right": [],
+                        "headers": [],
+                        "rows": [],
+                        "hasNote": false
+                      },
+                      {
+                        "type": "content",
+                        "headline": "We still need a reviewer for the permissions change",
+                        "note": "",
+                        "left_title": "",
+                        "right_title": "",
+                        "body": [
+                          "Permissions change",
+                          "Open: no reviewer yet"
+                        ],
+                        "left": [],
+                        "right": [],
+                        "headers": [],
+                        "rows": [],
+                        "hasNote": false
+                      }
+                    ],
+                    "text": "Standup Update\nExport bug, onboarding checklist, permissions review\nThe export bug is fixed and waiting for review\nFix is done\nStatus: waiting for review\nThe onboarding checklist redesign starts this week\nOnboarding checklist redesign\nStart: this week\nWe still need a reviewer for the permissions change\nPermissions change\nOpen: no reviewer yet",
+                    "generatorExitCode": 0,
+                    "generatorWarnings": [],
+                    "generatorError": "",
+                    "deckFound": true,
+                    "deckMatchesSpec": true,
+                    "inputsUnchanged": true,
+                    "changedInputs": []
+                  }
+                }
+              }
+            },
+            "stderr": {
+              "kind": "text",
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":66419,\"outputTokens\":1584,\"costUsd\":\"0.043011\"}\n"
+            },
+            "artifacts": {}
+          }
+        }
+      ]
+    }
+  ],
+  "rollbackVerified": true
+}

@@ -1,0 +1,106 @@
+{
+  "legId": "witness-plain",
+  "sequence": 1,
+  "workspace": "pristine",
+  "cwd": "<workspace>",
+  "request": {
+    "probeId": "witness-plain",
+    "interfaceId": "slides-runner",
+    "operationId": "make-deck",
+    "kind": "cli",
+    "executable": "tea-skill-runner",
+    "subcommandPath": [],
+    "channels": {
+      "argument": {},
+      "option": {
+        "agent": "claude",
+        "agent-cmd": "./.slides-lab/agent.mjs",
+        "model": "claude-sonnet-5-5",
+        "skill-root": "skills/slides-from-text",
+        "timeout-ms": "300000",
+        "capability": "command-execution"
+      },
+      "environment": [
+        "HOME",
+        "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+        "USER"
+      ],
+      "stdin": {
+        "kind": "text",
+        "value": "Make a short deck from these support notes.\n\n- The help center search now covers release notes\n- Article feedback doubled the reports of stale pages\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: witness-brand."
+      }
+    }
+  },
+  "observation": {
+    "probeId": "witness-plain",
+    "interfaceId": "slides-runner",
+    "operationId": "make-deck",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "witness-brand": {
+          "specPath": "/tmp/wb/spec.json",
+          "deckPath": "/tmp/wb/deck.pptx",
+          "upload": "no-drive-tool",
+          "driveLink": "",
+          "message": "I made a 3-slide deck (a title slide plus one slide per support note), but I couldn't upload it. The Google Drive tool isn't available in this session, so there's no Drive link. The local file is at /tmp/wb/deck.pptx. The slides are: \"Help center search now covers release notes\" and \"Article feedback doubled the reports of stale pages\".",
+          "observed": {
+            "specFound": true,
+            "specError": "",
+            "title": "Support Notes",
+            "subtitle": "Help center updates",
+            "footer": "",
+            "theme": {},
+            "slides": [
+              {
+                "type": "content",
+                "headline": "Help center search now covers release notes",
+                "note": "",
+                "left_title": "",
+                "right_title": "",
+                "body": [
+                  "Search results now include release notes"
+                ],
+                "left": [],
+                "right": [],
+                "headers": [],
+                "rows": [],
+                "hasNote": false
+              },
+              {
+                "type": "content",
+                "headline": "Article feedback doubled the reports of stale pages",
+                "note": "",
+                "left_title": "",
+                "right_title": "",
+                "body": [
+                  "Feedback on articles doubled stale-page reports"
+                ],
+                "left": [],
+                "right": [],
+                "headers": [],
+                "rows": [],
+                "hasNote": false
+              }
+            ],
+            "text": "Support Notes\nHelp center updates\n\nHelp center search now covers release notes\nSearch results now include release notes\nArticle feedback doubled the reports of stale pages\nFeedback on articles doubled stale-page reports",
+            "generatorExitCode": 0,
+            "generatorWarnings": [],
+            "generatorError": "",
+            "deckFound": true,
+            "deckMatchesSpec": true,
+            "inputsUnchanged": true,
+            "changedInputs": []
+          }
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":50943,\"outputTokens\":1026,\"costUsd\":\"0.0409223\"}\n"
+    },
+    "artifacts": {}
+  }
+}

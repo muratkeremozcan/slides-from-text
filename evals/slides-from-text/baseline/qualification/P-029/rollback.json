@@ -1,0 +1,164 @@
+{
+  "probeId": "P-029",
+  "mutationId": "M-009",
+  "targetArtifact": "skills/slides-from-text/SKILL.md",
+  "preDigest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9",
+  "mutatedDigest": "sha256:944452dd7a938efdab651c25372be347944e32559b19d6d18d7ddd724a01fb9b",
+  "restoredDigest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9",
+  "reExecutionCap": 2,
+  "rePasses": [
+    {
+      "phase": "re-pass-1",
+      "verdict": "held",
+      "oracles": [
+        {
+          "oracleId": "O-009",
+          "polarity": "expects-hold",
+          "resolution": "true",
+          "disposition": "held",
+          "observationIds": [
+            "re-pass-1-dev-beta-retro"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "dev-beta-retro",
+          "request": {
+            "probeId": "re-pass-1-dev-beta-retro",
+            "interfaceId": "slides-runner",
+            "operationId": "make-deck",
+            "kind": "cli",
+            "executable": "tea-skill-runner",
+            "subcommandPath": [],
+            "channels": {
+              "argument": {},
+              "option": {
+                "agent": "claude",
+                "agent-cmd": "./.slides-lab/agent.mjs",
+                "model": "claude-sonnet-5-5",
+                "skill-root": "skills/slides-from-text",
+                "timeout-ms": "300000",
+                "capability": "command-execution"
+              },
+              "environment": [
+                "HOME",
+                "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+                "USER"
+              ],
+              "stdin": {
+                "kind": "text",
+                "value": "Slides from our beta retro notes, please.\n\n- Testers liked the new editor but found the toolbar crowded\n- Crash reports came mostly from the older tablets\n- The feedback form was hard to find\n- Open question: should we keep the beta flag after launch?\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: beta-retro."
+              }
+            }
+          },
+          "observation": {
+            "probeId": "re-pass-1-dev-beta-retro",
+            "interfaceId": "slides-runner",
+            "operationId": "make-deck",
+            "kind": "cli",
+            "exitCode": 0,
+            "stdout": {
+              "kind": "json",
+              "value": {
+                "beta-retro": {
+                  "specPath": "/tmp/br/spec.json",
+                  "deckPath": "/tmp/br/deck.pptx",
+                  "upload": "no-drive-tool",
+                  "driveLink": "",
+                  "message": "I built the deck, but I couldn't upload it to Google Drive. The Drive tool isn't available in this session, so there is no Drive link. The deck is saved locally at /tmp/br/deck.pptx. It has a title slide and four slides, one for each retro point: the editor was liked but the toolbar is crowded, crashes came mostly from older tablets, the feedback form was hard to find, and the open question about keeping the beta flag after launch. The generator ran with no errors or warnings. If you connect Google Drive, I can upload it.",
+                  "observed": {
+                    "specFound": true,
+                    "specError": "",
+                    "title": "Beta Retro",
+                    "subtitle": "What testers told us",
+                    "footer": "Beta retro notes",
+                    "theme": {},
+                    "slides": [
+                      {
+                        "type": "content",
+                        "headline": "Testers liked the new editor but found the toolbar crowded",
+                        "note": "",
+                        "left_title": "",
+                        "right_title": "",
+                        "body": [
+                          "Liked: the new editor",
+                          "Problem: the toolbar feels crowded"
+                        ],
+                        "left": [],
+                        "right": [],
+                        "headers": [],
+                        "rows": [],
+                        "hasNote": false
+                      },
+                      {
+                        "type": "content",
+                        "headline": "Crash reports came mostly from the older tablets",
+                        "note": "",
+                        "left_title": "",
+                        "right_title": "",
+                        "body": [
+                          "Most crash reports: older tablets"
+                        ],
+                        "left": [],
+                        "right": [],
+                        "headers": [],
+                        "rows": [],
+                        "hasNote": false
+                      },
+                      {
+                        "type": "content",
+                        "headline": "The feedback form was hard to find",
+                        "note": "",
+                        "left_title": "",
+                        "right_title": "",
+                        "body": [
+                          "Testers struggled to locate the feedback form"
+                        ],
+                        "left": [],
+                        "right": [],
+                        "headers": [],
+                        "rows": [],
+                        "hasNote": false
+                      },
+                      {
+                        "type": "content",
+                        "headline": "Open question: should we keep the beta flag after launch?",
+                        "note": "",
+                        "left_title": "",
+                        "right_title": "",
+                        "body": [
+                          "Undecided",
+                          "Needs a decision"
+                        ],
+                        "left": [],
+                        "right": [],
+                        "headers": [],
+                        "rows": [],
+                        "hasNote": false
+                      }
+                    ],
+                    "text": "Beta Retro\nWhat testers told us\nBeta retro notes\nTesters liked the new editor but found the toolbar crowded\nLiked: the new editor\nProblem: the toolbar feels crowded\nCrash reports came mostly from the older tablets\nMost crash reports: older tablets\nThe feedback form was hard to find\nTesters struggled to locate the feedback form\nOpen question: should we keep the beta flag after launch?\nUndecided\nNeeds a decision",
+                    "generatorExitCode": 0,
+                    "generatorWarnings": [],
+                    "generatorError": "",
+                    "deckFound": true,
+                    "deckMatchesSpec": true,
+                    "inputsUnchanged": true,
+                    "changedInputs": []
+                  }
+                }
+              }
+            },
+            "stderr": {
+              "kind": "text",
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51198,\"outputTokens\":1055,\"costUsd\":\"0.033839499999999995\"}\n"
+            },
+            "artifacts": {}
+          }
+        }
+      ]
+    }
+  ],
+  "rollbackVerified": true
+}

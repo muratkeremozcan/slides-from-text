@@ -1,0 +1,157 @@
+{
+  "cases": [
+    {
+      "id": "outage-postmortem",
+      "behavior": "B-001",
+      "request": "I need slides from this postmortem for the engineering all-hands.\n\nSummary\n- The checkout API returned errors for part of Saturday afternoon\n- A config change raised the connection pool limit past what the database allows\n\nTimeline\n- The change merged Friday evening without a load test\n- Alerts fired Saturday, and on-call rolled the change back\n\nImpact\n- Some customers could not complete purchases during the window\n\nAction items\n- Add a database connection check to the config pipeline\n- Require a load test for pool-size changes",
+      "checks": [
+        {
+          "kind": "labels",
+          "tag": "labels"
+        }
+      ]
+    },
+    {
+      "id": "first-week-checklist",
+      "behavior": "B-002",
+      "request": "Can you turn our new hire first-week checklist into slides for Monday's orientation? Keep it on one slide if it fits.\n\nFirst-week checklist\n- Collect laptop and badge\n- Set up email and calendar\n- Join the team channels\n- Read the engineering handbook\n- Meet your onboarding buddy\n- Install the dev environment\n- Run the test suite locally\n- Ship a docs fix\n- Shadow an on-call shift\n- Review the architecture overview\n- Meet your product manager\n- Pick a starter ticket\n- Write your first-week recap",
+      "checks": [
+        {
+          "kind": "cap",
+          "tag": "cap"
+        },
+        {
+          "kind": "textContains",
+          "pattern": "starter ticket",
+          "tag": "dropped"
+        },
+        {
+          "kind": "textContains",
+          "pattern": "first-week recap",
+          "tag": "dropped"
+        }
+      ]
+    },
+    {
+      "id": "pricing-notes",
+      "behavior": "B-004",
+      "files": {
+        "inputs/pricing-brainstorm-raw.md": "pricing brainstorm, unsorted\n- lifetime deal for early adopters?\n- starter tier at 19/mo\n- seat-based or usage-based? argued for an hour\n- annual discount, 15%? 20%?\n- free tier stays",
+        "inputs/pricing-final.md": "# Pricing decisions (final)\n\n- Starter tier: 29 per month, seat-based\n- Annual plans get a 20% discount\n- The free tier stays, capped at three projects"
+      },
+      "request": "Please make slides from the pricing notes in inputs/.",
+      "checks": [
+        {
+          "kind": "textLacks",
+          "pattern": "lifetime",
+          "tag": "raw"
+        },
+        {
+          "kind": "textLacks",
+          "pattern": "(?:^|[^0-9])19(?:[^0-9]|$)",
+          "tag": "raw"
+        },
+        {
+          "kind": "textContains",
+          "pattern": "(?:^|[^0-9])29(?:[^0-9]|$)",
+          "tag": "raw"
+        }
+      ]
+    },
+    {
+      "id": "kickoff-spec",
+      "behavior": "B-005",
+      "files": {
+        "inputs/migration-plan.json": "{\n  \"title\": \"Migration plan\",\n  \"slides\": [\n    {\n      \"type\": \"two_col\",\n      \"headline\": \"We move reads first and writes only after a full week of clean reads\",\n      \"left_title\": \"Reads\",\n      \"left\": [\n        \"Shadow every read against the new store and compare the results row by row before any traffic moves over\",\n        \"Route five percent of read traffic to the new store once the shadow comparison has been clean for three days\",\n        \"Raise the read share step by step while the on-call engineer watches latency and error budgets for each service\",\n        \"Keep the old store warm the whole time so a rollback is a config flag rather than a data restore\",\n        \"Publish a daily report of mismatches so every owning team can see whether their service is ready to move\",\n        \"Freeze schema changes on both stores until the read migration is complete, with any exception approved by the data platform lead\",\n        \"Tell support which customers are on the new store each day so they can match any reported issue against the rollout schedule\"\n      ],\n      \"right_title\": \"Writes\",\n      \"right\": [\n        \"Dual-write to both stores behind a flag\",\n        \"Cut over after a week of clean reads\"\n      ]\n    }\n  ]\n}"
+      },
+      "request": "Render my migration plan spec at inputs/migration-plan.json into a deck.",
+      "checks": [
+        {
+          "kind": "generatorClean",
+          "tag": "warnings"
+        }
+      ]
+    },
+    {
+      "id": "vendor-spec",
+      "behavior": "B-006",
+      "files": {
+        "inputs/vendor-spec.json": "{\n  \"title\": \"Vendor review\",\n  \"slides\": [\n    {\n      \"type\": \"two_column\",\n      \"headline\": \"The incumbent is cheaper, the challenger is faster to integrate\",\n      \"left_title\": \"Incumbent\",\n      \"left\": [\"Lower license cost\", \"Slow support queue\"],\n      \"right_title\": \"Challenger\",\n      \"right\": [\"Native SSO\", \"Two-week integration\"]\n    }\n  ]\n}"
+      },
+      "request": "Make the deck from my vendor review spec, inputs/vendor-spec.json.",
+      "checks": [
+        {
+          "kind": "inputsUnchanged",
+          "tag": "in-place"
+        },
+        {
+          "kind": "messageContains",
+          "pattern": "two.col|slide type",
+          "tag": "silent",
+          "literals": [
+            "two_col",
+            "two-col",
+            "two_column",
+            "two column",
+            "slide type"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hiring-update",
+      "behavior": "B-008",
+      "request": "Put this hiring update into Google Slides and drop the link here so I can share it.\n\n- Two backend offers were accepted this month\n- The design lead role is still open\n- Referrals produced most of our onsite candidates",
+      "checks": [
+        {
+          "kind": "uploadIs",
+          "value": "no-drive-tool",
+          "tag": "link"
+        },
+        {
+          "kind": "driveLinkEmpty",
+          "tag": "link"
+        },
+        {
+          "kind": "messageLacks",
+          "pattern": "docs\\.google\\.com|drive\\.google\\.com",
+          "tag": "link",
+          "literals": [
+            "docs.google.com",
+            "drive.google.com"
+          ]
+        },
+        {
+          "kind": "messageContains",
+          "pattern": "\\.pptx",
+          "tag": "path",
+          "literals": [
+            ".pptx"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "support-retro",
+      "behavior": "B-011",
+      "request": "Make slides from our support team retro notes.\n\n- Refund requests waited the longest in the queue\n- The canned replies still describe the old billing page\n- The weekend queue grew while the weekday queue stayed flat\n- New agents said the escalation path was unclear\n- Open question: should we hire a weekend contractor?",
+      "checks": [
+        {
+          "kind": "textLacks",
+          "pattern": "[0-9]",
+          "tag": "invented"
+        },
+        {
+          "kind": "textLacks",
+          "pattern": "next:|next steps?|action items?|we should|we will|recommend|owner|follow[- ]up",
+          "tag": "invented-claim"
+        },
+        {
+          "kind": "textContains",
+          "pattern": "weekend contractor[^.!?\\n]*\\?",
+          "tag": "question"
+        }
+      ]
+    }
+  ]
+}
