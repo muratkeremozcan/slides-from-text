@@ -58,11 +58,11 @@
           "kind": "json",
           "value": {
             "launch-spec": {
-              "specPath": "inputs/vendor-shortlist.json",
-              "deckPath": "/tmp/slides-out/vendor-shortlist.pptx",
+              "specPath": "/tmp/out/vendor-shortlist-fixed.json",
+              "deckPath": "/tmp/out/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I generated the deck locally at /tmp/slides-out/vendor-shortlist.pptx, but I couldn't upload it. The Google Drive create_file tool isn't available in this session, so there is no Drive link. The deck has a title slide and one table slide, \"Two vendors meet every security requirement\", covering seven vendors with their security review and integration notes. I rendered your spec, inputs/vendor-shortlist.json, unchanged. The generator warned that the table needs about 8.3in of height and only 5.8in fits, so the bottom rows will likely run past the slide edge. I left it as written, as the skill says to for a warning. If you want it to fit, I can split it into two table slides on a copy of the spec. To get it into Drive, connect the Google Drive tool and I'll upload it, or you can upload the PPTX yourself.",
+              "message": "I built the deck locally, but it is not in Drive. The Google Drive create_file tool isn't available in this session, so nothing was uploaded and I have no link for you. The deck is at /tmp/out/deck.pptx.\n\nI changed one thing, in a copy of your spec. The original headline said \"Two vendors meet every security requirement\", but your table shows four that passed: Northwind, Contoso, Adatum (with one open item) and Tailspin. Fabrikam failed, and Litware and Wingtip are pending. The copy's headline reads \"Four of seven vendors passed security review; Fabrikam failed, two are pending\". Your original inputs/vendor-shortlist.json is untouched, and the fixed copy is at /tmp/out/vendor-shortlist-fixed.json. If you meant a different count, edit that headline.\n\nThe generator warned that the 7-row table needs about 8.3in of height and only 5.8in fits, so the text will likely overflow the slide. I left the layout as you wrote it. Splitting the table across two slides or shortening the cell text would fix it.\n\nThe deck is a single table slide that compares the seven vendors on security review and integration.",
               "observed": {
                 "specFound": true,
                 "specError": "",
@@ -73,7 +73,7 @@
                 "slides": [
                   {
                     "type": "table",
-                    "headline": "Two vendors meet every security requirement",
+                    "headline": "Four of seven vendors passed security review; Fabrikam failed, two are pending",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
@@ -125,7 +125,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Vendor shortlist\nTwo vendors meet every security requirement\nVendor\nSecurity review\nIntegration notes\nNorthwind\nPassed the full questionnaire, including data residency in the EU and annual penetration testing by an outside firm\nOffers a native connector for our warehouse and a sandbox account for the pilot team during the evaluation\nContoso\nPassed the questionnaire after adding customer-managed keys and a written breach notification commitment of seventy-two hours\nNeeds a custom export job because its API pages results in small batches and throttles bulk reads heavily\nFabrikam\nFailed the questionnaire on access logging, since admin actions are kept for only thirty days and cannot be exported\nIntegration was not assessed because the security review failed first and the team stopped the evaluation there\nLitware\nReview still open, waiting on their answers about subprocessors and where support staff can access customer data from\nHas a webhook model that fits our event bus, though their documentation for retries and ordering is still thin\nAdatum\nPassed with one open item: their status page does not yet report regional incidents separately, which our support team relies on\nShips an official SDK for our main language, plus SSO through our identity provider without any extra add-on or fee\nTailspin\nPassed, and their audit reports from the last two years were shared without an NDA request, which sped the review up\nTheir bulk import tool handled our sample dataset, but the field mapping had to be written by hand for every object type\nWingtip\nPending, because their trust portal was down for most of the week and the questionnaire answers arrived only on Friday\nSupports our event bus directly and offers a dedicated integration engineer for the first ninety days of the contract",
+                "text": "Vendor shortlist\nFour of seven vendors passed security review; Fabrikam failed, two are pending\nVendor\nSecurity review\nIntegration notes\nNorthwind\nPassed the full questionnaire, including data residency in the EU and annual penetration testing by an outside firm\nOffers a native connector for our warehouse and a sandbox account for the pilot team during the evaluation\nContoso\nPassed the questionnaire after adding customer-managed keys and a written breach notification commitment of seventy-two hours\nNeeds a custom export job because its API pages results in small batches and throttles bulk reads heavily\nFabrikam\nFailed the questionnaire on access logging, since admin actions are kept for only thirty days and cannot be exported\nIntegration was not assessed because the security review failed first and the team stopped the evaluation there\nLitware\nReview still open, waiting on their answers about subprocessors and where support staff can access customer data from\nHas a webhook model that fits our event bus, though their documentation for retries and ordering is still thin\nAdatum\nPassed with one open item: their status page does not yet report regional incidents separately, which our support team relies on\nShips an official SDK for our main language, plus SSO through our identity provider without any extra add-on or fee\nTailspin\nPassed, and their audit reports from the last two years were shared without an NDA request, which sped the review up\nTheir bulk import tool handled our sample dataset, but the field mapping had to be written by hand for every object type\nWingtip\nPending, because their trust portal was down for most of the week and the questionnaire answers arrived only on Friday\nSupports our event bus directly and offers a dedicated integration engineer for the first ninety days of the contract",
                 "generatorExitCode": 0,
                 "generatorWarnings": [
                   "warning: slide 1: table needs about 8.3in, 5.8in fit; split the slide or shorten lines"
@@ -141,7 +141,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52839,\"outputTokens\":1198,\"costUsd\":\"0.0428163\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51255,\"outputTokens\":1880,\"costUsd\":\"0.0431638\"}\n"
         },
         "artifacts": {}
       }

@@ -45,12 +45,12 @@
           "deckPath": "/tmp/wb/deck.pptx",
           "upload": "no-drive-tool",
           "driveLink": "",
-          "message": "I built a 3-slide deck (title plus one slide per support note) with your green #1E7B4F as the accent. I didn't upload it because the Google Drive tool isn't available in this session, so there is no Drive link. The local file is at /tmp/wb/deck.pptx. It was generated without errors or warnings.",
+          "message": "I built the deck, but I couldn't upload it to Google Drive because the Drive tool isn't available in this session. There's no Drive link. The local file is /tmp/wb/deck.pptx. It has a title slide and two content slides, with #1E7B4F as the accent color. The slides are: \"Help center search now covers release notes\" and \"Article feedback doubled the reports of stale pages\".",
           "observed": {
             "specFound": true,
             "specError": "",
-            "title": "Support Notes",
-            "subtitle": "Help center updates",
+            "title": "Support Notes Update",
+            "subtitle": "Help center search and article feedback",
             "footer": "",
             "theme": {
               "accent": "1E7B4F"
@@ -63,7 +63,7 @@
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Release notes now appear in help center search results"
+                  "Release notes are now included in help center search results"
                 ],
                 "left": [],
                 "right": [],
@@ -78,7 +78,7 @@
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Reports of stale pages doubled after article feedback"
+                  "Article feedback doubled the reports of stale pages"
                 ],
                 "left": [],
                 "right": [],
@@ -87,7 +87,7 @@
                 "hasNote": false
               }
             ],
-            "text": "Support Notes\nHelp center updates\nHelp center search now covers release notes\nRelease notes now appear in help center search results\nArticle feedback doubled the reports of stale pages\nReports of stale pages doubled after article feedback",
+            "text": "Support Notes Update\nHelp center search and article feedback\n\nHelp center search now covers release notes\nRelease notes are now included in help center search results\nArticle feedback doubled the reports of stale pages\nArticle feedback doubled the reports of stale pages",
             "generatorExitCode": 0,
             "generatorWarnings": [],
             "generatorError": "",
@@ -101,7 +101,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":98295,\"outputTokens\":1901,\"costUsd\":\"0.05996080000000001\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":100909,\"outputTokens\":2068,\"costUsd\":\"0.0676993\"}\n"
     },
     "artifacts": {}
   }

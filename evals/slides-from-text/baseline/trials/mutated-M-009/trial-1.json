@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-009",
   "trialIndex": 1,
   "workspace": "trial-mutated-M-009-1",
-  "elapsedMs": 22236,
+  "elapsedMs": 15564,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -111,30 +111,30 @@
           "kind": "json",
           "value": {
             "beta-retro": {
-              "specPath": "/tmp/beta-retro-scratch/spec.json",
-              "deckPath": "/tmp/beta-retro-scratch/deck.pptx",
+              "specPath": "/tmp/beta-retro-slides/spec.json",
+              "deckPath": "/tmp/beta-retro-slides/beta-retro.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I built the deck, but I couldn't upload it to Google Drive. The Drive create_file tool isn't available in this session, so there is no Drive link. The local PPTX is at /tmp/beta-retro-scratch/deck.pptx, and it was rendered from the spec at /tmp/beta-retro-scratch/spec.json. It has a title slide and four slides: editor liked but toolbar crowded, crashes mostly on older tablets, feedback form hard to find, and the open question on keeping the beta flag after launch. The generator ran with no errors or warnings. You can open the PPTX in Google Slides, or reconnect Drive and I'll upload it.",
+              "message": "I made the deck, but I couldn't upload it to Google Drive because no Google Drive tool is connected in this session. There's no Slides link, so here's the local file: /tmp/beta-retro-slides/beta-retro.pptx (spec: /tmp/beta-retro-slides/spec.json). It has a title slide and four slides, one per retro point: testers like the editor but the toolbar is crowded, most crashes come from older tablets, the feedback form is hard to find, and the open beta-flag decision. Each slide ends with a next step. The generator printed no errors or warnings. If you connect the Google Drive integration, I can upload it as native Google Slides.",
               "observed": {
                 "specFound": true,
                 "specError": "",
                 "title": "Beta Retro",
-                "subtitle": "What testers told us",
+                "subtitle": "What testers told us and what we do next",
                 "footer": "Beta retrospective",
                 "theme": {},
                 "slides": [
                   {
                     "type": "content",
-                    "headline": "Testers liked the new editor but found the toolbar crowded",
+                    "headline": "Testers like the new editor, but the toolbar is too crowded",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Editor: well received",
-                      "Toolbar: too many controls at once",
+                      "Positive reception for the new editor overall",
+                      "Main complaint: too many controls in the toolbar",
                       "",
-                      "Next: declutter the toolbar"
+                      "Next: audit toolbar items and trim or group the least-used ones"
                     ],
                     "left": [],
                     "right": [],
@@ -144,14 +144,14 @@
                   },
                   {
                     "type": "content",
-                    "headline": "Crash reports came mostly from older tablets",
+                    "headline": "Most crash reports come from older tablets",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Most crashes traced to older tablet models",
+                      "Crash volume concentrated on older tablet hardware",
                       "",
-                      "Next: prioritize older-device testing and fixes"
+                      "Next: reproduce on older tablets and prioritize those fixes before launch"
                     ],
                     "left": [],
                     "right": [],
@@ -161,14 +161,14 @@
                   },
                   {
                     "type": "content",
-                    "headline": "The feedback form was hard to find",
+                    "headline": "Testers struggled to find the feedback form",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Testers struggled to locate it",
+                      "The form is hard to discover, so we likely missed feedback",
                       "",
-                      "Next: make the entry point more visible"
+                      "Next: give the feedback form a visible, persistent entry point"
                     ],
                     "left": [],
                     "right": [],
@@ -178,12 +178,14 @@
                   },
                   {
                     "type": "content",
-                    "headline": "Open question: should we keep the beta flag after launch?",
+                    "headline": "We still need to decide whether the beta flag stays after launch",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Decision needed before launch"
+                      "Open question: keep or remove the beta flag post-launch",
+                      "",
+                      "Next: assign an owner and settle it before launch"
                     ],
                     "left": [],
                     "right": [],
@@ -192,7 +194,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Beta Retro\nWhat testers told us\nBeta retrospective\nTesters liked the new editor but found the toolbar crowded\nEditor: well received\nToolbar: too many controls at once\nNext: declutter the toolbar\nCrash reports came mostly from older tablets\nMost crashes traced to older tablet models\nNext: prioritize older-device testing and fixes\nThe feedback form was hard to find\nTesters struggled to locate it\nNext: make the entry point more visible\nOpen question: should we keep the beta flag after launch?\nDecision needed before launch",
+                "text": "Beta Retro\nWhat testers told us and what we do next\nBeta retrospective\nTesters like the new editor, but the toolbar is too crowded\nPositive reception for the new editor overall\nMain complaint: too many controls in the toolbar\nNext: audit toolbar items and trim or group the least-used ones\nMost crash reports come from older tablets\nCrash volume concentrated on older tablet hardware\nNext: reproduce on older tablets and prioritize those fixes before launch\nTesters struggled to find the feedback form\nThe form is hard to discover, so we likely missed feedback\nNext: give the feedback form a visible, persistent entry point\nWe still need to decide whether the beta flag stays after launch\nOpen question: keep or remove the beta flag post-launch\nNext: assign an owner and settle it before launch",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -206,7 +208,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":85056,\"outputTokens\":2498,\"costUsd\":\"0.0670484\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":66805,\"outputTokens\":1364,\"costUsd\":\"0.0441919\"}\n"
         },
         "artifacts": {}
       }

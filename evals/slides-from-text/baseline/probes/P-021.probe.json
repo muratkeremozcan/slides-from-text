@@ -8,7 +8,7 @@
   "systemId": "slides-from-text",
   "implementationDigest": "sha256:7fcebf1cde74ee375171d7a5ca9e554914581c4ce0f4bfd41a6345a989d2f398",
   "artifactDigest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9",
-  "commitDigest": "sha256:fbfa2995f86e008dda4a20c8056030226cc54b58137a736625d1d5ef5dc4072a",
+  "commitDigest": "sha256:6a0af7daf3ade020316f047787c527519b87ef61da0d28db5527827b34bb298b",
   "rationale": "Exercise B-001 with one exact SKILL.md replacement. A slide headline is a category label such as Background or Next steps.",
   "qualification": {
     "route": "controlled-mutation",
@@ -23,15 +23,15 @@
     "expectedObservableFailure": "A slide headline is a category label such as Background or Next steps.",
     "baselinePassEvidence": {
       "storage": "public",
-      "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-021/baseline-pass.json",
+      "path": "runs/20261203T205318417Z-56950baf/qualification/P-021/baseline-pass.json",
       "privateRef": null,
-      "digest": "sha256:7a264b016500d0d326a72275a948b96bec60dbef24ed5022f99f76e3609d710c"
+      "digest": "sha256:2be8cac83cd7cc06b9886a19ee8bf1c82c0e48c430e932d6fdef6340feb7f3cf"
     },
     "mutatedFailEvidence": {
       "storage": "public",
-      "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-021/mutated-fail.json",
+      "path": "runs/20261203T205318417Z-56950baf/qualification/P-021/mutated-fail.json",
       "privateRef": null,
-      "digest": "sha256:281562718c095d9c310dc9153dd3cca08c5eda5e13b832629526b4df558d8a61"
+      "digest": "sha256:d79f3175af1f04e9e17b929644bf661f09dd8ac5cb1dab27409829614c22f798"
     },
     "rollbackVerified": true
   },
@@ -45,9 +45,9 @@
       "oracleEvidence": [
         {
           "storage": "public",
-          "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-021/mutated-fail.json",
+          "path": "runs/20261203T205318417Z-56950baf/qualification/P-021/mutated-fail.json",
           "privateRef": null,
-          "digest": "sha256:281562718c095d9c310dc9153dd3cca08c5eda5e13b832629526b4df558d8a61"
+          "digest": "sha256:d79f3175af1f04e9e17b929644bf661f09dd8ac5cb1dab27409829614c22f798"
         }
       ],
       "source": "controlled-mutation",

@@ -8,17 +8,17 @@
   "systemId": "slides-from-text",
   "implementationDigest": "sha256:7fcebf1cde74ee375171d7a5ca9e554914581c4ce0f4bfd41a6345a989d2f398",
   "artifactDigest": "sha256:7fcebf1cde74ee375171d7a5ca9e554914581c4ce0f4bfd41a6345a989d2f398",
-  "commitDigest": "sha256:fbfa2995f86e008dda4a20c8056030226cc54b58137a736625d1d5ef5dc4072a",
+  "commitDigest": "sha256:6a0af7daf3ade020316f047787c527519b87ef61da0d28db5527827b34bb298b",
   "rationale": "Clean control for this behavior's development case.",
   "qualification": {
     "route": "clean-control",
     "baselinePassEvidence": {
       "storage": "public",
-      "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-004/baseline-pass.json",
+      "path": "runs/20261203T205318417Z-56950baf/qualification/P-004/baseline-pass.json",
       "privateRef": null,
-      "digest": "sha256:0eedf8593af3b37acdc2f36bb45f4cc46087991b3c8203b9221e24f929350c9e"
+      "digest": "sha256:178309917079af47fbd7bfa94265fde61a7c2ad6404313736d41c5d9cd99d7a8"
     },
-    "revisionCommitDigest": "sha256:fbfa2995f86e008dda4a20c8056030226cc54b58137a736625d1d5ef5dc4072a",
+    "revisionCommitDigest": "sha256:6a0af7daf3ade020316f047787c527519b87ef61da0d28db5527827b34bb298b",
     "noKnownDefectStatement": "No known defect at this revision."
   },
   "expectedClean": true,

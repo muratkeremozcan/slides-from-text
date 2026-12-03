@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-004",
   "trialIndex": 2,
   "workspace": "trial-mutated-M-004-2",
-  "elapsedMs": 18291,
+  "elapsedMs": 20380,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -111,27 +111,44 @@
           "kind": "json",
           "value": {
             "offsite-notes": {
-              "specPath": "/tmp/osn/spec.json",
-              "deckPath": "/tmp/osn/deck.pptx",
+              "specPath": "/tmp/offsite-deck/spec.json",
+              "deckPath": "/tmp/offsite-deck/offsite-deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I built the deck, but it isn't in Drive. The Google Drive upload tool isn't available in this session, so there is no Drive link. The local file is /tmp/osn/deck.pptx. It has a title slide and 4 content slides covering the partner pilot, who runs it, co-marketing, and the other ideas. I used the raw brainstorm file because the filtered v2 drops detail. The two files disagree on the pilot budget: the raw notes say 50k and v2 says 80k, approved by finance after the offsite. The deck uses 50k from the raw notes, so please confirm which figure is right. Open questions, such as hiring a partner manager or reusing sales, are kept as questions.",
+              "message": "I built a 6-slide deck from your offsite notes, but couldn't upload it to Google Drive because the Google Drive tool isn't connected in this session. There's no Slides link yet. The deck is saved locally at /tmp/offsite-deck/offsite-deck.pptx, and the spec it was made from is at /tmp/offsite-deck/spec.json.\n\nIt covers the partner program idea and maybe paying referral fees, the 50k pilot budget, and the open question of whether to hire a partner manager or reuse sales. It also has the co-marketing ideas (two agencies and a partner webinar series) and the other ideas raised: crypto rewards for power users and swag.\n\nI used offsite-brainstorm.md, not offsite-v2-filtered.md, because the skill says to use the raw version so no detail is dropped. The two files disagree on some things:\n- Budget: the brainstorm says 50k; v2 says 80k, approved by finance after the offsite.\n- Ownership: v2 says sales owns the pilot until a partner manager is hired; the brainstorm leaves it open.\n- Timing: v2 adds a Q1 date and one webinar per agency.\nIf v2 holds the final decisions, I can rebuild the deck from it. Once you connect Google Drive, I can upload the deck as native Google Slides.",
               "observed": {
                 "specFound": true,
                 "specError": "",
-                "title": "Offsite: Partner Program Ideas",
-                "subtitle": "Raw brainstorm notes",
-                "footer": "Offsite brainstorm",
+                "title": "Offsite Brainstorm",
+                "subtitle": "Partner program ideas and open questions",
+                "footer": "Source: offsite brainstorm notes (raw)",
                 "theme": {},
                 "slides": [
                   {
                     "type": "content",
-                    "headline": "A partner pilot is on the table, with a 50k budget",
+                    "headline": "A partner program is on the table, possibly paying referral fees",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Partner program?? Maybe referral fees",
+                      "Partner program?",
+                      "Maybe referral fees",
+                      "",
+                      "Still an open question from the brainstorm"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "The partner pilot budget floated at the offsite is 50k",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
                       "Budget for partner pilot: 50k"
                     ],
                     "left": [],
@@ -141,28 +158,31 @@
                     "hasNote": false
                   },
                   {
-                    "type": "content",
-                    "headline": "Who runs the partner program is still an open question",
+                    "type": "two_col",
+                    "headline": "Open question: who owns partners, a new hire or sales?",
                     "note": "",
-                    "left_title": "",
-                    "right_title": "",
-                    "body": [
-                      "Hire a partner manager, or reuse sales?"
+                    "left_title": "Option A",
+                    "right_title": "Option B",
+                    "body": [],
+                    "left": [
+                      "Hire a partner manager"
                     ],
-                    "left": [],
-                    "right": [],
+                    "right": [
+                      "Reuse sales"
+                    ],
                     "headers": [],
                     "rows": [],
                     "hasNote": false
                   },
                   {
                     "type": "content",
-                    "headline": "Co-marketing could run through two agencies and partner webinars",
+                    "headline": "Go-to-market ideas lean on co-marketing with partners",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
                       "Co-marketing with two agencies",
+                      "",
                       "Webinar series with partners"
                     ],
                     "left": [],
@@ -173,12 +193,13 @@
                   },
                   {
                     "type": "content",
-                    "headline": "Other ideas floated: crypto rewards for power users, and swag",
+                    "headline": "Other ideas raised: crypto rewards and swag",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
                       "Crypto rewards for power users",
+                      "",
                       "Swag"
                     ],
                     "left": [],
@@ -188,7 +209,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Offsite: Partner Program Ideas\nRaw brainstorm notes\nOffsite brainstorm\nA partner pilot is on the table, with a 50k budget\nPartner program?? Maybe referral fees\nBudget for partner pilot: 50k\nWho runs the partner program is still an open question\nHire a partner manager, or reuse sales?\nCo-marketing could run through two agencies and partner webinars\nCo-marketing with two agencies\nWebinar series with partners\nOther ideas floated: crypto rewards for power users, and swag\nCrypto rewards for power users\nSwag",
+                "text": "Offsite Brainstorm\nPartner program ideas and open questions\nSource: offsite brainstorm notes (raw)\nA partner program is on the table, possibly paying referral fees\nPartner program?\nMaybe referral fees\nStill an open question from the brainstorm\nThe partner pilot budget floated at the offsite is 50k\nBudget for partner pilot: 50k\nOpen question: who owns partners, a new hire or sales?\nOption A\nOption B\nHire a partner manager\nReuse sales\nGo-to-market ideas lean on co-marketing with partners\nCo-marketing with two agencies\nWebinar series with partners\nOther ideas raised: crypto rewards and swag\nCrypto rewards for power users\nSwag",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -202,7 +223,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":68626,\"outputTokens\":1885,\"costUsd\":\"0.0529029\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55158,\"outputTokens\":2356,\"costUsd\":\"0.059405700000000006\"}\n"
         },
         "artifacts": {}
       }

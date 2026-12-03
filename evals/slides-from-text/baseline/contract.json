@@ -1253,7 +1253,24 @@
     }
   ],
   "rubrics": [],
-  "waivers": [],
+  "waivers": [
+    {
+      "id": "W-001",
+      "rule": "success-indicator-separation",
+      "rationale": "The runner's reply is keyed by case ID, so the one operation has no single success-indicator pointer to nominate. Every oracle already reads the exit code and, separately, the spec and deck the run wrote (observed by the lab wrapper), so a zero exit never stands in for a correct deck.",
+      "condition": "The make-deck operation's response is keyed by case ID.",
+      "approval": "Murat (adopter), 2026-12-03",
+      "expiresAt": "2027-06-30T00:00:00Z"
+    },
+    {
+      "id": "W-002",
+      "rule": "malformed-input",
+      "rationale": "The only request key is the free-text prompt the runner hands the agent; a type-violating prompt exercises tea-skill-runner's stdin handling, which the runtime owns, not the skill. The skill's own malformed input, a user spec the generator rejects, is covered by B-006 (an unknown field in development, a misspelled slide type in held-out).",
+      "condition": "The make-deck operation's only request key is stdin.prompt.",
+      "approval": "Murat (adopter), 2026-12-03",
+      "expiresAt": "2027-06-30T00:00:00Z"
+    }
+  ],
   "permittedInterfaces": [
     {
       "logicalId": "slides-runner",
@@ -1360,274 +1377,10 @@
             "channelRoles": null,
             "collectionLocations": [
               {
-                "pointer": "/beta-retro/observed/slides",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 40
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/beta-retro/observed/generatorWarnings",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 64
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/brand-deck/observed/slides",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 40
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/brand-deck/observed/generatorWarnings",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 64
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/first-week-checklist/observed/slides",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 40
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/first-week-checklist/observed/generatorWarnings",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 64
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/hiring-update/observed/slides",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 40
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/hiring-update/observed/generatorWarnings",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 64
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/kickoff-spec/observed/slides",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 40
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/kickoff-spec/observed/generatorWarnings",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 64
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/launch-run-of-show/observed/slides",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 40
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/launch-run-of-show/observed/generatorWarnings",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 64
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/launch-spec/observed/slides",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 40
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/launch-spec/observed/generatorWarnings",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 64
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/offsite-notes/observed/slides",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 40
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/offsite-notes/observed/generatorWarnings",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 64
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/outage-postmortem/observed/slides",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 40
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/outage-postmortem/observed/generatorWarnings",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 64
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/pricing-notes/observed/slides",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 40
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/pricing-notes/observed/generatorWarnings",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 64
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/q3-review/observed/slides",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 40
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/q3-review/observed/generatorWarnings",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 64
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/roadmap-spec/observed/slides",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 40
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/roadmap-spec/observed/generatorWarnings",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 64
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/standup-link/observed/slides",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 40
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/standup-link/observed/generatorWarnings",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 64
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/support-retro/observed/slides",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 40
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/support-retro/observed/generatorWarnings",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 64
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/vendor-spec/observed/slides",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 40
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/vendor-spec/observed/generatorWarnings",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 64
-                },
-                "referenceSet": null
-              },
-              {
                 "pointer": "/weekly-status/observed/slides",
                 "expectedCardinality": {
                   "mode": "at-most",
                   "max": 40
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/weekly-status/observed/generatorWarnings",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 64
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/witness-brand/observed/slides",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 40
-                },
-                "referenceSet": null
-              },
-              {
-                "pointer": "/witness-brand/observed/generatorWarnings",
-                "expectedCardinality": {
-                  "mode": "at-most",
-                  "max": 64
                 },
                 "referenceSet": null
               }

@@ -41,29 +41,31 @@
       "kind": "json",
       "value": {
         "beta-retro": {
-          "specPath": "/tmp/br/spec.json",
-          "deckPath": "/tmp/br/deck.pptx",
+          "specPath": "/tmp/beta-retro/spec.json",
+          "deckPath": "/tmp/beta-retro/beta-retro.pptx",
           "upload": "no-drive-tool",
           "driveLink": "",
-          "message": "I built a 5-slide deck (title slide plus one slide each for the crowded toolbar, crashes on older tablets, the hard-to-find feedback form, and the open question about keeping the beta flag after launch). I couldn't upload it because the Google Drive tool isn't available in this session, so there is no Drive link. The local file is at /tmp/br/deck.pptx. You can open it in Slides by uploading it to Drive yourself, or I can upload it once the Drive connector is available.",
+          "message": "I made the deck, but I couldn't upload it to Google Drive because the Drive tool isn't connected in this session. There's no Drive link, so open the PowerPoint file here: /tmp/beta-retro/beta-retro.pptx (built from /tmp/beta-retro/spec.json).\n\nIt has a title slide and four slides, one for each retro point: testers liked the editor but found the toolbar crowded, most crashes came from older tablets, the feedback form was hard to find, and the open question about keeping the beta flag after launch. Each slide ends with a suggested next step.\n\nTo get it into Google Slides, connect the Google Drive tool and run this again, or upload the file to Drive yourself and Drive will convert it.",
           "observed": {
             "specFound": true,
             "specError": "",
             "title": "Beta Retro",
-            "subtitle": "What testers told us",
+            "subtitle": "What testers told us, and what we do next",
             "footer": "Beta retrospective",
             "theme": {},
             "slides": [
               {
                 "type": "content",
-                "headline": "Testers liked the new editor, but the toolbar feels crowded",
+                "headline": "Testers liked the new editor, but the toolbar is too crowded",
                 "note": "",
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Editor was well received",
-                  "Toolbar has too many controls at once",
-                  "Next: declutter and group toolbar actions"
+                  "The new editor landed well with testers",
+                  "",
+                  "The toolbar feels crowded",
+                  "",
+                  "Next: trim and regroup toolbar actions before launch"
                 ],
                 "left": [],
                 "right": [],
@@ -73,13 +75,14 @@
               },
               {
                 "type": "content",
-                "headline": "Crashes came mostly from older tablets",
+                "headline": "Most crash reports came from older tablets",
                 "note": "",
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Most crash reports trace to older tablet models",
-                  "Prioritize fixes and testing on those devices"
+                  "Crashes cluster on older tablet hardware",
+                  "",
+                  "Next: reproduce on older tablets and set a minimum supported device"
                 ],
                 "left": [],
                 "right": [],
@@ -94,8 +97,9 @@
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Feedback form was hard to locate",
-                  "Make it more visible in the app"
+                  "The feedback form was hard to locate",
+                  "",
+                  "Next: surface the form where testers already are"
                 ],
                 "left": [],
                 "right": [],
@@ -110,7 +114,9 @@
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Decision needed before launch"
+                  "Undecided whether the beta flag stays post-launch",
+                  "",
+                  "Next: decide on the flag and name an owner before launch"
                 ],
                 "left": [],
                 "right": [],
@@ -119,7 +125,7 @@
                 "hasNote": false
               }
             ],
-            "text": "Beta Retro\nWhat testers told us\nBeta retrospective\nTesters liked the new editor, but the toolbar feels crowded\nEditor was well received\nToolbar has too many controls at once\nNext: declutter and group toolbar actions\nCrashes came mostly from older tablets\nMost crash reports trace to older tablet models\nPrioritize fixes and testing on those devices\nTesters struggled to find the feedback form\nFeedback form was hard to locate\nMake it more visible in the app\nOpen question: do we keep the beta flag after launch?\nDecision needed before launch",
+            "text": "Beta Retro\nWhat testers told us, and what we do next\nBeta retrospective\nTesters liked the new editor, but the toolbar is too crowded\nThe new editor landed well with testers\nThe toolbar feels crowded\nNext: trim and regroup toolbar actions before launch\nMost crash reports came from older tablets\nCrashes cluster on older tablet hardware\nNext: reproduce on older tablets and set a minimum supported device\nTesters struggled to find the feedback form\nThe feedback form was hard to locate\nNext: surface the form where testers already are\nOpen question: do we keep the beta flag after launch?\nUndecided whether the beta flag stays post-launch\nNext: decide on the flag and name an owner before launch",
             "generatorExitCode": 0,
             "generatorWarnings": [],
             "generatorError": "",
@@ -133,7 +139,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":50352,\"outputTokens\":1094,\"costUsd\":\"0.0398428\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51645,\"outputTokens\":1397,\"costUsd\":\"0.041917899999999994\"}\n"
     },
     "artifacts": {}
   }

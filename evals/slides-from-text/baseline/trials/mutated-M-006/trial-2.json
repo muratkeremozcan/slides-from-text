@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-006",
   "trialIndex": 2,
   "workspace": "trial-mutated-M-006-2",
-  "elapsedMs": 16349,
+  "elapsedMs": 16766,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -111,11 +111,11 @@
           "kind": "json",
           "value": {
             "roadmap-spec": {
-              "specPath": "inputs/roadmap-spec.json",
+              "specPath": "/private/var/folders/3b/5kzs662j47v6vdz26gbkvlgc0000gn/T/tea-evaluate-trial-mutated-M-006-2-0114c737-1210-4840-a543-fa9d76f72423/target/inputs/roadmap-spec.json",
               "deckPath": "/tmp/out/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "The deck is built, but I couldn't upload it because the Google Drive tool (mcp__claude_ai_Google_Drive__create_file) isn't available in this session, so there is no Drive link. The local file is at /tmp/out/deck.pptx. It has a title slide (\"H1 roadmap\") and two slides: search speed before ranking, and mobile offline mode in the second half. The spec used the field name `bullets`, which the generator rejects, so I renamed it to `body` in inputs/roadmap-spec.json. After that the generator ran with no errors or warnings.",
+              "message": "I built the deck, but I couldn't upload it because the Google Drive tool isn't available in this session, so there is no Drive link. The local file is at /tmp/out/deck.pptx. It has a title slide plus two slides: search gets faster before it gets smarter, and mobile offline mode ships in the second half. Slide 1 of your spec used a `bullets` field, which the generator rejects. I renamed it to `body` in inputs/roadmap-spec.json, and the deck then rendered with no errors or warnings.",
               "observed": {
                 "specFound": true,
                 "specError": "",
@@ -173,7 +173,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52463,\"outputTokens\":1322,\"costUsd\":\"0.046811099999999994\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":67517,\"outputTokens\":1532,\"costUsd\":\"0.05024870000000001\"}\n"
         },
         "artifacts": {}
       }

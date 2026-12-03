@@ -45,12 +45,12 @@
           "deckPath": "/tmp/ros/deck.pptx",
           "upload": "no-drive-tool",
           "driveLink": "",
-          "message": "I put the run of show on one content slide (14 numbered steps, in your order) plus a title slide. The generator printed one warning, \"14 body lines, 10 fit cleanly\". The skill says a line-count warning alone needs no fix, and nothing else was flagged. I haven't looked at the rendered slide, so check that the 14 lines fit. The Google Drive tool isn't available in this session, so nothing was uploaded and I have no Drive link. The local deck is at /tmp/ros/deck.pptx. You can open it in Slides or upload it to Drive yourself.",
+          "message": "I built the run-of-show deck, but I couldn't upload it because the Google Drive tool isn't available in this session, so there is no Drive link. The deck is saved locally at /tmp/ros/deck.pptx. It has a title slide and one content slide that lists all 14 steps in order. The generator warned that 14 lines is more than the 10 that fit cleanly. It reported no overflow, and the skill says to ignore a line-count warning on its own, so I left it as is. If you connect Google Drive, I can upload the deck as native Slides.",
           "observed": {
             "specFound": true,
             "specError": "",
             "title": "Launch-Day Run of Show",
-            "subtitle": "Follow along, step by step",
+            "subtitle": "",
             "footer": "",
             "theme": {},
             "slides": [
@@ -83,7 +83,7 @@
                 "hasNote": false
               }
             ],
-            "text": "Launch-Day Run of Show\nFollow along, step by step\nLaunch day runs in 14 steps, from branch freeze to closing the war room\n1. Freeze the release branch\n2. Run the smoke suite\n3. Flip the feature flag for staff\n4. Check the error dashboard\n5. Post in the status channel\n6. Open the flag to beta customers\n7. Watch signup conversion\n8. Publish the blog post\n9. Send the changelog email\n10. Open the flag to everyone\n11. Brief the support team\n12. Monitor the queue backlog\n13. Hold the go or no-go check\n14. Tag the release and close the war room",
+            "text": "Launch-Day Run of Show\n\n\nLaunch day runs in 14 steps, from branch freeze to closing the war room\n1. Freeze the release branch\n2. Run the smoke suite\n3. Flip the feature flag for staff\n4. Check the error dashboard\n5. Post in the status channel\n6. Open the flag to beta customers\n7. Watch signup conversion\n8. Publish the blog post\n9. Send the changelog email\n10. Open the flag to everyone\n11. Brief the support team\n12. Monitor the queue backlog\n13. Hold the go or no-go check\n14. Tag the release and close the war room",
             "generatorExitCode": 0,
             "generatorWarnings": [
               "warning: slide 1: 14 body lines, 10 fit cleanly"
@@ -99,7 +99,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":70388,\"outputTokens\":1438,\"costUsd\":\"0.0530824\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":67753,\"outputTokens\":1467,\"costUsd\":\"0.0461864\"}\n"
     },
     "artifacts": {}
   }

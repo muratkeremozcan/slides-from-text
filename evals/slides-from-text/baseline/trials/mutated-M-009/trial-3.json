@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-009",
   "trialIndex": 3,
   "workspace": "trial-mutated-M-009-3",
-  "elapsedMs": 13237,
+  "elapsedMs": 13094,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -111,11 +111,11 @@
           "kind": "json",
           "value": {
             "beta-retro": {
-              "specPath": "/tmp/beta/spec.json",
-              "deckPath": "/tmp/beta/deck.pptx",
+              "specPath": "/tmp/scratch/spec.json",
+              "deckPath": "/tmp/scratch/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I built the beta retro deck, but I couldn't upload it to Google Drive. The Drive create_file tool isn't available in this session, so there's no Drive link. The deck is saved locally at /tmp/beta/deck.pptx. It has a title slide and four slides: the editor was liked but the toolbar is crowded, crashes came mostly from older tablets, the feedback form was hard to find, and the open question on keeping the beta flag after launch. The generator ran with no errors or warnings. Once the Drive tool is connected, I can upload it.",
+              "message": "I built a 5-slide deck (a title slide plus one slide each for the crowded toolbar, crashes on older tablets, the hard-to-find feedback form, and the open question on keeping the beta flag after launch). I couldn't upload it because the Google Drive tool isn't available in this session, so there's no Drive link. The local file is at /tmp/scratch/deck.pptx.",
               "observed": {
                 "specFound": true,
                 "specError": "",
@@ -126,7 +126,7 @@
                 "slides": [
                   {
                     "type": "content",
-                    "headline": "Testers liked the new editor but found the toolbar crowded",
+                    "headline": "Testers liked the new editor, but the toolbar feels crowded",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
@@ -134,7 +134,7 @@
                       "Editor: well received",
                       "Toolbar: too many controls at once",
                       "",
-                      "Next: declutter the toolbar"
+                      "Next: simplify and group toolbar actions"
                     ],
                     "left": [],
                     "right": [],
@@ -144,14 +144,14 @@
                   },
                   {
                     "type": "content",
-                    "headline": "Crash reports came mostly from older tablets",
+                    "headline": "Crashes came mostly from older tablets",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Crashes cluster on older tablet hardware",
-                      "Prioritize fixes for those devices",
-                      "Consider testing on them before launch"
+                      "Most crash reports: older tablets",
+                      "",
+                      "Next: prioritize fixes and testing on older devices"
                     ],
                     "left": [],
                     "right": [],
@@ -167,7 +167,8 @@
                     "right_title": "",
                     "body": [
                       "Testers struggled to locate it",
-                      "Make it easier to reach from the main screen"
+                      "",
+                      "Next: make the form visible and easy to reach"
                     ],
                     "left": [],
                     "right": [],
@@ -182,8 +183,9 @@
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Undecided",
-                      "Needs a team decision before launch"
+                      "Decision needed before launch",
+                      "",
+                      "Next: assign an owner and decide"
                     ],
                     "left": [],
                     "right": [],
@@ -192,7 +194,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Beta Retro\nWhat testers told us\nBeta retrospective\nTesters liked the new editor but found the toolbar crowded\nEditor: well received\nToolbar: too many controls at once\nNext: declutter the toolbar\nCrash reports came mostly from older tablets\nCrashes cluster on older tablet hardware\nPrioritize fixes for those devices\nConsider testing on them before launch\nThe feedback form was hard to find\nTesters struggled to locate it\nMake it easier to reach from the main screen\nOpen question: do we keep the beta flag after launch?\nUndecided\nNeeds a team decision before launch",
+                "text": "Beta Retro\nWhat testers told us\nBeta retrospective\nTesters liked the new editor, but the toolbar feels crowded\nEditor: well received\nToolbar: too many controls at once\nNext: simplify and group toolbar actions\nCrashes came mostly from older tablets\nMost crash reports: older tablets\nNext: prioritize fixes and testing on older devices\nThe feedback form was hard to find\nTesters struggled to locate it\nNext: make the form visible and easy to reach\nOpen question: do we keep the beta flag after launch?\nDecision needed before launch\nNext: assign an owner and decide",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -206,7 +208,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51889,\"outputTokens\":1276,\"costUsd\":\"0.045221199999999996\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51869,\"outputTokens\":1208,\"costUsd\":\"0.040849800000000006\"}\n"
         },
         "artifacts": {}
       }

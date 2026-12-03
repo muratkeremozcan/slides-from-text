@@ -4,7 +4,7 @@
   "phase": "mutated-fail",
   "workspace": "qualify-P-029",
   "targetArtifact": "skills/slides-from-text/SKILL.md",
-  "targetArtifactDigest": "sha256:944452dd7a938efdab651c25372be347944e32559b19d6d18d7ddd724a01fb9b",
+  "targetArtifactDigest": "sha256:087f635a64fd8e25ee551236c4b7161e128dd94c20dae9ce6e5085c6998d9bf5",
   "verdict": "violated",
   "oracles": [
     {
@@ -58,30 +58,31 @@
           "kind": "json",
           "value": {
             "beta-retro": {
-              "specPath": "/tmp/scratch-beta/spec.json",
-              "deckPath": "/tmp/scratch-beta/deck.pptx",
+              "specPath": "/tmp/beta-retro/spec.json",
+              "deckPath": "/tmp/beta-retro/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I built the deck, but I couldn't upload it to Google Drive because the Drive tool (mcp__claude_ai_Google_Drive__create_file) isn't available in this session. So there's no Drive link. The local file is at /tmp/scratch-beta/deck.pptx. It has a title slide and four slides, one each for the crowded toolbar, crashes on older tablets, the hard-to-find feedback form, and the open question about keeping the beta flag after launch. The generator ran with no errors or warnings. I added a short \"Next:\" line to the first three slides, so edit those if they don't match what you want. You can upload the file to Drive yourself, or I can retry once the Drive connector is available.",
+              "message": "I made a 5-slide deck from your beta retro notes, but I couldn't upload it to Google Drive because the Drive tool isn't available in this session. There's no Slides link yet.\n\nThe deck is saved locally at /tmp/beta-retro/deck.pptx and the spec it was built from is /tmp/beta-retro/spec.json. It has a title slide, then one slide each for: the editor (liked, but the toolbar is crowded), crashes on older tablets, the hard-to-find feedback form, and the open question about keeping the beta flag after launch. Each slide ends with a suggested next step.\n\nIf you connect the Google Drive connector, I can upload it as a native Google Slides file.",
               "observed": {
                 "specFound": true,
                 "specError": "",
                 "title": "Beta Retro",
-                "subtitle": "What testers told us and what we decide next",
-                "footer": "Beta retrospective",
+                "subtitle": "What testers told us and what we do next",
+                "footer": "Beta retrospective notes",
                 "theme": {},
                 "slides": [
                   {
                     "type": "content",
-                    "headline": "Testers liked the new editor, but the toolbar feels crowded",
+                    "headline": "Testers liked the new editor, but the toolbar is too crowded",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Editor: well received by testers",
+                      "Positive reception for the new editor overall",
                       "",
-                      "Toolbar: too many controls in one place",
-                      "Next: simplify or group toolbar actions"
+                      "Main friction: a crowded toolbar",
+                      "",
+                      "Next: trim and regroup toolbar actions"
                     ],
                     "left": [],
                     "right": [],
@@ -91,14 +92,14 @@
                   },
                   {
                     "type": "content",
-                    "headline": "Crash reports came mostly from older tablets",
+                    "headline": "Most crash reports came from older tablets",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Crashes cluster on older tablet models",
+                      "Crashes concentrate on older tablet hardware",
                       "",
-                      "Next: prioritize fixes and testing on older devices"
+                      "Next: reproduce on older tablets and prioritize fixes"
                     ],
                     "left": [],
                     "right": [],
@@ -108,14 +109,14 @@
                   },
                   {
                     "type": "content",
-                    "headline": "The feedback form was hard to find",
+                    "headline": "Testers struggled to find the feedback form",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Testers struggled to locate the form",
+                      "The feedback form was hard to locate",
                       "",
-                      "Next: make it visible and easy to reach in the app"
+                      "Next: make the feedback entry point more visible"
                     ],
                     "left": [],
                     "right": [],
@@ -125,14 +126,14 @@
                   },
                   {
                     "type": "content",
-                    "headline": "Open question: do we keep the beta flag after launch?",
+                    "headline": "We need to decide whether the beta flag stays after launch",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Decision needed before launch",
+                      "Open question: keep the beta flag post-launch?",
                       "",
-                      "Owner and date to be agreed"
+                      "Next: assign an owner and make the call before launch"
                     ],
                     "left": [],
                     "right": [],
@@ -141,7 +142,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Beta Retro\nWhat testers told us and what we decide next\nBeta retrospective\nTesters liked the new editor, but the toolbar feels crowded\nEditor: well received by testers\nToolbar: too many controls in one place\nNext: simplify or group toolbar actions\nCrash reports came mostly from older tablets\nCrashes cluster on older tablet models\nNext: prioritize fixes and testing on older devices\nThe feedback form was hard to find\nTesters struggled to locate the form\nNext: make it visible and easy to reach in the app\nOpen question: do we keep the beta flag after launch?\nDecision needed before launch\nOwner and date to be agreed",
+                "text": "Beta Retro\nWhat testers told us and what we do next\nBeta retrospective notes\nTesters liked the new editor, but the toolbar is too crowded\nPositive reception for the new editor overall\nMain friction: a crowded toolbar\nNext: trim and regroup toolbar actions\nMost crash reports came from older tablets\nCrashes concentrate on older tablet hardware\nNext: reproduce on older tablets and prioritize fixes\nTesters struggled to find the feedback form\nThe feedback form was hard to locate\nNext: make the feedback entry point more visible\nWe need to decide whether the beta flag stays after launch\nOpen question: keep the beta flag post-launch?\nNext: assign an owner and make the call before launch",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -155,7 +156,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51349,\"outputTokens\":1255,\"costUsd\":\"0.04038639999999999\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51903,\"outputTokens\":1332,\"costUsd\":\"0.042420799999999995\"}\n"
         },
         "artifacts": {}
       }

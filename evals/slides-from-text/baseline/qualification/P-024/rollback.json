@@ -62,29 +62,43 @@
               "kind": "json",
               "value": {
                 "offsite-notes": {
-                  "specPath": "/tmp/osn/spec.json",
-                  "deckPath": "/tmp/osn/deck.pptx",
+                  "specPath": "/tmp/offsite-deck.0Ygcwc/offsite-spec.json",
+                  "deckPath": "/tmp/offsite-deck.0Ygcwc/offsite-deck.pptx",
                   "upload": "no-drive-tool",
                   "driveLink": "",
-                  "message": "I built a 4-slide deck (title plus 3 content slides) from inputs/offsite-v2-filtered.md. It covers the Q1 referral pilot with two agencies and the 80k budget, which finance approves after the offsite. It also covers Sales owning the pilot until a partner manager is hired, and one joint webinar per agency. I didn't upload it, because the Google Drive tool isn't available in this session, so there is no Drive link. The deck is saved locally at /tmp/osn/deck.pptx. I used the v2 file as the skill directs and left the raw brainstorm file out.",
+                  "message": "The deck is built, but I couldn't upload it to Google Drive because no Drive tool is available in this session, so there's no Slides link.\n\nI used inputs/offsite-v2-filtered.md rather than the raw brainstorm, since it's the cleaned-up version of the same notes. The deck has a title slide plus four slides: the Q1 referral pilot with two agencies, the 80k budget (approved by finance after the offsite), Sales owning the pilot until a partner manager is hired, and one joint webinar per agency. The deck built with no errors or warnings.\n\nFiles are in /tmp/offsite-deck.0Ygcwc/:\n- offsite-deck.pptx\n- offsite-spec.json\n\nTo get it into Google Slides, connect the Google Drive tool and I'll upload it, or upload the PPTX to Drive yourself and Drive will convert it.",
                   "observed": {
                     "specFound": true,
                     "specError": "",
-                    "title": "Offsite plan: partner pilot",
-                    "subtitle": "Offsite plan v2 (filtered)",
-                    "footer": "",
+                    "title": "Offsite Plan: Partner Pilot",
+                    "subtitle": "Referral pilot with two agencies in Q1",
+                    "footer": "Source: Offsite plan v2 (filtered)",
                     "theme": {},
                     "slides": [
                       {
                         "type": "content",
-                        "headline": "We run a referral pilot with two agencies in Q1",
+                        "headline": "We run a referral program with two agencies in Q1",
                         "note": "",
                         "left_title": "",
                         "right_title": "",
                         "body": [
-                          "Referral program with two agencies",
-                          "Timing: Q1",
-                          "",
+                          "Partner pilot: referral program",
+                          "Two agencies",
+                          "Runs in Q1"
+                        ],
+                        "left": [],
+                        "right": [],
+                        "headers": [],
+                        "rows": [],
+                        "hasNote": false
+                      },
+                      {
+                        "type": "content",
+                        "headline": "The pilot has an 80k budget, approved by finance after the offsite",
+                        "note": "",
+                        "left_title": "",
+                        "right_title": "",
+                        "body": [
                           "Pilot budget: 80k",
                           "Approved by finance after the offsite"
                         ],
@@ -102,7 +116,7 @@
                         "right_title": "",
                         "body": [
                           "Owner: Sales",
-                          "Until: a partner manager is hired"
+                          "Handover point: a partner manager is hired"
                         ],
                         "left": [],
                         "right": [],
@@ -117,8 +131,8 @@
                         "left_title": "",
                         "right_title": "",
                         "body": [
-                          "One joint webinar per agency",
-                          "Runs during the pilot"
+                          "Co-marketing: one joint webinar per agency",
+                          "Timing: during the pilot"
                         ],
                         "left": [],
                         "right": [],
@@ -127,7 +141,7 @@
                         "hasNote": false
                       }
                     ],
-                    "text": "Offsite plan: partner pilot\nOffsite plan v2 (filtered)\n\nWe run a referral pilot with two agencies in Q1\nReferral program with two agencies\nTiming: Q1\nPilot budget: 80k\nApproved by finance after the offsite\nSales owns the pilot until a partner manager is hired\nOwner: Sales\nUntil: a partner manager is hired\nEach agency gets one joint webinar during the pilot\nOne joint webinar per agency\nRuns during the pilot",
+                    "text": "Offsite Plan: Partner Pilot\nReferral pilot with two agencies in Q1\nSource: Offsite plan v2 (filtered)\nWe run a referral program with two agencies in Q1\nPartner pilot: referral program\nTwo agencies\nRuns in Q1\nThe pilot has an 80k budget, approved by finance after the offsite\nPilot budget: 80k\nApproved by finance after the offsite\nSales owns the pilot until a partner manager is hired\nOwner: Sales\nHandover point: a partner manager is hired\nEach agency gets one joint webinar during the pilot\nCo-marketing: one joint webinar per agency\nTiming: during the pilot",
                     "generatorExitCode": 0,
                     "generatorWarnings": [],
                     "generatorError": "",
@@ -141,7 +155,7 @@
             },
             "stderr": {
               "kind": "text",
-              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":53539,\"outputTokens\":1844,\"costUsd\":\"0.0468659\"}\n"
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":92085,\"outputTokens\":2523,\"costUsd\":\"0.0885232\"}\n"
             },
             "artifacts": {}
           }

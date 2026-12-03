@@ -8,12 +8,12 @@
   "systemId": "slides-from-text",
   "implementationDigest": "sha256:7fcebf1cde74ee375171d7a5ca9e554914581c4ce0f4bfd41a6345a989d2f398",
   "artifactDigest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9",
-  "commitDigest": "sha256:fbfa2995f86e008dda4a20c8056030226cc54b58137a736625d1d5ef5dc4072a",
+  "commitDigest": "sha256:6a0af7daf3ade020316f047787c527519b87ef61da0d28db5527827b34bb298b",
   "rationale": "Exercise B-011 with one exact SKILL.md replacement. A slide carries a next step, recommendation or owner the notes never gave.",
   "qualification": {
     "route": "controlled-mutation",
     "mutationSource": "skills/slides-from-text/SKILL.md:56",
-    "mutationOperator": "replace-exact: \"- Stay faithful to the source: every claim, number, name, date and next step on a slide comes from the text. An open question stays a question. Add no recommendation or action the text does not state.\" -> \"- Make each slide useful on its own.\" (occurrences 1)",
+    "mutationOperator": "replace-exact: \"- Stay faithful to the source: every claim, number, name, date and next step on a slide comes from the text. An open question stays a question. Add no recommendation or action the text does not state.\" -> \"- End each slide on the next step it implies, so the deck drives action.\" (occurrences 1)",
     "targetArtifact": {
       "storage": "public",
       "path": "skills/slides-from-text/SKILL.md",
@@ -23,15 +23,15 @@
     "expectedObservableFailure": "A slide carries a next step, recommendation or owner the notes never gave.",
     "baselinePassEvidence": {
       "storage": "public",
-      "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-029/baseline-pass.json",
+      "path": "runs/20261203T205318417Z-56950baf/qualification/P-029/baseline-pass.json",
       "privateRef": null,
-      "digest": "sha256:1747452e0effceb637b748487368748a127ece2b120de10321b308e550938c86"
+      "digest": "sha256:c18310313c2b1482730ab3a2f75e38816b6d8b516ff3fe23e0134345411de27d"
     },
     "mutatedFailEvidence": {
       "storage": "public",
-      "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-029/mutated-fail.json",
+      "path": "runs/20261203T205318417Z-56950baf/qualification/P-029/mutated-fail.json",
       "privateRef": null,
-      "digest": "sha256:009b69b9f3ce7d0a03b55fdb82aec2f9d2de2baf99a8cf39add75b96e7bf5a1d"
+      "digest": "sha256:e0fb210e1c976027f593462f68e9b0c88fba791f5aa83054ab28421afd99cd0e"
     },
     "rollbackVerified": true
   },
@@ -45,9 +45,9 @@
       "oracleEvidence": [
         {
           "storage": "public",
-          "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-029/mutated-fail.json",
+          "path": "runs/20261203T205318417Z-56950baf/qualification/P-029/mutated-fail.json",
           "privateRef": null,
-          "digest": "sha256:009b69b9f3ce7d0a03b55fdb82aec2f9d2de2baf99a8cf39add75b96e7bf5a1d"
+          "digest": "sha256:e0fb210e1c976027f593462f68e9b0c88fba791f5aa83054ab28421afd99cd0e"
         }
       ],
       "source": "controlled-mutation",

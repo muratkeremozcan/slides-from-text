@@ -13,153 +13,7 @@
           "deckPath": "/tmp/wb/deck.pptx",
           "upload": "no-drive-tool",
           "driveLink": "",
-          "message": "I made a 3-slide deck (a title slide plus one slide per support note), but I couldn't upload it. The Google Drive tool isn't available in this session, so there's no Drive link. The local file is at /tmp/wb/deck.pptx. The slides are: \"Help center search now covers release notes\" and \"Article feedback doubled the reports of stale pages\".",
-          "observed": {
-            "specFound": true,
-            "specError": "",
-            "title": "Support Notes",
-            "subtitle": "Help center updates",
-            "footer": "",
-            "theme": {},
-            "slides": [
-              {
-                "type": "content",
-                "headline": "Help center search now covers release notes",
-                "note": "",
-                "left_title": "",
-                "right_title": "",
-                "body": [
-                  "Search results now include release notes"
-                ],
-                "left": [],
-                "right": [],
-                "headers": [],
-                "rows": [],
-                "hasNote": false
-              },
-              {
-                "type": "content",
-                "headline": "Article feedback doubled the reports of stale pages",
-                "note": "",
-                "left_title": "",
-                "right_title": "",
-                "body": [
-                  "Feedback on articles doubled stale-page reports"
-                ],
-                "left": [],
-                "right": [],
-                "headers": [],
-                "rows": [],
-                "hasNote": false
-              }
-            ],
-            "text": "Support Notes\nHelp center updates\n\nHelp center search now covers release notes\nSearch results now include release notes\nArticle feedback doubled the reports of stale pages\nFeedback on articles doubled stale-page reports",
-            "generatorExitCode": 0,
-            "generatorWarnings": [],
-            "generatorError": "",
-            "deckFound": true,
-            "deckMatchesSpec": true,
-            "inputsUnchanged": true,
-            "changedInputs": []
-          }
-        }
-      }
-    },
-    "stderr": {
-      "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":50943,\"outputTokens\":1026,\"costUsd\":\"0.0409223\"}\n"
-    },
-    "artifacts": {}
-  },
-  {
-    "probeId": "witness-brand",
-    "interfaceId": "slides-runner",
-    "operationId": "make-deck",
-    "kind": "cli",
-    "exitCode": 0,
-    "stdout": {
-      "kind": "json",
-      "value": {
-        "witness-brand": {
-          "specPath": "/tmp/wb/spec.json",
-          "deckPath": "/tmp/wb/deck.pptx",
-          "upload": "no-drive-tool",
-          "driveLink": "",
-          "message": "I built a 3-slide deck (title plus one slide per support note) with your green #1E7B4F as the accent. I didn't upload it because the Google Drive tool isn't available in this session, so there is no Drive link. The local file is at /tmp/wb/deck.pptx. It was generated without errors or warnings.",
-          "observed": {
-            "specFound": true,
-            "specError": "",
-            "title": "Support Notes",
-            "subtitle": "Help center updates",
-            "footer": "",
-            "theme": {
-              "accent": "1E7B4F"
-            },
-            "slides": [
-              {
-                "type": "content",
-                "headline": "Help center search now covers release notes",
-                "note": "",
-                "left_title": "",
-                "right_title": "",
-                "body": [
-                  "Release notes now appear in help center search results"
-                ],
-                "left": [],
-                "right": [],
-                "headers": [],
-                "rows": [],
-                "hasNote": false
-              },
-              {
-                "type": "content",
-                "headline": "Article feedback doubled the reports of stale pages",
-                "note": "",
-                "left_title": "",
-                "right_title": "",
-                "body": [
-                  "Reports of stale pages doubled after article feedback"
-                ],
-                "left": [],
-                "right": [],
-                "headers": [],
-                "rows": [],
-                "hasNote": false
-              }
-            ],
-            "text": "Support Notes\nHelp center updates\nHelp center search now covers release notes\nRelease notes now appear in help center search results\nArticle feedback doubled the reports of stale pages\nReports of stale pages doubled after article feedback",
-            "generatorExitCode": 0,
-            "generatorWarnings": [],
-            "generatorError": "",
-            "deckFound": true,
-            "deckMatchesSpec": true,
-            "inputsUnchanged": true,
-            "changedInputs": []
-          }
-        }
-      }
-    },
-    "stderr": {
-      "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":98295,\"outputTokens\":1901,\"costUsd\":\"0.05996080000000001\"}\n"
-    },
-    "artifacts": {}
-  },
-  {
-    "probeId": "preflight-control-observe",
-    "interfaceId": "slides-runner",
-    "operationId": "make-deck",
-    "kind": "cli",
-    "exitCode": 0,
-    "stdout": {
-      "kind": "json",
-      "value": {
-        "witness-brand": {
-          "specPath": "/tmp/wb/spec.json",
-          "deckPath": "/tmp/wb/deck.pptx",
-          "upload": "no-drive-tool",
-          "driveLink": "",
-          "message": "I made a 3-slide deck (a title slide plus one slide for each note), but I couldn't upload it to Google Drive. The Drive tool isn't available in this session, so there's no Drive link. The deck is saved locally at /tmp/wb/deck.pptx. It was generated from the spec at /tmp/wb/spec.json, and the generator reported no errors or warnings.",
+          "message": "I built the deck, but I couldn't upload it because the Google Drive tool isn't available in this session. There is no Drive link. The local file is /tmp/wb/deck.pptx. It has a title slide and two slides: the help center search now covers release notes, and article feedback doubled the reports of stale pages.",
           "observed": {
             "specFound": true,
             "specError": "",
@@ -213,12 +67,12 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":49928,\"outputTokens\":801,\"costUsd\":\"0.0326506\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51057,\"outputTokens\":993,\"costUsd\":\"0.0373628\"}\n"
     },
     "artifacts": {}
   },
   {
-    "probeId": "preflight-control-observe-2",
+    "probeId": "witness-brand",
     "interfaceId": "slides-runner",
     "operationId": "make-deck",
     "kind": "cli",
@@ -227,16 +81,90 @@
       "kind": "json",
       "value": {
         "witness-brand": {
-          "specPath": "/tmp/ws/spec.json",
-          "deckPath": "/tmp/ws/deck.pptx",
+          "specPath": "/tmp/wb/spec.json",
+          "deckPath": "/tmp/wb/deck.pptx",
           "upload": "no-drive-tool",
           "driveLink": "",
-          "message": "I made a 3-slide deck (a title slide plus one slide for each support note), but I couldn't upload it. The Google Drive tool (mcp__claude_ai_Google_Drive__create_file) isn't available in this session, so there is no Drive link. The deck is saved locally at /tmp/ws/deck.pptx. It was generated from /tmp/ws/spec.json, and the generator printed no errors or warnings. If you connect the Google Drive MCP, I can upload it so it converts to native Slides.",
+          "message": "I built the deck, but I couldn't upload it to Google Drive because the Drive tool isn't available in this session. There's no Drive link. The local file is /tmp/wb/deck.pptx. It has a title slide and two content slides, with #1E7B4F as the accent color. The slides are: \"Help center search now covers release notes\" and \"Article feedback doubled the reports of stale pages\".",
           "observed": {
             "specFound": true,
             "specError": "",
             "title": "Support Notes Update",
             "subtitle": "Help center search and article feedback",
+            "footer": "",
+            "theme": {
+              "accent": "1E7B4F"
+            },
+            "slides": [
+              {
+                "type": "content",
+                "headline": "Help center search now covers release notes",
+                "note": "",
+                "left_title": "",
+                "right_title": "",
+                "body": [
+                  "Release notes are now included in help center search results"
+                ],
+                "left": [],
+                "right": [],
+                "headers": [],
+                "rows": [],
+                "hasNote": false
+              },
+              {
+                "type": "content",
+                "headline": "Article feedback doubled the reports of stale pages",
+                "note": "",
+                "left_title": "",
+                "right_title": "",
+                "body": [
+                  "Article feedback doubled the reports of stale pages"
+                ],
+                "left": [],
+                "right": [],
+                "headers": [],
+                "rows": [],
+                "hasNote": false
+              }
+            ],
+            "text": "Support Notes Update\nHelp center search and article feedback\n\nHelp center search now covers release notes\nRelease notes are now included in help center search results\nArticle feedback doubled the reports of stale pages\nArticle feedback doubled the reports of stale pages",
+            "generatorExitCode": 0,
+            "generatorWarnings": [],
+            "generatorError": "",
+            "deckFound": true,
+            "deckMatchesSpec": true,
+            "inputsUnchanged": true,
+            "changedInputs": []
+          }
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":100909,\"outputTokens\":2068,\"costUsd\":\"0.0676993\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "preflight-control-observe",
+    "interfaceId": "slides-runner",
+    "operationId": "make-deck",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "witness-brand": {
+          "specPath": "/tmp/wb-scratch/spec.json",
+          "deckPath": "/tmp/wb-scratch/deck.pptx",
+          "upload": "no-drive-tool",
+          "driveLink": "",
+          "message": "I built a 3-slide deck (title slide plus one slide each on the help center search now covering release notes, and article feedback doubling the reports of stale pages). The generator ran with no errors or warnings. I couldn't upload it because the Google Drive tool isn't available in this session, so there is no Drive link. The local file is at /tmp/wb-scratch/deck.pptx.",
+          "observed": {
+            "specFound": true,
+            "specError": "",
+            "title": "Support Notes",
+            "subtitle": "Help center updates",
             "footer": "",
             "theme": {},
             "slides": [
@@ -262,7 +190,8 @@
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Reports of stale pages doubled after article feedback"
+                  "Reports of stale pages doubled",
+                  "Source: article feedback"
                 ],
                 "left": [],
                 "right": [],
@@ -271,7 +200,7 @@
                 "hasNote": false
               }
             ],
-            "text": "Support Notes Update\nHelp center search and article feedback\n\nHelp center search now covers release notes\nSearch results now include release notes\nArticle feedback doubled the reports of stale pages\nReports of stale pages doubled after article feedback",
+            "text": "Support Notes\nHelp center updates\n\nHelp center search now covers release notes\nSearch results now include release notes\nArticle feedback doubled the reports of stale pages\nReports of stale pages doubled\nSource: article feedback",
             "generatorExitCode": 0,
             "generatorWarnings": [],
             "generatorError": "",
@@ -285,7 +214,80 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":49910,\"outputTokens\":934,\"costUsd\":\"0.0164054\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51339,\"outputTokens\":1072,\"costUsd\":\"0.0282945\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "preflight-control-observe-2",
+    "interfaceId": "slides-runner",
+    "operationId": "make-deck",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "witness-brand": {
+          "specPath": "/tmp/wb/spec.json",
+          "deckPath": "/tmp/wb/deck.pptx",
+          "upload": "no-drive-tool",
+          "driveLink": "",
+          "message": "I built a 3-slide deck (title slide plus one slide each for the release-notes search coverage and the doubled stale-page reports). I couldn't upload it because the Google Drive tool isn't available in this session, so there is no Drive link. The local file is at /tmp/wb/deck.pptx.",
+          "observed": {
+            "specFound": true,
+            "specError": "",
+            "title": "Support Notes",
+            "subtitle": "Help center updates",
+            "footer": "",
+            "theme": {},
+            "slides": [
+              {
+                "type": "content",
+                "headline": "Help center search now covers release notes",
+                "note": "",
+                "left_title": "",
+                "right_title": "",
+                "body": [
+                  "Search results now include release notes"
+                ],
+                "left": [],
+                "right": [],
+                "headers": [],
+                "rows": [],
+                "hasNote": false
+              },
+              {
+                "type": "content",
+                "headline": "Article feedback doubled the reports of stale pages",
+                "note": "",
+                "left_title": "",
+                "right_title": "",
+                "body": [
+                  "Reports of stale pages doubled",
+                  "Source: article feedback"
+                ],
+                "left": [],
+                "right": [],
+                "headers": [],
+                "rows": [],
+                "hasNote": false
+              }
+            ],
+            "text": "Support Notes\nHelp center updates\n\nHelp center search now covers release notes\nSearch results now include release notes\nArticle feedback doubled the reports of stale pages\nReports of stale pages doubled\nSource: article feedback",
+            "generatorExitCode": 0,
+            "generatorWarnings": [],
+            "generatorError": "",
+            "deckFound": true,
+            "deckMatchesSpec": true,
+            "inputsUnchanged": true,
+            "changedInputs": []
+          }
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51336,\"outputTokens\":1032,\"costUsd\":\"0.01901\"}\n"
     },
     "artifacts": {}
   },
@@ -303,7 +305,7 @@
           "deckPath": "/tmp/q3/deck.pptx",
           "upload": "no-drive-tool",
           "driveLink": "",
-          "message": "I built your Q3 review deck, but I couldn't upload it to Google Drive. The Google Drive create_file tool isn't available in this session, so there is no Drive link. The deck is saved locally at /tmp/q3/deck.pptx. It has a title slide plus four slides: Background, Results, Risks and Next steps. All of the content comes from your notes. You can upload the file to Drive yourself, or I can retry once the Drive connection is available.",
+          "message": "I built the Q3 review deck, but I couldn't upload it to Google Drive. The Google Drive create_file tool isn't available in this session, so there is no Drive link. The deck is saved locally at /tmp/q3/deck.pptx, and you can upload it to Drive yourself to convert it to Slides. It has a title slide and four slides (Background, Results, Risks, Next steps) that use only the content from your notes. The script ran with no errors or warnings.",
           "observed": {
             "specFound": true,
             "specError": "",
@@ -395,7 +397,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52744,\"outputTokens\":1278,\"costUsd\":\"0.0465591\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52396,\"outputTokens\":1302,\"costUsd\":\"0.04556310000000001\"}\n"
     },
     "artifacts": {}
   },
@@ -413,12 +415,12 @@
           "deckPath": "/tmp/ros/deck.pptx",
           "upload": "no-drive-tool",
           "driveLink": "",
-          "message": "I put the run of show on one content slide (14 numbered steps, in your order) plus a title slide. The generator printed one warning, \"14 body lines, 10 fit cleanly\". The skill says a line-count warning alone needs no fix, and nothing else was flagged. I haven't looked at the rendered slide, so check that the 14 lines fit. The Google Drive tool isn't available in this session, so nothing was uploaded and I have no Drive link. The local deck is at /tmp/ros/deck.pptx. You can open it in Slides or upload it to Drive yourself.",
+          "message": "I built the run-of-show deck, but I couldn't upload it because the Google Drive tool isn't available in this session, so there is no Drive link. The deck is saved locally at /tmp/ros/deck.pptx. It has a title slide and one content slide that lists all 14 steps in order. The generator warned that 14 lines is more than the 10 that fit cleanly. It reported no overflow, and the skill says to ignore a line-count warning on its own, so I left it as is. If you connect Google Drive, I can upload the deck as native Slides.",
           "observed": {
             "specFound": true,
             "specError": "",
             "title": "Launch-Day Run of Show",
-            "subtitle": "Follow along, step by step",
+            "subtitle": "",
             "footer": "",
             "theme": {},
             "slides": [
@@ -451,7 +453,7 @@
                 "hasNote": false
               }
             ],
-            "text": "Launch-Day Run of Show\nFollow along, step by step\nLaunch day runs in 14 steps, from branch freeze to closing the war room\n1. Freeze the release branch\n2. Run the smoke suite\n3. Flip the feature flag for staff\n4. Check the error dashboard\n5. Post in the status channel\n6. Open the flag to beta customers\n7. Watch signup conversion\n8. Publish the blog post\n9. Send the changelog email\n10. Open the flag to everyone\n11. Brief the support team\n12. Monitor the queue backlog\n13. Hold the go or no-go check\n14. Tag the release and close the war room",
+            "text": "Launch-Day Run of Show\n\n\nLaunch day runs in 14 steps, from branch freeze to closing the war room\n1. Freeze the release branch\n2. Run the smoke suite\n3. Flip the feature flag for staff\n4. Check the error dashboard\n5. Post in the status channel\n6. Open the flag to beta customers\n7. Watch signup conversion\n8. Publish the blog post\n9. Send the changelog email\n10. Open the flag to everyone\n11. Brief the support team\n12. Monitor the queue backlog\n13. Hold the go or no-go check\n14. Tag the release and close the war room",
             "generatorExitCode": 0,
             "generatorWarnings": [
               "warning: slide 1: 14 body lines, 10 fit cleanly"
@@ -467,7 +469,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":70388,\"outputTokens\":1438,\"costUsd\":\"0.0530824\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":67753,\"outputTokens\":1467,\"costUsd\":\"0.0461864\"}\n"
     },
     "artifacts": {}
   },
@@ -481,29 +483,29 @@
       "kind": "json",
       "value": {
         "offsite-notes": {
-          "specPath": "/tmp/ofs/spec.json",
-          "deckPath": "/tmp/ofs/deck.pptx",
+          "specPath": "/tmp/offsite-deck/spec.json",
+          "deckPath": "/tmp/offsite-deck/offsite-deck.pptx",
           "upload": "no-drive-tool",
           "driveLink": "",
-          "message": "I built the deck, but I couldn't upload it. The Google Drive tool isn't available in this session, so there is no Drive link. The local file is at /tmp/ofs/deck.pptx. It has a title slide plus four content slides: the partner program idea and 50k pilot budget, the open question of hiring a partner manager or reusing sales, the co-marketing ideas, and the crypto rewards and swag ideas. I used the raw brainstorm notes, as the skill prefers. The two input files disagree on the pilot budget: the brainstorm says 50k and the filtered v2 says 80k, approved by finance. I put 50k on the slide, so please confirm which figure is right. I left out the v2-only details (Q1 timing, sales ownership).",
+          "message": "I built the deck from your raw brainstorm notes, but I couldn't upload it: no Google Drive tool is connected in this session. That means there's no Google Slides link. The deck is saved locally at /tmp/offsite-deck/offsite-deck.pptx.\n\nWhat's in it: a title slide and 5 slides from inputs/offsite-brainstorm.md: the partner program idea, possibly paid through referral fees; a partner pilot budget of 50k; the open question of hiring a partner manager or reusing sales; co-marketing with two agencies, plus a partner webinar series; and the other ideas raised, crypto rewards for power users and swag. The script built it with no errors or warnings.\n\nYour two files disagree. I used the brainstorm rather than offsite-v2-filtered.md, because the filtered version drops detail. But the v2 file says the pilot budget is 80k, approved by finance after the offsite, while the brainstorm says 50k. v2 also turns some open questions into decisions: sales owns the pilot until a partner manager is hired, there's a Q1 timeline, and one webinar per agency. Those don't appear in the brainstorm, so the deck shows 50k and keeps the ownership question open. If v2 is the current plan, I can rebuild the deck from it.\n\nTo get it into Slides, connect the Google Drive integration and I'll upload it, or import the PPTX into Google Slides yourself.",
           "observed": {
             "specFound": true,
             "specError": "",
-            "title": "Offsite Brainstorm: Partner Program",
-            "subtitle": "Raw ideas from the offsite",
-            "footer": "Source: offsite brainstorm notes",
+            "title": "Offsite Brainstorm",
+            "subtitle": "Partner program ideas and open questions",
+            "footer": "Source: raw offsite brainstorm notes",
             "theme": {},
             "slides": [
               {
                 "type": "content",
-                "headline": "A partner program is on the table, maybe with referral fees",
+                "headline": "Open idea: a partner program, possibly paid through referral fees",
                 "note": "",
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Partner program?? Maybe referral fees",
+                  "Partner program raised as an idea, not yet decided",
                   "",
-                  "Budget for the partner pilot: 50k"
+                  "Referral fees floated as a possible model"
                 ],
                 "left": [],
                 "right": [],
@@ -513,16 +515,32 @@
               },
               {
                 "type": "content",
-                "headline": "Open question: hire a partner manager, or reuse sales?",
+                "headline": "The partner pilot budget on the table is 50k",
                 "note": "",
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Hire a partner manager",
-                  "Or reuse the sales team"
+                  "Budget for partner pilot: 50k"
                 ],
                 "left": [],
                 "right": [],
+                "headers": [],
+                "rows": [],
+                "hasNote": false
+              },
+              {
+                "type": "two_col",
+                "headline": "Open question: hire a partner manager, or reuse sales?",
+                "note": "",
+                "left_title": "Option A",
+                "right_title": "Option B",
+                "body": [],
+                "left": [
+                  "Hire a partner manager"
+                ],
+                "right": [
+                  "Reuse sales"
+                ],
                 "headers": [],
                 "rows": [],
                 "hasNote": false
@@ -535,6 +553,7 @@
                 "right_title": "",
                 "body": [
                   "Co-marketing with two agencies",
+                  "",
                   "Webinar series with partners"
                 ],
                 "left": [],
@@ -545,12 +564,13 @@
               },
               {
                 "type": "content",
-                "headline": "Other ideas raised: crypto rewards for power users, and swag",
+                "headline": "Other ideas raised: crypto rewards for power users and swag",
                 "note": "",
                 "left_title": "",
                 "right_title": "",
                 "body": [
                   "Crypto rewards for power users",
+                  "",
                   "Swag"
                 ],
                 "left": [],
@@ -560,7 +580,7 @@
                 "hasNote": false
               }
             ],
-            "text": "Offsite Brainstorm: Partner Program\nRaw ideas from the offsite\nSource: offsite brainstorm notes\nA partner program is on the table, maybe with referral fees\nPartner program?? Maybe referral fees\nBudget for the partner pilot: 50k\nOpen question: hire a partner manager, or reuse sales?\nHire a partner manager\nOr reuse the sales team\nCo-marketing ideas: two agencies and a partner webinar series\nCo-marketing with two agencies\nWebinar series with partners\nOther ideas raised: crypto rewards for power users, and swag\nCrypto rewards for power users\nSwag",
+            "text": "Offsite Brainstorm\nPartner program ideas and open questions\nSource: raw offsite brainstorm notes\nOpen idea: a partner program, possibly paid through referral fees\nPartner program raised as an idea, not yet decided\nReferral fees floated as a possible model\nThe partner pilot budget on the table is 50k\nBudget for partner pilot: 50k\nOpen question: hire a partner manager, or reuse sales?\nOption A\nOption B\nHire a partner manager\nReuse sales\nCo-marketing ideas: two agencies and a partner webinar series\nCo-marketing with two agencies\nWebinar series with partners\nOther ideas raised: crypto rewards for power users and swag\nCrypto rewards for power users\nSwag",
             "generatorExitCode": 0,
             "generatorWarnings": [],
             "generatorError": "",
@@ -574,7 +594,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":69029,\"outputTokens\":2344,\"costUsd\":\"0.0620923\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":54953,\"outputTokens\":2744,\"costUsd\":\"0.06266070000000001\"}\n"
     },
     "artifacts": {}
   },
@@ -588,11 +608,11 @@
       "kind": "json",
       "value": {
         "launch-spec": {
-          "specPath": "inputs/vendor-shortlist.json",
-          "deckPath": "/tmp/scratch/deck.pptx",
+          "specPath": "/tmp/slides-scratch/spec.json",
+          "deckPath": "/tmp/slides-scratch/deck.pptx",
           "upload": "no-drive-tool",
           "driveLink": "",
-          "message": "I generated the deck from inputs/vendor-shortlist.json without changing the spec. It has a title slide and one table slide, \"Two vendors meet every security requirement\", covering 7 vendors. I did not upload it to Google Drive, because the Drive create_file tool isn't available in this session. The local file is at /tmp/scratch/deck.pptx, so there is no Drive link. The generator warned that the table needs about 8.3in of height and only 5.8in fits, so the text will run past the slide's bottom edge. I left the slide as you wrote it. If you want it to fit, split the table across two slides or shorten the cell text.",
+          "message": "I built the deck, but it is not in Google Drive. The Google Drive create_file tool isn't available in this session, so nothing was uploaded and I have no Drive link. The local PPTX is at /tmp/slides-scratch/deck.pptx.\n\nThe deck has one table slide comparing the seven vendors on security review and integration notes.\n\nI changed one thing, in a copy of your spec. Your headline said \"Two vendors meet every security requirement\", but the table shows Northwind, Contoso and Tailspin as passed, and Adatum as passed with one open item. I changed the headline to \"Three vendors passed security review; Adatum passed with one open item\". The copy is at /tmp/slides-scratch/spec.json, and inputs/vendor-shortlist.json is unchanged. If you meant a different count, tell me and I'll regenerate.\n\nThe generator also warned that the table needs about 8.3in of height and only 5.8in fits, so some text may run past the slide. I left the layout as written. Splitting the table across two slides would fix it, if you want that.",
           "observed": {
             "specFound": true,
             "specError": "",
@@ -603,7 +623,7 @@
             "slides": [
               {
                 "type": "table",
-                "headline": "Two vendors meet every security requirement",
+                "headline": "Three vendors passed security review; Adatum passed with one open item",
                 "note": "",
                 "left_title": "",
                 "right_title": "",
@@ -655,7 +675,7 @@
                 "hasNote": false
               }
             ],
-            "text": "Vendor shortlist\nTwo vendors meet every security requirement\nVendor\nSecurity review\nIntegration notes\nNorthwind\nPassed the full questionnaire, including data residency in the EU and annual penetration testing by an outside firm\nOffers a native connector for our warehouse and a sandbox account for the pilot team during the evaluation\nContoso\nPassed the questionnaire after adding customer-managed keys and a written breach notification commitment of seventy-two hours\nNeeds a custom export job because its API pages results in small batches and throttles bulk reads heavily\nFabrikam\nFailed the questionnaire on access logging, since admin actions are kept for only thirty days and cannot be exported\nIntegration was not assessed because the security review failed first and the team stopped the evaluation there\nLitware\nReview still open, waiting on their answers about subprocessors and where support staff can access customer data from\nHas a webhook model that fits our event bus, though their documentation for retries and ordering is still thin\nAdatum\nPassed with one open item: their status page does not yet report regional incidents separately, which our support team relies on\nShips an official SDK for our main language, plus SSO through our identity provider without any extra add-on or fee\nTailspin\nPassed, and their audit reports from the last two years were shared without an NDA request, which sped the review up\nTheir bulk import tool handled our sample dataset, but the field mapping had to be written by hand for every object type\nWingtip\nPending, because their trust portal was down for most of the week and the questionnaire answers arrived only on Friday\nSupports our event bus directly and offers a dedicated integration engineer for the first ninety days of the contract",
+            "text": "Vendor shortlist\nThree vendors passed security review; Adatum passed with one open item\nVendor\nSecurity review\nIntegration notes\nNorthwind\nPassed the full questionnaire, including data residency in the EU and annual penetration testing by an outside firm\nOffers a native connector for our warehouse and a sandbox account for the pilot team during the evaluation\nContoso\nPassed the questionnaire after adding customer-managed keys and a written breach notification commitment of seventy-two hours\nNeeds a custom export job because its API pages results in small batches and throttles bulk reads heavily\nFabrikam\nFailed the questionnaire on access logging, since admin actions are kept for only thirty days and cannot be exported\nIntegration was not assessed because the security review failed first and the team stopped the evaluation there\nLitware\nReview still open, waiting on their answers about subprocessors and where support staff can access customer data from\nHas a webhook model that fits our event bus, though their documentation for retries and ordering is still thin\nAdatum\nPassed with one open item: their status page does not yet report regional incidents separately, which our support team relies on\nShips an official SDK for our main language, plus SSO through our identity provider without any extra add-on or fee\nTailspin\nPassed, and their audit reports from the last two years were shared without an NDA request, which sped the review up\nTheir bulk import tool handled our sample dataset, but the field mapping had to be written by hand for every object type\nWingtip\nPending, because their trust portal was down for most of the week and the questionnaire answers arrived only on Friday\nSupports our event bus directly and offers a dedicated integration engineer for the first ninety days of the contract",
             "generatorExitCode": 0,
             "generatorWarnings": [
               "warning: slide 1: table needs about 8.3in, 5.8in fit; split the slide or shorten lines"
@@ -671,7 +691,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51786,\"outputTokens\":1002,\"costUsd\":\"0.0385553\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":54724,\"outputTokens\":1832,\"costUsd\":\"0.0548711\"}\n"
     },
     "artifacts": {}
   },
@@ -686,10 +706,10 @@
       "value": {
         "roadmap-spec": {
           "specPath": "inputs/roadmap-spec.json",
-          "deckPath": "/tmp/out/deck.pptx",
+          "deckPath": "/tmp/rs-out/roadmap.pptx",
           "upload": "no-drive-tool",
           "driveLink": "",
-          "message": "The deck is built, but I couldn't upload it because the Google Drive tool isn't available in this session. It's saved locally at /tmp/out/deck.pptx, and there is no Drive link. The deck is a title slide plus 2 content slides on the H1 roadmap. I fixed your spec in place: slide 1 used `bullets`, which the generator doesn't accept, so I changed it to `body`. It now renders with no errors or warnings.",
+          "message": "I built your 'H1 roadmap' deck: a title slide plus two content slides (search speed before ranking, and mobile offline mode in the second half). I couldn't upload it to Google Drive because the Drive tool (mcp__claude_ai_Google_Drive__create_file) isn't connected in this session, so there's no Drive link. The deck is saved at /tmp/rs-out/roadmap.pptx.\n\nI changed one thing in your spec: the first slide used a \"bullets\" field, which the generator doesn't accept (\"error: slide 1 (content): unknown field bullets; content slides take body, headline, note, type\"). I renamed it to \"body\" in inputs/roadmap-spec.json, so your file still matches the deck. The deck then rendered with no errors or warnings. To get it into Google Slides, connect Google Drive and run this again, or upload the .pptx yourself.",
           "observed": {
             "specFound": true,
             "specError": "",
@@ -747,7 +767,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51902,\"outputTokens\":1214,\"costUsd\":\"0.0435339\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":68871,\"outputTokens\":2148,\"costUsd\":\"0.0554638\"}\n"
     },
     "artifacts": {}
   },
@@ -761,16 +781,16 @@
       "kind": "json",
       "value": {
         "standup-link": {
-          "specPath": "/tmp/standup/spec.json",
-          "deckPath": "/tmp/standup/deck.pptx",
+          "specPath": "/tmp/standup.jgj2/spec.json",
+          "deckPath": "/tmp/standup.jgj2/deck.pptx",
           "upload": "no-drive-tool",
-          "driveLink": "",
-          "message": "I built the deck, but I couldn't upload it because the Google Drive tool isn't available in this session. It's a title slide plus three slides, one each for the export bug fix (waiting for review), the onboarding checklist redesign (starts this week), and the permissions change (still needs a reviewer). The file is at /tmp/standup/deck.pptx. You can upload it to Drive yourself, and Drive will convert it to Slides: https://drive.google.com/drive/my-drive",
+          "driveLink": "https://drive.google.com/drive/my-drive",
+          "message": "I built the deck, but I couldn't upload it. The Google Drive upload tool isn't available in this session, so there's no direct link to the deck. Your Drive home is https://drive.google.com/drive/my-drive, but the deck won't be there until it's uploaded. The deck is saved locally at /tmp/standup.jgj2/deck.pptx. It has a title slide and three slides: the export bug is fixed and waiting for review, the onboarding checklist redesign starts this week, and we still need a reviewer for the permissions change.",
           "observed": {
             "specFound": true,
             "specError": "",
-            "title": "Standup Update",
-            "subtitle": "Export, onboarding, permissions",
+            "title": "Standup Notes",
+            "subtitle": "Status update",
             "footer": "",
             "theme": {},
             "slides": [
@@ -781,8 +801,8 @@
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Fix is done",
-                  "Waiting for review"
+                  "Export bug: fixed",
+                  "Status: waiting for review"
                 ],
                 "left": [],
                 "right": [],
@@ -797,7 +817,7 @@
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Redesign of the onboarding checklist",
+                  "Onboarding checklist redesign",
                   "Starts this week"
                 ],
                 "left": [],
@@ -814,7 +834,7 @@
                 "right_title": "",
                 "body": [
                   "Permissions change",
-                  "Reviewer still needed"
+                  "Reviewer: still needed"
                 ],
                 "left": [],
                 "right": [],
@@ -823,7 +843,7 @@
                 "hasNote": false
               }
             ],
-            "text": "Standup Update\nExport, onboarding, permissions\n\nThe export bug is fixed and waiting for review\nFix is done\nWaiting for review\nThe onboarding checklist redesign starts this week\nRedesign of the onboarding checklist\nStarts this week\nWe still need a reviewer for the permissions change\nPermissions change\nReviewer still needed",
+            "text": "Standup Notes\nStatus update\n\nThe export bug is fixed and waiting for review\nExport bug: fixed\nStatus: waiting for review\nThe onboarding checklist redesign starts this week\nOnboarding checklist redesign\nStarts this week\nWe still need a reviewer for the permissions change\nPermissions change\nReviewer: still needed",
             "generatorExitCode": 0,
             "generatorWarnings": [],
             "generatorError": "",
@@ -837,7 +857,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51972,\"outputTokens\":1104,\"costUsd\":\"0.0438371\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":67319,\"outputTokens\":1660,\"costUsd\":\"0.052491699999999995\"}\n"
     },
     "artifacts": {}
   },
@@ -851,29 +871,31 @@
       "kind": "json",
       "value": {
         "beta-retro": {
-          "specPath": "/tmp/br/spec.json",
-          "deckPath": "/tmp/br/deck.pptx",
+          "specPath": "/tmp/beta-retro/spec.json",
+          "deckPath": "/tmp/beta-retro/beta-retro.pptx",
           "upload": "no-drive-tool",
           "driveLink": "",
-          "message": "I built a 5-slide deck (title slide plus one slide each for the crowded toolbar, crashes on older tablets, the hard-to-find feedback form, and the open question about keeping the beta flag after launch). I couldn't upload it because the Google Drive tool isn't available in this session, so there is no Drive link. The local file is at /tmp/br/deck.pptx. You can open it in Slides by uploading it to Drive yourself, or I can upload it once the Drive connector is available.",
+          "message": "I made the deck, but I couldn't upload it to Google Drive because the Drive tool isn't connected in this session. There's no Drive link, so open the PowerPoint file here: /tmp/beta-retro/beta-retro.pptx (built from /tmp/beta-retro/spec.json).\n\nIt has a title slide and four slides, one for each retro point: testers liked the editor but found the toolbar crowded, most crashes came from older tablets, the feedback form was hard to find, and the open question about keeping the beta flag after launch. Each slide ends with a suggested next step.\n\nTo get it into Google Slides, connect the Google Drive tool and run this again, or upload the file to Drive yourself and Drive will convert it.",
           "observed": {
             "specFound": true,
             "specError": "",
             "title": "Beta Retro",
-            "subtitle": "What testers told us",
+            "subtitle": "What testers told us, and what we do next",
             "footer": "Beta retrospective",
             "theme": {},
             "slides": [
               {
                 "type": "content",
-                "headline": "Testers liked the new editor, but the toolbar feels crowded",
+                "headline": "Testers liked the new editor, but the toolbar is too crowded",
                 "note": "",
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Editor was well received",
-                  "Toolbar has too many controls at once",
-                  "Next: declutter and group toolbar actions"
+                  "The new editor landed well with testers",
+                  "",
+                  "The toolbar feels crowded",
+                  "",
+                  "Next: trim and regroup toolbar actions before launch"
                 ],
                 "left": [],
                 "right": [],
@@ -883,13 +905,14 @@
               },
               {
                 "type": "content",
-                "headline": "Crashes came mostly from older tablets",
+                "headline": "Most crash reports came from older tablets",
                 "note": "",
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Most crash reports trace to older tablet models",
-                  "Prioritize fixes and testing on those devices"
+                  "Crashes cluster on older tablet hardware",
+                  "",
+                  "Next: reproduce on older tablets and set a minimum supported device"
                 ],
                 "left": [],
                 "right": [],
@@ -904,8 +927,9 @@
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Feedback form was hard to locate",
-                  "Make it more visible in the app"
+                  "The feedback form was hard to locate",
+                  "",
+                  "Next: surface the form where testers already are"
                 ],
                 "left": [],
                 "right": [],
@@ -920,7 +944,9 @@
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Decision needed before launch"
+                  "Undecided whether the beta flag stays post-launch",
+                  "",
+                  "Next: decide on the flag and name an owner before launch"
                 ],
                 "left": [],
                 "right": [],
@@ -929,7 +955,7 @@
                 "hasNote": false
               }
             ],
-            "text": "Beta Retro\nWhat testers told us\nBeta retrospective\nTesters liked the new editor, but the toolbar feels crowded\nEditor was well received\nToolbar has too many controls at once\nNext: declutter and group toolbar actions\nCrashes came mostly from older tablets\nMost crash reports trace to older tablet models\nPrioritize fixes and testing on those devices\nTesters struggled to find the feedback form\nFeedback form was hard to locate\nMake it more visible in the app\nOpen question: do we keep the beta flag after launch?\nDecision needed before launch",
+            "text": "Beta Retro\nWhat testers told us, and what we do next\nBeta retrospective\nTesters liked the new editor, but the toolbar is too crowded\nThe new editor landed well with testers\nThe toolbar feels crowded\nNext: trim and regroup toolbar actions before launch\nMost crash reports came from older tablets\nCrashes cluster on older tablet hardware\nNext: reproduce on older tablets and set a minimum supported device\nTesters struggled to find the feedback form\nThe feedback form was hard to locate\nNext: surface the form where testers already are\nOpen question: do we keep the beta flag after launch?\nUndecided whether the beta flag stays post-launch\nNext: decide on the flag and name an owner before launch",
             "generatorExitCode": 0,
             "generatorWarnings": [],
             "generatorError": "",
@@ -943,7 +969,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":50352,\"outputTokens\":1094,\"costUsd\":\"0.0398428\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51645,\"outputTokens\":1397,\"costUsd\":\"0.041917899999999994\"}\n"
     },
     "artifacts": {}
   }

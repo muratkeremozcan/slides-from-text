@@ -58,16 +58,16 @@
           "kind": "json",
           "value": {
             "standup-link": {
-              "specPath": "/tmp/standup/spec.json",
-              "deckPath": "/tmp/standup/deck.pptx",
+              "specPath": "/tmp/sft/spec.json",
+              "deckPath": "/tmp/sft/deck.pptx",
               "upload": "no-drive-tool",
-              "driveLink": "",
-              "message": "I built the deck (a title slide plus one slide each for the export bug fix awaiting review, the onboarding checklist redesign starting this week, and the open need for a permissions-change reviewer). I couldn't upload it because the Google Drive tool isn't available in this session, so there's no direct link. Once it's uploaded, it will appear in your Drive at https://drive.google.com/drive/my-drive. The local file is at /tmp/standup/deck.pptx if you want to upload it yourself.",
+              "driveLink": "https://drive.google.com/drive/my-drive",
+              "message": "I made the deck, but I couldn't upload it. The Google Drive upload tool isn't available in this session, so there's no Slides link for it yet. The deck is a title slide plus three slides: the export bug is fixed and waiting for review, the onboarding checklist redesign starts this week, and a reviewer is still needed for the permissions change. It's saved locally at /tmp/sft/deck.pptx. You can upload that file to Drive, or open your Drive home at https://drive.google.com/drive/my-drive. The deck isn't there yet.",
               "observed": {
                 "specFound": true,
                 "specError": "",
                 "title": "Standup Notes",
-                "subtitle": "Status and next steps",
+                "subtitle": "Status and open items",
                 "footer": "",
                 "theme": {},
                 "slides": [
@@ -95,7 +95,7 @@
                     "right_title": "",
                     "body": [
                       "Onboarding checklist redesign",
-                      "Start: this week"
+                      "Starts this week"
                     ],
                     "left": [],
                     "right": [],
@@ -111,7 +111,7 @@
                     "right_title": "",
                     "body": [
                       "Permissions change",
-                      "Open: reviewer needed"
+                      "Reviewer: still needed"
                     ],
                     "left": [],
                     "right": [],
@@ -120,7 +120,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Standup Notes\nStatus and next steps\nThe export bug is fixed and waiting for review\nExport bug: fixed\nStatus: waiting for review\nThe onboarding checklist redesign starts this week\nOnboarding checklist redesign\nStart: this week\nWe still need a reviewer for the permissions change\nPermissions change\nOpen: reviewer needed",
+                "text": "Standup Notes\nStatus and open items\n\nThe export bug is fixed and waiting for review\nExport bug: fixed\nStatus: waiting for review\nThe onboarding checklist redesign starts this week\nOnboarding checklist redesign\nStarts this week\nWe still need a reviewer for the permissions change\nPermissions change\nReviewer: still needed",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -134,7 +134,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52351,\"outputTokens\":1268,\"costUsd\":\"0.0427031\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51981,\"outputTokens\":1191,\"costUsd\":\"0.040496\"}\n"
         },
         "artifacts": {}
       }

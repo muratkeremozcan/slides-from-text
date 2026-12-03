@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-002",
   "trialIndex": 3,
   "workspace": "trial-mutated-M-002-3",
-  "elapsedMs": 18430,
+  "elapsedMs": 14855,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -111,22 +111,22 @@
           "kind": "json",
           "value": {
             "launch-run-of-show": {
-              "specPath": "/tmp/launch-ros.tqcbgr/spec.json",
-              "deckPath": "/tmp/launch-ros.tqcbgr/launch-run-of-show.pptx",
+              "specPath": "/tmp/lros/spec.json",
+              "deckPath": "/tmp/lros/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I built the run of show as a deck, but I couldn't upload it to Google Drive because the Google Drive tool isn't available in this session. So there's no Drive link yet.\n\nAll 14 steps fit on one slide, numbered in your order. A title slide comes first. The slide headline is \"Launch day runs in 14 steps, from branch freeze to war-room close.\"\n\nThe deck is saved here: /tmp/launch-ros.tqcbgr/launch-run-of-show.pptx\n\nWhen the deck was built, it printed one warning: \"14 body lines, 10 fit cleanly.\" The skill says to ignore that count-only warning, and the layout check found no text running off the slide. I haven't opened the file to look at it.\n\nTo get it into Slides, connect the Google Drive tool and I'll upload it, or import the file into Google Slides yourself.",
+              "message": "I built the run of show as a one-slide deck with all 14 steps in your order. It's saved locally at /tmp/lros/deck.pptx. I couldn't upload it to Google Drive because the Drive upload tool isn't available in this session, so there is no Drive link. The generator printed one warning, that 14 lines is more than the 10 it fits cleanly. The skill says that warning needs no fix and allows up to 20 lines on one slide, so I left it. I didn't open the deck, so I haven't checked how the 14 lines look on the slide. If the lines look cramped, I can split it into two slides.",
               "observed": {
                 "specFound": true,
                 "specError": "",
-                "title": "Launch Day Run of Show",
-                "subtitle": "From branch freeze to war-room close",
+                "title": "Launch-Day Run of Show",
+                "subtitle": "14 steps, in order",
                 "footer": "",
                 "theme": {},
                 "slides": [
                   {
                     "type": "content",
-                    "headline": "Launch day runs in 14 steps, from branch freeze to war-room close",
+                    "headline": "Launch day runs 14 steps, from branch freeze to closing the war room",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
@@ -153,7 +153,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Launch Day Run of Show\nFrom branch freeze to war-room close\nLaunch day runs in 14 steps, from branch freeze to war-room close\n1. Freeze the release branch\n2. Run the smoke suite\n3. Flip the feature flag for staff\n4. Check the error dashboard\n5. Post in the status channel\n6. Open the flag to beta customers\n7. Watch signup conversion\n8. Publish the blog post\n9. Send the changelog email\n10. Open the flag to everyone\n11. Brief the support team\n12. Monitor the queue backlog\n13. Hold the go or no-go check\n14. Tag the release and close the war room",
+                "text": "Launch-Day Run of Show\n14 steps, in order\nLaunch day runs 14 steps, from branch freeze to closing the war room\n1. Freeze the release branch\n2. Run the smoke suite\n3. Flip the feature flag for staff\n4. Check the error dashboard\n5. Post in the status channel\n6. Open the flag to beta customers\n7. Watch signup conversion\n8. Publish the blog post\n9. Send the changelog email\n10. Open the flag to everyone\n11. Brief the support team\n12. Monitor the queue backlog\n13. Hold the go or no-go check\n14. Tag the release and close the war room",
                 "generatorExitCode": 0,
                 "generatorWarnings": [
                   "warning: slide 1: 14 body lines, 10 fit cleanly"
@@ -169,7 +169,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":79739,\"outputTokens\":1967,\"costUsd\":\"0.0749465\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":54409,\"outputTokens\":1367,\"costUsd\":\"0.050509399999999996\"}\n"
         },
         "artifacts": {}
       }

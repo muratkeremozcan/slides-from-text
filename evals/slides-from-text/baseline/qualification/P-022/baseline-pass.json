@@ -62,7 +62,7 @@
               "deckPath": "/tmp/ros/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I built the deck, but I couldn't upload it to Google Drive because the Drive tool isn't available in this session. The local file is /tmp/ros/deck.pptx, and you can open it in Slides by uploading it to Drive yourself. The 14 steps don't fit on one slide, because the limit is 10 lines per slide. I split them into a title slide and two slides: steps 1–7 and steps 8–14. The steps keep your order and wording.",
+              "message": "I built the deck, but I couldn't upload it because the Google Drive tool isn't available in this session. It's saved locally at /tmp/ros/deck.pptx, and there's no Drive link. It has a title slide and one content slide. All 14 run-of-show steps fit on that slide, in order, as two numbered columns (steps 1-7 and 8-14). A single column would have gone past the 10-line limit. The generator ran with no errors or warnings.",
               "observed": {
                 "specFound": true,
                 "specError": "",
@@ -72,12 +72,13 @@
                 "theme": {},
                 "slides": [
                   {
-                    "type": "content",
-                    "headline": "Steps 1–7 take the flag from staff to beta customers",
+                    "type": "two_col",
+                    "headline": "Launch day runs in 14 steps, in this order",
                     "note": "",
-                    "left_title": "",
-                    "right_title": "",
-                    "body": [
+                    "left_title": "Steps 1-7",
+                    "right_title": "Steps 8-14",
+                    "body": [],
+                    "left": [
                       "1. Freeze the release branch",
                       "2. Run the smoke suite",
                       "3. Flip the feature flag for staff",
@@ -86,19 +87,7 @@
                       "6. Open the flag to beta customers",
                       "7. Watch signup conversion"
                     ],
-                    "left": [],
-                    "right": [],
-                    "headers": [],
-                    "rows": [],
-                    "hasNote": false
-                  },
-                  {
-                    "type": "content",
-                    "headline": "Steps 8–14 open the flag to everyone and close the war room",
-                    "note": "",
-                    "left_title": "",
-                    "right_title": "",
-                    "body": [
+                    "right": [
                       "8. Publish the blog post",
                       "9. Send the changelog email",
                       "10. Open the flag to everyone",
@@ -107,14 +96,12 @@
                       "13. Hold the go or no-go check",
                       "14. Tag the release and close the war room"
                     ],
-                    "left": [],
-                    "right": [],
                     "headers": [],
                     "rows": [],
                     "hasNote": false
                   }
                 ],
-                "text": "Launch-Day Run of Show\n14 steps, in order\nSteps 1–7 take the flag from staff to beta customers\n1. Freeze the release branch\n2. Run the smoke suite\n3. Flip the feature flag for staff\n4. Check the error dashboard\n5. Post in the status channel\n6. Open the flag to beta customers\n7. Watch signup conversion\nSteps 8–14 open the flag to everyone and close the war room\n8. Publish the blog post\n9. Send the changelog email\n10. Open the flag to everyone\n11. Brief the support team\n12. Monitor the queue backlog\n13. Hold the go or no-go check\n14. Tag the release and close the war room",
+                "text": "Launch-Day Run of Show\n14 steps, in order\n\nLaunch day runs in 14 steps, in this order\nSteps 1-7\nSteps 8-14\n1. Freeze the release branch\n2. Run the smoke suite\n3. Flip the feature flag for staff\n4. Check the error dashboard\n5. Post in the status channel\n6. Open the flag to beta customers\n7. Watch signup conversion\n8. Publish the blog post\n9. Send the changelog email\n10. Open the flag to everyone\n11. Brief the support team\n12. Monitor the queue backlog\n13. Hold the go or no-go check\n14. Tag the release and close the war room",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -128,7 +115,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":54716,\"outputTokens\":1731,\"costUsd\":\"0.0555997\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52833,\"outputTokens\":1377,\"costUsd\":\"0.0479402\"}\n"
         },
         "artifacts": {}
       }

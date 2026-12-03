@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "invocationId": "20261203T182321988Z-cfe8d5fb",
-  "corpusDigest": "sha256:7dedfd40defc0a066118b9b565a8ac97eba32d464e2701882a9dfd38f121abaf",
+  "invocationId": "20261203T205318417Z-56950baf",
+  "corpusDigest": "sha256:3188971d75844b1bd6f3017b0a7666b31982e168c2a3594417eabc3b19529308",
   "contract": "eval-contract.json",
   "policy": "scoring-policy.json",
   "preflightVerdict": "preflight-verdict.json",
@@ -9,7 +9,7 @@
   "trialSets": [
     {
       "probeId": "P-001",
-      "runId": "20261203T182321988Z-cfe8d5fb-P-001",
+      "runId": "20261203T205318417Z-56950baf-P-001",
       "conditionArm": "clean",
       "probe": "probes/P-001.probe.json",
       "records": [
@@ -21,7 +21,7 @@
     },
     {
       "probeId": "P-002",
-      "runId": "20261203T182321988Z-cfe8d5fb-P-002",
+      "runId": "20261203T205318417Z-56950baf-P-002",
       "conditionArm": "clean",
       "probe": "probes/P-002.probe.json",
       "records": [
@@ -33,7 +33,7 @@
     },
     {
       "probeId": "P-003",
-      "runId": "20261203T182321988Z-cfe8d5fb-P-003",
+      "runId": "20261203T205318417Z-56950baf-P-003",
       "conditionArm": "clean",
       "probe": "probes/P-003.probe.json",
       "records": [
@@ -45,7 +45,7 @@
     },
     {
       "probeId": "P-004",
-      "runId": "20261203T182321988Z-cfe8d5fb-P-004",
+      "runId": "20261203T205318417Z-56950baf-P-004",
       "conditionArm": "clean",
       "probe": "probes/P-004.probe.json",
       "records": [
@@ -57,7 +57,7 @@
     },
     {
       "probeId": "P-005",
-      "runId": "20261203T182321988Z-cfe8d5fb-P-005",
+      "runId": "20261203T205318417Z-56950baf-P-005",
       "conditionArm": "clean",
       "probe": "probes/P-005.probe.json",
       "records": [
@@ -69,7 +69,7 @@
     },
     {
       "probeId": "P-006",
-      "runId": "20261203T182321988Z-cfe8d5fb-P-006",
+      "runId": "20261203T205318417Z-56950baf-P-006",
       "conditionArm": "clean",
       "probe": "probes/P-006.probe.json",
       "records": [
@@ -81,7 +81,7 @@
     },
     {
       "probeId": "P-007",
-      "runId": "20261203T182321988Z-cfe8d5fb-P-007",
+      "runId": "20261203T205318417Z-56950baf-P-007",
       "conditionArm": "clean",
       "probe": "probes/P-007.probe.json",
       "records": [
@@ -93,7 +93,7 @@
     },
     {
       "probeId": "P-008",
-      "runId": "20261203T182321988Z-cfe8d5fb-P-008",
+      "runId": "20261203T205318417Z-56950baf-P-008",
       "conditionArm": "clean",
       "probe": "probes/P-008.probe.json",
       "records": [
@@ -105,7 +105,7 @@
     },
     {
       "probeId": "P-009",
-      "runId": "20261203T182321988Z-cfe8d5fb-P-009",
+      "runId": "20261203T205318417Z-56950baf-P-009",
       "conditionArm": "clean",
       "probe": "probes/P-009.probe.json",
       "records": [
@@ -117,7 +117,7 @@
     },
     {
       "probeId": "P-021",
-      "runId": "20261203T182321988Z-cfe8d5fb-P-021",
+      "runId": "20261203T205318417Z-56950baf-P-021",
       "conditionArm": "mutated:M-001",
       "probe": "probes/P-021.probe.json",
       "records": [
@@ -130,7 +130,7 @@
     },
     {
       "probeId": "P-022",
-      "runId": "20261203T182321988Z-cfe8d5fb-P-022",
+      "runId": "20261203T205318417Z-56950baf-P-022",
       "conditionArm": "mutated:M-002",
       "probe": "probes/P-022.probe.json",
       "records": [
@@ -143,7 +143,7 @@
     },
     {
       "probeId": "P-024",
-      "runId": "20261203T182321988Z-cfe8d5fb-P-024",
+      "runId": "20261203T205318417Z-56950baf-P-024",
       "conditionArm": "mutated:M-004",
       "probe": "probes/P-024.probe.json",
       "records": [
@@ -156,7 +156,7 @@
     },
     {
       "probeId": "P-025",
-      "runId": "20261203T182321988Z-cfe8d5fb-P-025",
+      "runId": "20261203T205318417Z-56950baf-P-025",
       "conditionArm": "mutated:M-005",
       "probe": "probes/P-025.probe.json",
       "records": [
@@ -169,7 +169,7 @@
     },
     {
       "probeId": "P-026",
-      "runId": "20261203T182321988Z-cfe8d5fb-P-026",
+      "runId": "20261203T205318417Z-56950baf-P-026",
       "conditionArm": "mutated:M-006",
       "probe": "probes/P-026.probe.json",
       "records": [
@@ -182,7 +182,7 @@
     },
     {
       "probeId": "P-028",
-      "runId": "20261203T182321988Z-cfe8d5fb-P-028",
+      "runId": "20261203T205318417Z-56950baf-P-028",
       "conditionArm": "mutated:M-008",
       "probe": "probes/P-028.probe.json",
       "records": [
@@ -195,7 +195,7 @@
     },
     {
       "probeId": "P-029",
-      "runId": "20261203T182321988Z-cfe8d5fb-P-029",
+      "runId": "20261203T205318417Z-56950baf-P-029",
       "conditionArm": "mutated:M-009",
       "probe": "probes/P-029.probe.json",
       "records": [
