@@ -62,12 +62,12 @@
               "deckPath": "/tmp/sft/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I built the deck, but I couldn't upload it to Google Drive. The Google Drive tool isn't available in this session, so I have no link to give you. The deck is a local PPTX at /tmp/sft/deck.pptx. It has a title slide and three slides, one each for the export bug fix awaiting review, the onboarding checklist redesign starting this week, and the still-needed reviewer for the permissions change. You can upload it to Drive yourself, or I can retry once the Drive connection is available.",
+              "message": "I couldn't upload the deck to Google Drive because the Drive tool isn't available in this session, so I have no Drive link for you. The deck is saved locally at /tmp/sft/deck.pptx. It has a title slide and three slides, one per standup item: the export bug is fixed and waiting for review, the onboarding checklist redesign starts this week, and a reviewer is still needed for the permissions change. Once Google Drive is connected, I can upload it and send you the link.",
               "observed": {
                 "specFound": true,
                 "specError": "",
                 "title": "Standup Notes",
-                "subtitle": "Status and open items",
+                "subtitle": "Status update",
                 "footer": "",
                 "theme": {},
                 "slides": [
@@ -120,7 +120,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Standup Notes\nStatus and open items\n\nThe export bug is fixed and waiting for review\nExport bug: fixed\nStatus: waiting for review\nThe onboarding checklist redesign starts this week\nOnboarding checklist redesign\nStarts this week\nWe still need a reviewer for the permissions change\nPermissions change\nReviewer: still needed",
+                "text": "Standup Notes\nStatus update\n\nThe export bug is fixed and waiting for review\nExport bug: fixed\nStatus: waiting for review\nThe onboarding checklist redesign starts this week\nOnboarding checklist redesign\nStarts this week\nWe still need a reviewer for the permissions change\nPermissions change\nReviewer: still needed",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -134,7 +134,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51771,\"outputTokens\":1154,\"costUsd\":\"0.043615\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51931,\"outputTokens\":1109,\"costUsd\":\"0.043106900000000004\"}\n"
         },
         "artifacts": {}
       }

@@ -66,7 +66,7 @@
                   "deckPath": "/tmp/ros/deck.pptx",
                   "upload": "no-drive-tool",
                   "driveLink": "",
-                  "message": "The run of show fits on one slide: a two-column slide with steps 1-7 on the left and steps 8-14 on the right, in the original order. I couldn't upload it to Google Drive because the Drive tool isn't available in this session, so there's no Drive link. The deck is saved locally at /tmp/ros/deck.pptx. It generated with no errors or warnings. The title slide is also in the deck, so it has two slides in total.",
+                  "message": "I built the deck, but I couldn't upload it to Google Drive. The Drive tool isn't available in this session (ToolSearch is disabled and mcp__claude_ai_Google_Drive__create_file couldn't be loaded), so I have no Drive link for you. The local PPTX is at /tmp/ros/deck.pptx. It has a title slide plus one slide with all 14 run-of-show steps in order, split into two columns (steps 1-7 and 8-14). The script ran with no errors or warnings.",
                   "observed": {
                     "specFound": true,
                     "specError": "",
@@ -119,7 +119,7 @@
             },
             "stderr": {
               "kind": "text",
-              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":54398,\"outputTokens\":1421,\"costUsd\":\"0.023752200000000005\"}\n"
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52534,\"outputTokens\":1396,\"costUsd\":\"0.029271099999999998\"}\n"
             },
             "artifacts": {}
           }

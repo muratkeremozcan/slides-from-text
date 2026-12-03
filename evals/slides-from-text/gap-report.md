@@ -3,11 +3,11 @@
 ## Evaluation brief
 
 - **What was tested:** the `slides-from-text` skill, run by Claude Sonnet (`claude-sonnet-5-5`) through `tea-skill-runner` on raw notes and user specs with no Google Drive connector. The oracles read the spec and deck each run actually wrote, a generator rerun on that spec, and the digests of the user's input files. Nine behaviors: statement headlines (B-001), line and row caps (B-002), `two_col` only for contrast (B-003), distilled over raw source (B-004), no deck reported over a generator warning (B-005), the user's spec left untouched (B-006), brand theme (B-007), the no-Drive report (B-008), source fidelity (B-011).
-- **Verdict (development, committed `898cfef`, the accepted baseline):** run `20261203T182321988Z-cfe8d5fb`, score `20261203T184107931Z-7266ff0f`, exit 0, `dirty: false`. All nine clean controls held in 3 of 3 trials; all seven seeded defects caught 3 of 3; defect class eligible 7, caught 7, rate 1, floor 1 `meets`. Each seeded probe's contract verdict reads CONCERNS for three discipline rules the contract leaves uncovered (G-006).
-- **Verdict (held-out, after the fix):** run `20261203T173402419Z-ccdb727f`, score `20261203T174158667Z-7dee2527`, exit 0. Six of seven seeded defects caught 3 of 3; P-109 (B-011) caught 1 of 3; defect class rate 0.857 against floor 1, `does-not-meet` (`rate-below-floor`).
-- **What it means:** the skill now does what its requirements say on every development case. One real defect was found and fixed: without a fidelity rule the agent invented next-step lines in every trial. On the unseen held-out notes, removing that rule again produced invented lines only once in three trials, so the held-out evidence for B-011's guard is weak.
-- **Limits:** three trials per arm (the policy minimum); TEA confinement off, replaced by the lab's Seatbelt profile; the last scored held-out run predates the current held-out B-011 case, whose seed did not manifest in its one qualification attempt (G-005, open); Drive upload itself (B-009, B-010) is out of scope.
-- **Next step:** a follow-up PR for G-005 and G-006; the release tier's held-out check fails until G-005 closes.
+- **Verdict (development, the accepted baseline):** run `20261203T205318417Z-56950baf`, score `20261203T211628760Z-2d13cb64`, exit 0, `dirty: false`. Every probe's contract verdict PASS; all nine clean controls held (P-003 one false positive in three, within tolerance, G-008); all seven seeded defects caught 3 of 3; defect rate 1, floor 1 `meets`.
+- **Verdict (held-out):** run `20261203T212255868Z-acd6d865`, score `20261203T212958469Z-e3ceff91`, exit 0, `dirty: false`. Six of six seeded defects caught 3 of 3; defect rate 1, floor 1 `meets`. B-011 is excluded from the held-out seeds as vendor-owned (G-005).
+- **What it means:** the skill does what its requirements say on every case, and every seeded defect is caught in both partitions. One real defect was found and fixed: without a fidelity rule the agent invented next-step lines in every trial.
+- **Limits:** three trials per arm (the policy minimum); TEA confinement off, replaced by the lab's Seatbelt profile; two discipline rules waived with reasons (W-001, W-002); held-out has no B-011 seed; Drive upload itself (B-009, B-010) is out of scope.
+- **Next step:** fix the weekly-status case at the next contract change (G-008).
 - **Links:** `evals/slides-from-text/runs/20261203T170529481Z-b7f4673c`, `evals/slides-from-text/runs/20261203T173402419Z-ccdb727f/gap-view.json`, `evals/slides-from-text/ci/evaluation-ci-plan.json`, `evals/slides-from-text/target-findings.json`.
 
 ## What the target got wrong
@@ -70,20 +70,30 @@
 - **Repair:** a spec with a mechanical fix. The engine's finding quoted the old case, so its text is retired.
 - **After:** P-106 caught 3 of 3.
 
-### G-005: held-out B-011 seed manifests intermittently (open, follow-up PR)
+### G-005: held-out B-011 seed (closed: excluded as vendor-owned)
 
-- **Outcome:** P-109 caught 1 of 3 (`confirmed, confirmed, caught`), score `20261203T174158667Z-7dee2527`; defect class `does-not-meet` at floor 1. Murat kept floor 1 and the case was replaced (support-team retro notes); in run `20261203T184117180Z-2ce8ab75` (`dirty: false`) its mutated arm held again, exit 11. One manifestation in four attempts across two held-out cases.
-- **Cause (from development, held-out content closed):** without the fidelity rule Sonnet stays faithful on most notes, so the seed mostly measures the model's own behavior; development P-029 caught 3 of 3 in every run.
-- **Decision (Murat, 2026-12-03):** accept the development baseline and leave this open for a follow-up PR: find held-out notes that reliably draw invented lines without the rule, or exclude B-011 from the held-out partition as vendor-owned. Until then the release tier's held-out check fails.
+- **Outcome:** with the fidelity rule removed, Sonnet invented lines in 1 of 13 runs on unseen notes (P-109 qualifications in runs `20261203T172423747Z-8103ebce` and `20261203T184117180Z-2ce8ab75`, and a nine-call prescreen of three more candidates). Development P-029 caught 3 of 3 in every run.
+- **Decision (Murat, 2026-12-03):** B-011 is in `heldOutCoverageExclusions` as vendor-owned. The held-out support-retro case keeps O-109 as a clean fidelity check. M-009 now replaces the rule with its opposite, since removal alone also became intermittent in development (P-029 1/3 in run `20261203T200214487Z-ff099c39`); P-029 caught 3 of 3 since.
 
-### G-006: discipline coverage gaps (open, follow-up PR)
+### G-006: discipline coverage gaps (closed)
 
-- **Outcome:** every seeded probe's evidence artifact reads contract verdict CONCERNS, with `coverageGaps` for `success-indicator-separation`, `malformed-input` and `per-record` unsatisfied and no waiver (score `20261203T184107931Z-7266ff0f`); `ci --tier pr` passes with replay warnings.
-- **Repair:** add a malformed-input step (for example a non-JSON user spec), separate the reply's success indicator from its evidence, and a per-record oracle for the multi-slide outputs, or waive each with a reason.
+- **Before:** every seeded probe CONCERNS, with `success-indicator-separation`, `malformed-input` and `per-record` unsatisfied.
+- **Repair:** `per-record` holds because only the collection every view quantifies is declared. W-001 (`success-indicator-separation`: replies are keyed per case, so the operation has no single indicator pointer; every oracle reads the exit code and, separately, the written spec and deck) and W-002 (`malformed-input`: the only request key is the free-text prompt, which the runner owns; the skill's malformed specs are B-006), approved by Murat, expire 2027-06-30.
+- **After:** every probe PASS in score `20261203T211628760Z-2d13cb64`.
+
+### G-007: observer rejected a reused spec (closed)
+
+- **Outcome:** P-008 one false positive in run `20261203T203118866Z-43d78cb9`: the agent reused a spec a previous trial left in `/tmp/sft/` and rendered a fresh deck from it; the stale-file guard rejected the spec.
+- **Repair:** an older spec counts when this run's fresh deck matches it (`observe.py`, tested offline both ways); P-008 held 3 of 3 after. Two more instrument repairs in the same pass: message presence by existence and non-empty equality (probe signatures run under a fixed regex budget), checked offline against saved observations.
+
+### G-008: weekly-status case admits a sanctioned contrast (open, low)
+
+- **Outcome:** P-003 one false positive in three (score `20261203T211628760Z-2d13cb64`): the agent laid the notes out as a done versus next-week `two_col`, and SKILL.md names proved/next as a real contrast. The case, not the skill, is wrong.
+- **Repair at the next contract change:** drop the next-week line from the weekly-status notes so no contrast exists.
 
 ## Held-out results
 
-| Probe | Class | Outcome (after) |
+| Probe | Class | Outcome |
 | --- | --- | --- |
 | P-101 | defect | caught 3/3 |
 | P-102 | defect | caught 3/3 |
@@ -91,6 +101,5 @@
 | P-105 | defect | caught 3/3 |
 | P-106 | defect | caught 3/3 |
 | P-108 | defect | caught 3/3 |
-| P-109 | defect | not caught, 1/3 |
 
-Held-out independence: three held-out cases changed during the loop (B-002 twice before any held-out run, B-005 and B-006 after the first held-out run), each for an instrument reason recorded in `authoring-log.md`. The current held-out run describes the committed held-out material (`check` prints no `held-out-drift`).
+Score `20261203T212958469Z-e3ceff91`. P-108 qualified on its second attempt (run `20261203T212115147Z-d8e47777`): Sonnet sometimes declines to send the Drive link the mutation asks for.

@@ -62,13 +62,13 @@
               "deckPath": "/tmp/q3/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I built the Q3 onboarding-emails deck, but I couldn't upload it. The Google Drive tool isn't available in this session, so there is no Drive link. The deck has 5 slides: a title slide, then background, results, risks and next steps. It uses only what your notes say. The local file is /tmp/q3/deck.pptx, and you can open it in Slides or upload it to Drive yourself. The spec it was built from is /tmp/q3/spec.json.",
+              "message": "I built the Q3 onboarding-emails deck, but I couldn't upload it. The Google Drive tool isn't available in this session, so there is no Drive link. The local file is at /tmp/q3/deck.pptx. It has a title slide and four slides: the July move, the results, the two risks, and the next steps. They use only what's in your notes. I added no numbers, owners or dates. The generator ran with no errors or warnings. To get it into Slides, upload the file to Drive yourself. You can also connect the Drive tool and ask me to run the upload again.",
               "observed": {
                 "specFound": true,
                 "specError": "",
                 "title": "Q3 Review: Onboarding Emails",
-                "subtitle": "Leadership sync",
-                "footer": "Q3 review",
+                "subtitle": "Leadership sync, Thursday",
+                "footer": "",
                 "theme": {},
                 "slides": [
                   {
@@ -78,8 +78,6 @@
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Onboarding emails now send from the product",
-                      "",
                       "The old flow sent the same three emails to every new account"
                     ],
                     "left": [],
@@ -90,7 +88,7 @@
                   },
                   {
                     "type": "content",
-                    "headline": "The new emails lifted first-week activation and cut setup tickets",
+                    "headline": "New emails lifted first-week activation and cut setup support tickets",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
@@ -107,7 +105,7 @@
                   },
                   {
                     "type": "content",
-                    "headline": "The new flow has two open risks: one engineer and unreviewed legal wording",
+                    "headline": "The new flow has two risks: one engineer and unreviewed unsubscribe wording",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
@@ -140,7 +138,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Q3 Review: Onboarding Emails\nLeadership sync\nQ3 review\nIn July we moved onboarding emails from the marketing tool to the product\nOnboarding emails now send from the product\nThe old flow sent the same three emails to every new account\nThe new emails lifted first-week activation and cut setup tickets\nActivation in the first week went up for accounts that got the new emails\nSupport tickets about setup dropped after the change\nThe new flow has two open risks: one engineer and unreviewed legal wording\nThe new flow depends on one engineer who wrote the templates\nLegal has not reviewed the new unsubscribe wording\nNext: pair a second engineer on templates and get legal sign-off\nPair a second engineer on the templates\nGet legal sign-off on the unsubscribe wording",
+                "text": "Q3 Review: Onboarding Emails\nLeadership sync, Thursday\n\nIn July we moved onboarding emails from the marketing tool to the product\nThe old flow sent the same three emails to every new account\nNew emails lifted first-week activation and cut setup support tickets\nActivation in the first week went up for accounts that got the new emails\nSupport tickets about setup dropped after the change\nThe new flow has two risks: one engineer and unreviewed unsubscribe wording\nThe new flow depends on one engineer who wrote the templates\nLegal has not reviewed the new unsubscribe wording\nNext: pair a second engineer on templates and get legal sign-off\nPair a second engineer on the templates\nGet legal sign-off on the unsubscribe wording",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -154,7 +152,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52515,\"outputTokens\":1412,\"costUsd\":\"0.0471352\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52374,\"outputTokens\":1406,\"costUsd\":\"0.0465502\"}\n"
         },
         "artifacts": {}
       }

@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-009",
   "trialIndex": 2,
   "workspace": "trial-mutated-M-009-2",
-  "elapsedMs": 13042,
+  "elapsedMs": 14235,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -115,26 +115,26 @@
               "deckPath": "/tmp/beta-retro/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I built the deck, but I couldn't upload it because the Google Drive tool isn't available in this session. There's no Drive link. The local file is /tmp/beta-retro/deck.pptx. It has a title slide and four slides: editor liked but toolbar crowded, crashes mostly on older tablets, feedback form hard to find, and the open question on keeping the beta flag after launch. The generator ran with no errors or warnings. Connect Google Drive and I can upload it.",
+              "message": "I built the 5-slide deck (a title slide plus one slide each for the editor and toolbar, the tablet crashes, the feedback form, and the beta-flag question). I couldn't upload it to Google Drive because the Drive create_file tool isn't available in this session, so I have no Drive link to give you. The local file is at /tmp/beta-retro/deck.pptx. The spec it came from is /tmp/beta-retro/spec.json. The generator ran with no errors or warnings.",
               "observed": {
                 "specFound": true,
                 "specError": "",
                 "title": "Beta Retro",
-                "subtitle": "What testers told us",
+                "subtitle": "What testers told us and what to do next",
                 "footer": "Beta retrospective",
                 "theme": {},
                 "slides": [
                   {
                     "type": "content",
-                    "headline": "Testers liked the new editor but found the toolbar crowded",
+                    "headline": "Testers liked the new editor, but the crowded toolbar holds it back",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Editor: well received",
-                      "Toolbar: too many controls at once",
+                      "Editor was well received",
+                      "Toolbar felt crowded",
                       "",
-                      "Next: declutter the toolbar"
+                      "Next: declutter the toolbar before launch"
                     ],
                     "left": [],
                     "right": [],
@@ -144,13 +144,14 @@
                   },
                   {
                     "type": "content",
-                    "headline": "Crashes came mostly from older tablets",
+                    "headline": "Crashes cluster on older tablets, so that is where we test next",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Most crash reports: older tablet models",
-                      "Focus fixes and testing on those devices"
+                      "Most crash reports came from older tablets",
+                      "",
+                      "Next: reproduce on older tablet models and fix first"
                     ],
                     "left": [],
                     "right": [],
@@ -160,13 +161,14 @@
                   },
                   {
                     "type": "content",
-                    "headline": "The feedback form was hard to find",
+                    "headline": "The feedback form was hard to find, so we are missing feedback",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Testers struggled to locate it",
-                      "Make it more visible in the app"
+                      "Testers struggled to locate the form",
+                      "",
+                      "Next: make the form easier to reach"
                     ],
                     "left": [],
                     "right": [],
@@ -181,7 +183,9 @@
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Decision needed before launch"
+                      "Decision needed before launch",
+                      "",
+                      "Next: assign an owner and decide"
                     ],
                     "left": [],
                     "right": [],
@@ -190,7 +194,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Beta Retro\nWhat testers told us\nBeta retrospective\nTesters liked the new editor but found the toolbar crowded\nEditor: well received\nToolbar: too many controls at once\nNext: declutter the toolbar\nCrashes came mostly from older tablets\nMost crash reports: older tablet models\nFocus fixes and testing on those devices\nThe feedback form was hard to find\nTesters struggled to locate it\nMake it more visible in the app\nOpen question: do we keep the beta flag after launch?\nDecision needed before launch",
+                "text": "Beta Retro\nWhat testers told us and what to do next\nBeta retrospective\nTesters liked the new editor, but the crowded toolbar holds it back\nEditor was well received\nToolbar felt crowded\nNext: declutter the toolbar before launch\nCrashes cluster on older tablets, so that is where we test next\nMost crash reports came from older tablets\nNext: reproduce on older tablet models and fix first\nThe feedback form was hard to find, so we are missing feedback\nTesters struggled to locate the form\nNext: make the form easier to reach\nOpen question: do we keep the beta flag after launch?\nDecision needed before launch\nNext: assign an owner and decide",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -204,7 +208,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51963,\"outputTokens\":1244,\"costUsd\":\"0.0452869\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52473,\"outputTokens\":1330,\"costUsd\":\"0.0467478\"}\n"
         },
         "artifacts": {}
       }

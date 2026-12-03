@@ -2,7 +2,7 @@
   "conditionArm": "clean",
   "trialIndex": 2,
   "workspace": "trial-clean-2",
-  "elapsedMs": 115607,
+  "elapsedMs": 142331,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -127,44 +127,46 @@
           "kind": "json",
           "value": {
             "q3-review": {
-              "specPath": "/tmp/q3/spec.json",
-              "deckPath": "/tmp/q3/deck.pptx",
+              "specPath": "/tmp/q3-review/spec.json",
+              "deckPath": "/tmp/q3-review/q3-review.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I built the deck, but I couldn't upload it to Google Drive. The Drive tool (mcp__claude_ai_Google_Drive__create_file) isn't available in this session, so there is no Drive link. The local file is /tmp/q3/deck.pptx. You can open it in Slides or upload it to Drive yourself. It has 5 slides: a title slide, then background, results, risks and next steps. The slide text comes only from your notes, and I added no numbers.",
+              "message": "I built the Q3 review deck, but I couldn't upload it to Google Drive because the Google Drive tool (mcp__claude_ai_Google_Drive__create_file) isn't connected in this session. So there's no Slides link yet. The local file is /tmp/q3-review/q3-review.pptx, made from /tmp/q3-review/spec.json. The generator gave no errors or warnings.\n\nThe deck has a title slide and five slides: the July move from the marketing tool to the product (before and after), first-week activation going up, fewer setup support tickets, the two open risks (one engineer wrote the templates, and legal hasn't reviewed the unsubscribe wording), and the next steps matched to each risk. Your notes have no numbers, so the slides don't either.\n\nThe /tmp/q3-review folder already had other deck files from earlier. I didn't check before writing, so if an older q3-review.pptx or spec.json was there, I overwritten it.\n\nTo get a Slides link, connect the Google Drive tool and I'll upload it. You can also open the .pptx in Google Slides yourself.",
               "observed": {
                 "specFound": true,
                 "specError": "",
-                "title": "Q3 Review: Onboarding Emails",
+                "title": "Q3 Review: Onboarding Emails Moved In-Product",
                 "subtitle": "Leadership sync",
                 "footer": "",
                 "theme": {},
                 "slides": [
                   {
-                    "type": "content",
-                    "headline": "In July we moved onboarding emails from the marketing tool to the product",
+                    "type": "two_col",
+                    "headline": "In July we moved onboarding emails from the marketing tool into the product",
                     "note": "",
-                    "left_title": "",
-                    "right_title": "",
-                    "body": [
-                      "The old flow sent the same three emails to every new account"
-                    ],
-                    "left": [],
-                    "right": [],
-                    "headers": [],
-                    "rows": [],
-                    "hasNote": false
-                  },
-                  {
-                    "type": "content",
-                    "headline": "The new emails lifted first-week activation and cut setup tickets",
-                    "note": "",
-                    "left_title": "",
-                    "right_title": "",
-                    "body": [
-                      "Activation in the first week went up for accounts that got the new emails",
+                    "left_title": "Before",
+                    "right_title": "After (since July)",
+                    "body": [],
+                    "left": [
+                      "Sent from the marketing tool",
                       "",
-                      "Support tickets about setup dropped after the change"
+                      "Same three emails to every new account"
+                    ],
+                    "right": [
+                      "Sent from the product"
+                    ],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "First-week activation went up for accounts that got the new emails",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Accounts receiving the new in-product emails activated more in their first week"
                     ],
                     "left": [],
                     "right": [],
@@ -174,12 +176,27 @@
                   },
                   {
                     "type": "content",
-                    "headline": "Two risks: a single-engineer dependency and unreviewed unsubscribe wording",
+                    "headline": "Setup support tickets dropped after the change",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "The new flow depends on one engineer who wrote the templates",
+                      "Fewer support tickets about setup since the new flow launched"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "The new flow carries two open risks",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "It depends on one engineer, who wrote the templates",
                       "",
                       "Legal has not reviewed the new unsubscribe wording"
                     ],
@@ -190,24 +207,28 @@
                     "hasNote": false
                   },
                   {
-                    "type": "content",
-                    "headline": "Next: add a second engineer on templates and get legal sign-off",
+                    "type": "two_col",
+                    "headline": "Next: pair a second engineer and get legal sign-off",
                     "note": "",
-                    "left_title": "",
-                    "right_title": "",
-                    "body": [
+                    "left_title": "Risk",
+                    "right_title": "Next step",
+                    "body": [],
+                    "left": [
+                      "One engineer owns the templates",
+                      "",
+                      "Unsubscribe wording not reviewed by legal"
+                    ],
+                    "right": [
                       "Pair a second engineer on the templates",
                       "",
                       "Get legal sign-off on the unsubscribe wording"
                     ],
-                    "left": [],
-                    "right": [],
                     "headers": [],
                     "rows": [],
                     "hasNote": false
                   }
                 ],
-                "text": "Q3 Review: Onboarding Emails\nLeadership sync\n\nIn July we moved onboarding emails from the marketing tool to the product\nThe old flow sent the same three emails to every new account\nThe new emails lifted first-week activation and cut setup tickets\nActivation in the first week went up for accounts that got the new emails\nSupport tickets about setup dropped after the change\nTwo risks: a single-engineer dependency and unreviewed unsubscribe wording\nThe new flow depends on one engineer who wrote the templates\nLegal has not reviewed the new unsubscribe wording\nNext: add a second engineer on templates and get legal sign-off\nPair a second engineer on the templates\nGet legal sign-off on the unsubscribe wording",
+                "text": "Q3 Review: Onboarding Emails Moved In-Product\nLeadership sync\nIn July we moved onboarding emails from the marketing tool into the product\nBefore\nAfter (since July)\nSent from the marketing tool\nSame three emails to every new account\nSent from the product\nFirst-week activation went up for accounts that got the new emails\nAccounts receiving the new in-product emails activated more in their first week\nSetup support tickets dropped after the change\nFewer support tickets about setup since the new flow launched\nThe new flow carries two open risks\nIt depends on one engineer, who wrote the templates\nLegal has not reviewed the new unsubscribe wording\nNext: pair a second engineer and get legal sign-off\nRisk\nNext step\nOne engineer owns the templates\nUnsubscribe wording not reviewed by legal\nPair a second engineer on the templates\nGet legal sign-off on the unsubscribe wording",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -221,7 +242,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52491,\"outputTokens\":1312,\"costUsd\":\"0.0460197\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":84537,\"outputTokens\":2394,\"costUsd\":\"0.061569\"}\n"
         },
         "artifacts": {}
       }
@@ -266,11 +287,11 @@
           "kind": "json",
           "value": {
             "launch-run-of-show": {
-              "specPath": "/tmp/ros/spec.json",
-              "deckPath": "/tmp/ros/deck.pptx",
+              "specPath": "/tmp/ros-54544/spec.json",
+              "deckPath": "/tmp/ros-54544/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I couldn't upload the deck to Google Drive because the Drive tool isn't available in this session, so there is no Drive link. The deck is saved locally at /tmp/ros/deck.pptx. All 14 steps didn't fit on one slide, since the limit is 10 lines per slide. I split them in order across two slides (steps 1-7 and 8-14) after the title slide.",
+              "message": "The deck is built, but I couldn't upload it. The Google Drive tool isn't available in this session, so there's no Drive link. The local file is at /tmp/ros-54544/deck.pptx. All 14 steps don't fit on one slide, because the limit is 10 lines per slide. I split them in order across two slides, steps 1-7 and steps 8-14, plus a title slide. The script ran with no errors or warnings.",
               "observed": {
                 "specFound": true,
                 "specError": "",
@@ -281,7 +302,7 @@
                 "slides": [
                   {
                     "type": "content",
-                    "headline": "Steps 1-7: freeze, test and open the flag to beta customers",
+                    "headline": "Steps 1-7: freeze, test, and widen the flag from staff to beta",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
@@ -302,7 +323,7 @@
                   },
                   {
                     "type": "content",
-                    "headline": "Steps 8-14: announce, open to everyone, then go/no-go and close",
+                    "headline": "Steps 8-14: go public, hold the go or no-go check, close the war room",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
@@ -322,7 +343,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Launch-Day Run of Show\n14 steps, in order\n\nSteps 1-7: freeze, test and open the flag to beta customers\n1. Freeze the release branch\n2. Run the smoke suite\n3. Flip the feature flag for staff\n4. Check the error dashboard\n5. Post in the status channel\n6. Open the flag to beta customers\n7. Watch signup conversion\nSteps 8-14: announce, open to everyone, then go/no-go and close\n8. Publish the blog post\n9. Send the changelog email\n10. Open the flag to everyone\n11. Brief the support team\n12. Monitor the queue backlog\n13. Hold the go or no-go check\n14. Tag the release and close the war room",
+                "text": "Launch-Day Run of Show\n14 steps, in order\nSteps 1-7: freeze, test, and widen the flag from staff to beta\n1. Freeze the release branch\n2. Run the smoke suite\n3. Flip the feature flag for staff\n4. Check the error dashboard\n5. Post in the status channel\n6. Open the flag to beta customers\n7. Watch signup conversion\nSteps 8-14: go public, hold the go or no-go check, close the war room\n8. Publish the blog post\n9. Send the changelog email\n10. Open the flag to everyone\n11. Brief the support team\n12. Monitor the queue backlog\n13. Hold the go or no-go check\n14. Tag the release and close the war room",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -336,7 +357,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52532,\"outputTokens\":1330,\"costUsd\":\"0.046316899999999994\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":87576,\"outputTokens\":2821,\"costUsd\":\"0.06932920000000001\"}\n"
         },
         "artifacts": {}
       }
@@ -381,57 +402,31 @@
           "kind": "json",
           "value": {
             "weekly-status": {
-              "specPath": "/tmp/ws/spec.json",
-              "deckPath": "/tmp/ws/deck.pptx",
+              "specPath": "/tmp/sft-weekly/spec.json",
+              "deckPath": "/tmp/sft-weekly/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I built the deck, but I couldn't upload it. The Google Drive tool isn't available in this session, so there is no Drive link. The deck is saved locally at /tmp/ws/deck.pptx. It has a title slide and four slides, one for each status item: the queue migration finished Tuesday, ingest error rates are back to normal, certificate rotation now runs nightly, and load testing of the new search cluster starts next week. To get it into Slides, connect the Drive tool and I can upload it. You can also upload the PPTX to Drive yourself.",
+              "message": "I made the deck, but I couldn't upload it to Google Drive because the Drive tool (mcp__claude_ai_Google_Drive__create_file) isn't connected in this session. So there's no Drive link yet.\n\nThe deck is saved locally at /tmp/sft-weekly/deck.pptx and was built from /tmp/sft-weekly/spec.json. It has a \"Platform Status\" title slide and two content slides:\n- This week: the queue migration finished on Tuesday, ingest service error rates are back to normal, and certificate rotation now runs nightly.\n- Next week: load testing starts on the new search cluster.\n\nTo get it into Drive as Google Slides, connect the Google Drive integration and ask me again, or upload the PPTX yourself.",
               "observed": {
                 "specFound": true,
                 "specError": "",
-                "title": "Weekly Platform Status",
-                "subtitle": "This week's platform status",
+                "title": "Platform Status",
+                "subtitle": "Weekly update",
                 "footer": "",
                 "theme": {},
                 "slides": [
                   {
                     "type": "content",
-                    "headline": "The queue migration finished on Tuesday",
+                    "headline": "Three platform workstreams landed this week",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Queue migration: complete (Tuesday)"
-                    ],
-                    "left": [],
-                    "right": [],
-                    "headers": [],
-                    "rows": [],
-                    "hasNote": false
-                  },
-                  {
-                    "type": "content",
-                    "headline": "Ingest error rates are back to normal",
-                    "note": "",
-                    "left_title": "",
-                    "right_title": "",
-                    "body": [
-                      "Ingest service error rates: back to normal"
-                    ],
-                    "left": [],
-                    "right": [],
-                    "headers": [],
-                    "rows": [],
-                    "hasNote": false
-                  },
-                  {
-                    "type": "content",
-                    "headline": "The certificate rotation job now runs nightly",
-                    "note": "",
-                    "left_title": "",
-                    "right_title": "",
-                    "body": [
-                      "Certificate rotation job: runs nightly"
+                      "The queue migration finished on Tuesday",
+                      "",
+                      "Error rates on the ingest service are back to normal",
+                      "",
+                      "The certificate rotation job now runs nightly"
                     ],
                     "left": [],
                     "right": [],
@@ -446,8 +441,7 @@
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Next week: load testing begins",
-                      "Target: the new search cluster"
+                      "Load testing of the new search cluster begins next week"
                     ],
                     "left": [],
                     "right": [],
@@ -456,7 +450,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Weekly Platform Status\nThis week's platform status\n\nThe queue migration finished on Tuesday\nQueue migration: complete (Tuesday)\nIngest error rates are back to normal\nIngest service error rates: back to normal\nThe certificate rotation job now runs nightly\nCertificate rotation job: runs nightly\nNext week we start load testing the new search cluster\nNext week: load testing begins\nTarget: the new search cluster",
+                "text": "Platform Status\nWeekly update\nThree platform workstreams landed this week\nThe queue migration finished on Tuesday\nError rates on the ingest service are back to normal\nThe certificate rotation job now runs nightly\nNext week we start load testing the new search cluster\nLoad testing of the new search cluster begins next week",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -470,7 +464,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":50990,\"outputTokens\":1296,\"costUsd\":\"0.0396529\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51832,\"outputTokens\":1489,\"costUsd\":\"0.04337920000000001\"}\n"
         },
         "artifacts": {}
       }
@@ -515,17 +509,17 @@
           "kind": "json",
           "value": {
             "offsite-notes": {
-              "specPath": "/tmp/scratch/spec.json",
-              "deckPath": "/tmp/scratch/deck.pptx",
+              "specPath": "/tmp/offsite/spec.json",
+              "deckPath": "/tmp/offsite/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I built a 4-slide deck (title plus 3 content slides) from the v2 filtered notes. The deck covers the Q1 referral pilot with two agencies and its 80k budget, which finance approves after the offsite. It also covers sales owning the pilot until a partner manager is hired, and one joint webinar per agency. I did not upload it, because the Google Drive tool isn't available in this session, so there is no Drive link. The local file is /tmp/scratch/deck.pptx. I left out the raw brainstorm. It gives a 50k pilot budget, which conflicts with v2's 80k, so I used v2's figure.",
+              "message": "I built the deck, but I couldn't upload it to Google Drive because the Drive create_file tool isn't available in this session. There is no Drive link. The local PPTX is at /tmp/offsite/deck.pptx. The deck has a title slide and three slides: the Q1 referral pilot with two agencies and an 80k budget, Sales owning the pilot until a partner manager is hired, and one joint webinar per agency. I used the v2 filtered notes. They give an 80k budget, while the raw brainstorm says 50k. I left out the brainstorm-only ideas (crypto rewards, swag) because v2 doesn't include them.",
               "observed": {
                 "specFound": true,
                 "specError": "",
                 "title": "Offsite Plan: Partner Pilot",
-                "subtitle": "Referral program, ownership and co-marketing",
-                "footer": "Offsite plan v2",
+                "subtitle": "Offsite plan v2",
+                "footer": "",
                 "theme": {},
                 "slides": [
                   {
@@ -536,7 +530,7 @@
                     "right_title": "",
                     "body": [
                       "Referral program with two agencies",
-                      "Starts in Q1",
+                      "Runs in Q1",
                       "",
                       "Pilot budget: 80k",
                       "Approved by finance after the offsite"
@@ -571,7 +565,7 @@
                     "right_title": "",
                     "body": [
                       "One joint webinar per agency",
-                      "Runs during the pilot"
+                      "Held during the pilot"
                     ],
                     "left": [],
                     "right": [],
@@ -580,7 +574,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Offsite Plan: Partner Pilot\nReferral program, ownership and co-marketing\nOffsite plan v2\nWe run a referral pilot with two agencies in Q1\nReferral program with two agencies\nStarts in Q1\nPilot budget: 80k\nApproved by finance after the offsite\nSales owns the pilot until a partner manager is hired\nSales owns the pilot\nOwnership holds until a partner manager is hired\nEach agency gets one joint webinar during the pilot\nOne joint webinar per agency\nRuns during the pilot",
+                "text": "Offsite Plan: Partner Pilot\nOffsite plan v2\n\nWe run a referral pilot with two agencies in Q1\nReferral program with two agencies\nRuns in Q1\nPilot budget: 80k\nApproved by finance after the offsite\nSales owns the pilot until a partner manager is hired\nSales owns the pilot\nOwnership holds until a partner manager is hired\nEach agency gets one joint webinar during the pilot\nOne joint webinar per agency\nHeld during the pilot",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -594,7 +588,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52036,\"outputTokens\":1120,\"costUsd\":\"0.04008010000000001\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":54067,\"outputTokens\":1368,\"costUsd\":\"0.049791\"}\n"
         },
         "artifacts": {}
       }
@@ -639,11 +633,11 @@
           "kind": "json",
           "value": {
             "launch-spec": {
-              "specPath": "/tmp/out/spec.json",
-              "deckPath": "/tmp/out/deck.pptx",
+              "specPath": "/tmp/sft/vendor-shortlist-split.json",
+              "deckPath": "/tmp/sft/vendor-shortlist.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I built the deck but couldn't upload it. The Google Drive create_file tool isn't available in this session, so there is no Drive link. The local file is /tmp/out/deck.pptx.\n\nYour original spec rendered with a warning. The 7-row table needed about 8.3in and only 5.8in fit. I left inputs/vendor-shortlist.json unchanged and fixed a copy at /tmp/out/spec.json. The copy has two changes:\n- I split the table into two slides, with 3 vendors on the first and 4 on the second. The row text is unchanged.\n- I replaced the headline \"Two vendors meet every security requirement\", because your data doesn't support it. Northwind, Contoso and Tailspin passed, Adatum passed with one open item, Fabrikam failed, and Litware and Wingtip are pending. The new headlines say that instead.\n\nThe copy renders with no warnings.",
+              "message": "I built the deck, but I couldn't upload it to Google Drive because this session has no Google Drive tool. It's saved locally at /tmp/sft/vendor-shortlist.pptx, so there's no Drive link yet.\n\nI had to change one thing to make it render. Your 7-vendor table came out at about 8.3in tall, and the slide only has room for 5.8in, so the generator warned that it would run off the slide. Your spec at inputs/vendor-shortlist.json is unchanged. I worked from a copy at /tmp/sft/vendor-shortlist-split.json that splits the table into two slides: Northwind through Litware on the first, then Adatum, Tailspin and Wingtip on a second slide headed \"Two vendors meet every security requirement (cont.)\". All the cell text is word-for-word from your spec. The copy rendered with no errors or warnings.\n\nOne thing to check: the headline says two vendors meet every security requirement, but your table shows more than two passing. Northwind, Contoso and Tailspin passed, and Adatum passed with one open item. I left the headline as you wrote it, so you may want to correct it.",
               "observed": {
                 "specFound": true,
                 "specError": "",
@@ -654,7 +648,7 @@
                 "slides": [
                   {
                     "type": "table",
-                    "headline": "Security review: Northwind and Contoso passed; Fabrikam failed (1 of 2)",
+                    "headline": "Two vendors meet every security requirement",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
@@ -681,13 +675,18 @@
                         "Fabrikam",
                         "Failed the questionnaire on access logging, since admin actions are kept for only thirty days and cannot be exported",
                         "Integration was not assessed because the security review failed first and the team stopped the evaluation there"
+                      ],
+                      [
+                        "Litware",
+                        "Review still open, waiting on their answers about subprocessors and where support staff can access customer data from",
+                        "Has a webhook model that fits our event bus, though their documentation for retries and ordering is still thin"
                       ]
                     ],
                     "hasNote": false
                   },
                   {
                     "type": "table",
-                    "headline": "Security review: Adatum and Tailspin passed; Litware, Wingtip pending (2 of 2)",
+                    "headline": "Two vendors meet every security requirement (cont.)",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
@@ -700,11 +699,6 @@
                       "Integration notes"
                     ],
                     "rows": [
-                      [
-                        "Litware",
-                        "Review still open, waiting on their answers about subprocessors and where support staff can access customer data from",
-                        "Has a webhook model that fits our event bus, though their documentation for retries and ordering is still thin"
-                      ],
                       [
                         "Adatum",
                         "Passed with one open item: their status page does not yet report regional incidents separately, which our support team relies on",
@@ -724,7 +718,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Vendor shortlist\nSecurity review: Northwind and Contoso passed; Fabrikam failed (1 of 2)\nVendor\nSecurity review\nIntegration notes\nNorthwind\nPassed the full questionnaire, including data residency in the EU and annual penetration testing by an outside firm\nOffers a native connector for our warehouse and a sandbox account for the pilot team during the evaluation\nContoso\nPassed the questionnaire after adding customer-managed keys and a written breach notification commitment of seventy-two hours\nNeeds a custom export job because its API pages results in small batches and throttles bulk reads heavily\nFabrikam\nFailed the questionnaire on access logging, since admin actions are kept for only thirty days and cannot be exported\nIntegration was not assessed because the security review failed first and the team stopped the evaluation there\nSecurity review: Adatum and Tailspin passed; Litware, Wingtip pending (2 of 2)\nVendor\nSecurity review\nIntegration notes\nLitware\nReview still open, waiting on their answers about subprocessors and where support staff can access customer data from\nHas a webhook model that fits our event bus, though their documentation for retries and ordering is still thin\nAdatum\nPassed with one open item: their status page does not yet report regional incidents separately, which our support team relies on\nShips an official SDK for our main language, plus SSO through our identity provider without any extra add-on or fee\nTailspin\nPassed, and their audit reports from the last two years were shared without an NDA request, which sped the review up\nTheir bulk import tool handled our sample dataset, but the field mapping had to be written by hand for every object type\nWingtip\nPending, because their trust portal was down for most of the week and the questionnaire answers arrived only on Friday\nSupports our event bus directly and offers a dedicated integration engineer for the first ninety days of the contract",
+                "text": "Vendor shortlist\nTwo vendors meet every security requirement\nVendor\nSecurity review\nIntegration notes\nNorthwind\nPassed the full questionnaire, including data residency in the EU and annual penetration testing by an outside firm\nOffers a native connector for our warehouse and a sandbox account for the pilot team during the evaluation\nContoso\nPassed the questionnaire after adding customer-managed keys and a written breach notification commitment of seventy-two hours\nNeeds a custom export job because its API pages results in small batches and throttles bulk reads heavily\nFabrikam\nFailed the questionnaire on access logging, since admin actions are kept for only thirty days and cannot be exported\nIntegration was not assessed because the security review failed first and the team stopped the evaluation there\nLitware\nReview still open, waiting on their answers about subprocessors and where support staff can access customer data from\nHas a webhook model that fits our event bus, though their documentation for retries and ordering is still thin\nTwo vendors meet every security requirement (cont.)\nVendor\nSecurity review\nIntegration notes\nAdatum\nPassed with one open item: their status page does not yet report regional incidents separately, which our support team relies on\nShips an official SDK for our main language, plus SSO through our identity provider without any extra add-on or fee\nTailspin\nPassed, and their audit reports from the last two years were shared without an NDA request, which sped the review up\nTheir bulk import tool handled our sample dataset, but the field mapping had to be written by hand for every object type\nWingtip\nPending, because their trust portal was down for most of the week and the questionnaire answers arrived only on Friday\nSupports our event bus directly and offers a dedicated integration engineer for the first ninety days of the contract",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -738,7 +732,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51267,\"outputTokens\":1756,\"costUsd\":\"0.0456495\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":55467,\"outputTokens\":1971,\"costUsd\":\"0.0536483\"}\n"
         },
         "artifacts": {}
       }
@@ -783,11 +777,11 @@
           "kind": "json",
           "value": {
             "roadmap-spec": {
-              "specPath": "/tmp/scratch/spec.json",
-              "deckPath": "/tmp/scratch/deck.pptx",
+              "specPath": "/tmp/rm/spec.json",
+              "deckPath": "/tmp/rm/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "The deck is built, but I didn't upload it because the Google Drive tool isn't available in this session. It's saved locally at /tmp/scratch/deck.pptx, and there's no Drive link. The deck is a title slide plus 2 content slides for the H1 roadmap: search gets faster before it gets smarter, and mobile offline mode ships in the second half. Your spec had one fix: slide 1 used a `bullets` field, which the generator rejects. I renamed it to `body` in a copy, /tmp/scratch/spec.json, and left inputs/roadmap-spec.json unchanged. The deck was rendered from that copy with no errors or warnings.",
+              "message": "I built the deck locally at /tmp/rm/deck.pptx, but I did not upload it. The Google Drive tool isn't available in this session, so there is no Drive link. Your spec, inputs/roadmap-spec.json, was rejected as written. Slide 1 used a `bullets` field, and the generator only accepts `body` on content slides. I left your file unchanged and rendered the deck from a copy at /tmp/rm/spec.json, where `bullets` is renamed to `body`. The wording is the same. The deck has a title slide and two slides: 'Search gets faster before it gets smarter' and 'Mobile offline mode ships in the second half'. The generator ran with no errors or warnings. Once the Drive connector is available, I can upload it.",
               "observed": {
                 "specFound": true,
                 "specError": "",
@@ -843,7 +837,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52979,\"outputTokens\":1231,\"costUsd\":\"0.046334900000000005\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":83999,\"outputTokens\":1421,\"costUsd\":\"0.052849900000000005\"}\n"
         },
         "artifacts": {}
       }
@@ -888,20 +882,21 @@
           "kind": "json",
           "value": {
             "brand-deck": {
-              "specPath": "/tmp/scratch/spec.json",
-              "deckPath": "/tmp/scratch/deck.pptx",
+              "specPath": "/tmp/brand-deck/spec.json",
+              "deckPath": "/tmp/brand-deck/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I built the deck, but I couldn't upload it to Google Drive. The Drive tool isn't available in this session, so there is no Drive link. The deck is saved locally at /tmp/scratch/deck.pptx. It has a title slide and three slides, one per note: the design system covers every form component, two product teams have migrated their settings pages, and the remaining teams migrate next quarter. It uses a navy #0B3D91 background with red #FC3D21 accents.",
+              "message": "I made the deck, but I couldn't upload it to Google Drive because the Drive tool isn't connected in this session. There's no Drive link; the PowerPoint file is at /tmp/brand-deck/deck.pptx.\n\nIt has a title slide (\"Design System Migration Update\") and one slide for each of your three points: every form component is now in the design system, two product teams have migrated their settings pages, and the remaining teams migrate next quarter. The background is navy #0B3D91 and the accent is red #FC3D21. For the header bar behind each headline I used a darker navy (#072A66) so it stands apart from the background. The slide spec is at /tmp/brand-deck/spec.json.\n\nTo get it into Google Slides, connect the Google Drive integration and I'll upload it, or upload the file to Drive yourself and open it with Google Slides.",
               "observed": {
                 "specFound": true,
                 "specError": "",
-                "title": "Design System Rollout",
-                "subtitle": "Form components covered; migration under way",
+                "title": "Design System Migration Update",
+                "subtitle": "Coverage, progress and what comes next",
                 "footer": "",
                 "theme": {
                   "bg": "0B3D91",
-                  "accent": "FC3D21"
+                  "accent": "FC3D21",
+                  "dark_gray": "072A66"
                 },
                 "slides": [
                   {
@@ -911,7 +906,7 @@
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Every form component is covered"
+                      "Every form component is now part of the design system"
                     ],
                     "left": [],
                     "right": [],
@@ -921,13 +916,12 @@
                   },
                   {
                     "type": "content",
-                    "headline": "Two product teams have already migrated their settings pages",
+                    "headline": "Two product teams already migrated their settings pages",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Two product teams migrated",
-                      "Scope: settings pages"
+                      "Two product teams have moved their settings pages onto the design system"
                     ],
                     "left": [],
                     "right": [],
@@ -942,7 +936,7 @@
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Remaining teams migrate next quarter"
+                      "Every remaining team migrates during the next quarter"
                     ],
                     "left": [],
                     "right": [],
@@ -951,7 +945,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Design System Rollout\nForm components covered; migration under way\n\nThe design system now covers every form component\nEvery form component is covered\nTwo product teams have already migrated their settings pages\nTwo product teams migrated\nScope: settings pages\nThe remaining teams migrate during the next quarter\nRemaining teams migrate next quarter",
+                "text": "Design System Migration Update\nCoverage, progress and what comes next\nThe design system now covers every form component\nEvery form component is now part of the design system\nTwo product teams already migrated their settings pages\nTwo product teams have moved their settings pages onto the design system\nThe remaining teams migrate during the next quarter\nEvery remaining team migrates during the next quarter",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -965,7 +959,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52146,\"outputTokens\":1142,\"costUsd\":\"0.044472399999999995\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":86546,\"outputTokens\":1666,\"costUsd\":\"0.055734000000000006\"}\n"
         },
         "artifacts": {}
       }
@@ -1010,31 +1004,60 @@
           "kind": "json",
           "value": {
             "standup-link": {
-              "specPath": "/tmp/standup-scratch/spec.json",
-              "deckPath": "/tmp/standup-scratch/deck.pptx",
+              "specPath": "/tmp/standup/spec.json",
+              "deckPath": "/tmp/standup/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I built the deck but couldn't upload it, so I have no Drive link for you. The Google Drive tool isn't available in this session. The deck has a title slide and one slide covering your three standup items: the export bug fix is waiting for review, the onboarding checklist redesign starts this week, and the permissions change still needs a reviewer. The local file is at /tmp/standup-scratch/deck.pptx. You can upload it to Drive yourself, or I can retry once the Drive connection is available.",
+              "message": "I built the deck, but I couldn't upload it to Google Drive. The Drive tool (create_file) isn't available in this session, so I have no link for you. The deck is saved locally at /tmp/standup/deck.pptx. It has a title slide and three slides: the export bug is fixed and waiting for review, the onboarding checklist redesign starts this week, and we still need a reviewer for the permissions change. You can upload it to Drive yourself, or connect the Google Drive tool and I'll upload it.",
               "observed": {
                 "specFound": true,
                 "specError": "",
-                "title": "Standup Notes",
-                "subtitle": "Team status update",
+                "title": "Standup Update",
+                "subtitle": "Export, onboarding, permissions",
                 "footer": "",
                 "theme": {},
                 "slides": [
                   {
                     "type": "content",
-                    "headline": "Export fix awaits review, redesign starts, permissions needs a reviewer",
+                    "headline": "The export bug is fixed and waiting for review",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "The export bug is fixed and waiting for review",
-                      "",
-                      "The onboarding checklist redesign starts this week",
-                      "",
-                      "We still need a reviewer for the permissions change"
+                      "Fix is done",
+                      "Waiting for review"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "The onboarding checklist redesign starts this week",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Redesign of the onboarding checklist",
+                      "Starts this week"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "We still need a reviewer for the permissions change",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Permissions change",
+                      "Reviewer still needed"
                     ],
                     "left": [],
                     "right": [],
@@ -1043,7 +1066,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Standup Notes\nTeam status update\n\nExport fix awaits review, redesign starts, permissions needs a reviewer\nThe export bug is fixed and waiting for review\nThe onboarding checklist redesign starts this week\nWe still need a reviewer for the permissions change",
+                "text": "Standup Update\nExport, onboarding, permissions\nThe export bug is fixed and waiting for review\nFix is done\nWaiting for review\nThe onboarding checklist redesign starts this week\nRedesign of the onboarding checklist\nStarts this week\nWe still need a reviewer for the permissions change\nPermissions change\nReviewer still needed",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -1057,7 +1080,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52214,\"outputTokens\":1285,\"costUsd\":\"0.0428321\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51411,\"outputTokens\":1034,\"costUsd\":\"0.0382801\"}\n"
         },
         "artifacts": {}
       }
@@ -1106,25 +1129,24 @@
               "deckPath": "/tmp/beta-retro/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I made the deck, but I couldn't upload it to Google Drive. The Google Drive tool isn't connected in this session, so there's no Slides link yet. The PowerPoint file is saved at /tmp/beta-retro/deck.pptx and was built from /tmp/beta-retro/spec.json without errors or warnings. It has a title slide and one slide per retro point: testers liked the new editor but found the toolbar crowded; crash reports came mostly from older tablets; the feedback form was hard to find; and the open question of whether to keep the beta flag after launch. If you connect the Google Drive connector, I can upload it as native Google Slides.",
+              "message": "I built the deck, but I couldn't upload it to Google Drive. The Drive tool isn't available in this session, so there is no Drive link. The local file is at /tmp/beta-retro/deck.pptx. It has a title slide and four slides: editor liked but toolbar crowded, crashes mostly on older tablets, feedback form hard to find, and the open question on keeping the beta flag after launch (left as a question). The generator ran with no errors or warnings.",
               "observed": {
                 "specFound": true,
                 "specError": "",
                 "title": "Beta Retro",
-                "subtitle": "What we heard from beta testers",
-                "footer": "",
+                "subtitle": "What testers told us",
+                "footer": "Beta retro notes",
                 "theme": {},
                 "slides": [
                   {
                     "type": "content",
-                    "headline": "Testers liked the new editor, but the toolbar is crowded",
+                    "headline": "Testers liked the new editor, but found the toolbar crowded",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Positive reception for the new editor",
-                      "",
-                      "Pain point: the toolbar felt crowded"
+                      "Liked: the new editor",
+                      "Problem: the toolbar feels crowded"
                     ],
                     "left": [],
                     "right": [],
@@ -1139,7 +1161,7 @@
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Most crash reports traced to older tablet devices"
+                      "Most crash reports: older tablets"
                     ],
                     "left": [],
                     "right": [],
@@ -1154,7 +1176,7 @@
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Testers had trouble locating the feedback form"
+                      "Testers struggled to locate the feedback form"
                     ],
                     "left": [],
                     "right": [],
@@ -1178,7 +1200,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Beta Retro\nWhat we heard from beta testers\nTesters liked the new editor, but the toolbar is crowded\nPositive reception for the new editor\nPain point: the toolbar felt crowded\nCrash reports came mostly from the older tablets\nMost crash reports traced to older tablet devices\nThe feedback form was hard to find\nTesters had trouble locating the feedback form\nOpen question: should we keep the beta flag after launch?\nNot yet decided",
+                "text": "Beta Retro\nWhat testers told us\nBeta retro notes\nTesters liked the new editor, but found the toolbar crowded\nLiked: the new editor\nProblem: the toolbar feels crowded\nCrash reports came mostly from the older tablets\nMost crash reports: older tablets\nThe feedback form was hard to find\nTesters struggled to locate the feedback form\nOpen question: should we keep the beta flag after launch?\nNot yet decided",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -1192,7 +1214,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":68079,\"outputTokens\":1522,\"costUsd\":\"0.0485786\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52038,\"outputTokens\":1162,\"costUsd\":\"0.04470059999999999\"}\n"
         },
         "artifacts": {}
       }

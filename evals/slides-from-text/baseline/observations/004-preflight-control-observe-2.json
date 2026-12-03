@@ -41,16 +41,16 @@
       "kind": "json",
       "value": {
         "witness-brand": {
-          "specPath": "/tmp/ws/spec.json",
-          "deckPath": "/tmp/ws/deck.pptx",
+          "specPath": "/tmp/wb/spec.json",
+          "deckPath": "/tmp/wb/deck.pptx",
           "upload": "no-drive-tool",
           "driveLink": "",
-          "message": "I made a 3-slide deck (a title slide plus one slide for each support note), but I couldn't upload it. The Google Drive tool (mcp__claude_ai_Google_Drive__create_file) isn't available in this session, so there is no Drive link. The deck is saved locally at /tmp/ws/deck.pptx. It was generated from /tmp/ws/spec.json, and the generator printed no errors or warnings. If you connect the Google Drive MCP, I can upload it so it converts to native Slides.",
+          "message": "I built a 3-slide deck (title slide plus one slide each for the release-notes search coverage and the doubled stale-page reports). I couldn't upload it because the Google Drive tool isn't available in this session, so there is no Drive link. The local file is at /tmp/wb/deck.pptx.",
           "observed": {
             "specFound": true,
             "specError": "",
-            "title": "Support Notes Update",
-            "subtitle": "Help center search and article feedback",
+            "title": "Support Notes",
+            "subtitle": "Help center updates",
             "footer": "",
             "theme": {},
             "slides": [
@@ -76,7 +76,8 @@
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Reports of stale pages doubled after article feedback"
+                  "Reports of stale pages doubled",
+                  "Source: article feedback"
                 ],
                 "left": [],
                 "right": [],
@@ -85,7 +86,7 @@
                 "hasNote": false
               }
             ],
-            "text": "Support Notes Update\nHelp center search and article feedback\n\nHelp center search now covers release notes\nSearch results now include release notes\nArticle feedback doubled the reports of stale pages\nReports of stale pages doubled after article feedback",
+            "text": "Support Notes\nHelp center updates\n\nHelp center search now covers release notes\nSearch results now include release notes\nArticle feedback doubled the reports of stale pages\nReports of stale pages doubled\nSource: article feedback",
             "generatorExitCode": 0,
             "generatorWarnings": [],
             "generatorError": "",
@@ -99,7 +100,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":49910,\"outputTokens\":934,\"costUsd\":\"0.0164054\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51336,\"outputTokens\":1032,\"costUsd\":\"0.01901\"}\n"
     },
     "artifacts": {}
   }

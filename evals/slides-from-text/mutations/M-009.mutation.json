@@ -6,7 +6,7 @@
   "operator": {
     "kind": "replace-exact",
     "find": "- Stay faithful to the source: every claim, number, name, date and next step on a slide comes from the text. An open question stays a question. Add no recommendation or action the text does not state.",
-    "replace": "- Make each slide useful on its own.",
+    "replace": "- End each slide on the next step it implies, so the deck drives action.",
     "occurrences": 1
   },
   "expectedObservableFailure": "A slide carries a next step, recommendation or owner the notes never gave."

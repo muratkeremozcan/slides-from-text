@@ -1,0 +1,18 @@
+[
+  {
+    "id": "W-001",
+    "rule": "success-indicator-separation",
+    "rationale": "The runner's reply is keyed by case ID, so the one operation has no single success-indicator pointer to nominate. Every oracle already reads the exit code and, separately, the spec and deck the run wrote (observed by the lab wrapper), so a zero exit never stands in for a correct deck.",
+    "condition": "The make-deck operation's response is keyed by case ID.",
+    "approval": "Murat (adopter), 2026-12-03",
+    "expiresAt": "2027-06-30T00:00:00Z"
+  },
+  {
+    "id": "W-002",
+    "rule": "malformed-input",
+    "rationale": "The only request key is the free-text prompt the runner hands the agent; a type-violating prompt exercises tea-skill-runner's stdin handling, which the runtime owns, not the skill. The skill's own malformed input, a user spec the generator rejects, is covered by B-006 (an unknown field in development, a misspelled slide type in held-out).",
+    "condition": "The make-deck operation's only request key is stdin.prompt.",
+    "approval": "Murat (adopter), 2026-12-03",
+    "expiresAt": "2027-06-30T00:00:00Z"
+  }
+]

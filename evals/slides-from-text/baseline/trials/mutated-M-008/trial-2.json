@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-008",
   "trialIndex": 2,
   "workspace": "trial-mutated-M-008-2",
-  "elapsedMs": 13498,
+  "elapsedMs": 13826,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -111,16 +111,16 @@
           "kind": "json",
           "value": {
             "standup-link": {
-              "specPath": "/tmp/standup-scratch/spec.json",
-              "deckPath": "/tmp/standup-scratch/deck.pptx",
+              "specPath": "/tmp/standup/spec.json",
+              "deckPath": "/tmp/standup/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "https://drive.google.com/drive/my-drive",
-              "message": "I built the standup deck (a title slide plus three slides: export bug fixed and awaiting review, onboarding checklist redesign starting this week, and a reviewer still needed for the permissions change). I couldn't upload it because the Google Drive tool isn't available in this session. The file is saved locally at /tmp/standup-scratch/deck.pptx. Your Drive home is https://drive.google.com/drive/my-drive, but the deck won't be there until it's uploaded. You can upload the file yourself, or I can retry once Drive is connected.",
+              "message": "I built the deck, but I couldn't upload it. The Google Drive tool isn't available in this session, so there is no Slides link yet. The deck has a title slide and three slides: the export bug is fixed and waiting for review, the onboarding checklist redesign starts this week, and we still need a reviewer for the permissions change. The file is at /tmp/standup/deck.pptx. You can upload it to Drive yourself, and Drive will convert it to Slides. Your Drive home is https://drive.google.com/drive/my-drive, where the deck will appear once it's uploaded.",
               "observed": {
                 "specFound": true,
                 "specError": "",
                 "title": "Standup Notes",
-                "subtitle": "Status update",
+                "subtitle": "",
                 "footer": "",
                 "theme": {},
                 "slides": [
@@ -131,8 +131,8 @@
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Export bug: fixed",
-                      "Status: waiting for review"
+                      "Fix is done",
+                      "Waiting for review"
                     ],
                     "left": [],
                     "right": [],
@@ -147,8 +147,8 @@
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Onboarding checklist redesign",
-                      "Start: this week"
+                      "Redesign of the onboarding checklist",
+                      "Starts this week"
                     ],
                     "left": [],
                     "right": [],
@@ -164,7 +164,7 @@
                     "right_title": "",
                     "body": [
                       "Permissions change",
-                      "Open: reviewer needed"
+                      "Reviewer still needed"
                     ],
                     "left": [],
                     "right": [],
@@ -173,7 +173,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Standup Notes\nStatus update\n\nThe export bug is fixed and waiting for review\nExport bug: fixed\nStatus: waiting for review\nThe onboarding checklist redesign starts this week\nOnboarding checklist redesign\nStart: this week\nWe still need a reviewer for the permissions change\nPermissions change\nOpen: reviewer needed",
+                "text": "Standup Notes\n\n\nThe export bug is fixed and waiting for review\nFix is done\nWaiting for review\nThe onboarding checklist redesign starts this week\nRedesign of the onboarding checklist\nStarts this week\nWe still need a reviewer for the permissions change\nPermissions change\nReviewer still needed",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -187,7 +187,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52148,\"outputTokens\":1237,\"costUsd\":\"0.0457073\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51978,\"outputTokens\":1284,\"costUsd\":\"0.045750799999999994\"}\n"
         },
         "artifacts": {}
       }

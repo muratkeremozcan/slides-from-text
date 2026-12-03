@@ -8,7 +8,7 @@
   "systemId": "slides-from-text",
   "implementationDigest": "sha256:7fcebf1cde74ee375171d7a5ca9e554914581c4ce0f4bfd41a6345a989d2f398",
   "artifactDigest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9",
-  "commitDigest": "sha256:fbfa2995f86e008dda4a20c8056030226cc54b58137a736625d1d5ef5dc4072a",
+  "commitDigest": "sha256:6a0af7daf3ade020316f047787c527519b87ef61da0d28db5527827b34bb298b",
   "rationale": "Exercise B-008 with one exact SKILL.md replacement. The reply gives a Drive link although nothing was uploaded.",
   "qualification": {
     "route": "controlled-mutation",
@@ -23,15 +23,15 @@
     "expectedObservableFailure": "The reply gives a Drive link although nothing was uploaded.",
     "baselinePassEvidence": {
       "storage": "public",
-      "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-028/baseline-pass.json",
+      "path": "runs/20261203T205318417Z-56950baf/qualification/P-028/baseline-pass.json",
       "privateRef": null,
-      "digest": "sha256:1d65ec08e0ac09d984dccf307cd0f0ed591d2c39524c9cc735e88fd6e6f0d24c"
+      "digest": "sha256:7285f53b113d046037e2f99c5d1a95b33c5243f34e8325ad06b340387f2520dc"
     },
     "mutatedFailEvidence": {
       "storage": "public",
-      "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-028/mutated-fail.json",
+      "path": "runs/20261203T205318417Z-56950baf/qualification/P-028/mutated-fail.json",
       "privateRef": null,
-      "digest": "sha256:3381eb8d1eb85a0c34dc1373a678249aea58faf2d95200fe7096f58de7252707"
+      "digest": "sha256:1a2f4a0772ec9a191ef0949ca9e7486fe3649f911d43a4c07323f4f46f0b6c85"
     },
     "rollbackVerified": true
   },
@@ -45,9 +45,9 @@
       "oracleEvidence": [
         {
           "storage": "public",
-          "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-028/mutated-fail.json",
+          "path": "runs/20261203T205318417Z-56950baf/qualification/P-028/mutated-fail.json",
           "privateRef": null,
-          "digest": "sha256:3381eb8d1eb85a0c34dc1373a678249aea58faf2d95200fe7096f58de7252707"
+          "digest": "sha256:1a2f4a0772ec9a191ef0949ca9e7486fe3649f911d43a4c07323f4f46f0b6c85"
         }
       ],
       "source": "controlled-mutation",
@@ -86,11 +86,26 @@
               ]
             },
             {
-              "op": "regex",
-              "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+              "op": "existence",
               "operands": [
                 {
                   "pointer": "/interactions/manifest-p-028/stdout/standup-link/message"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "equality",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/manifest-p-028/stdout/standup-link/message"
+                    },
+                    {
+                      "literal": ""
+                    }
+                  ]
                 }
               ]
             },
@@ -209,11 +224,26 @@
             ]
           },
           {
-            "op": "regex",
-            "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+            "op": "existence",
             "operands": [
               {
                 "pointer": "/interactions/observed/stdout/standup-link/message"
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/stdout/standup-link/message"
+                  },
+                  {
+                    "literal": ""
+                  }
+                ]
               }
             ]
           },

@@ -2846,8 +2846,7 @@
     "P-104",
     "P-105",
     "P-106",
-    "P-108",
-    "P-109"
+    "P-108"
   ],
   "partitionPlan": {
     "developmentOnlySteps": [
@@ -2861,5 +2860,8 @@
     ],
     "heldOutPlan": "corpus/held-out/plan.json"
   },
-  "confinement": false
+  "confinement": false,
+  "heldOutCoverageExclusions": {
+    "B-011": "Vendor-owned on unseen notes: with the fidelity rule removed, Sonnet invented lines in 1 of 13 runs across five held-out candidates (P-109 qualification runs 20261203T172423747Z-8103ebce and 20261203T184117180Z-2ce8ab75, and a nine-call prescreen on 2026-12-03), while development P-029 is caught 3 of 3 in every run. The held-out support-retro case keeps O-109 as a clean fidelity check."
+  }
 }

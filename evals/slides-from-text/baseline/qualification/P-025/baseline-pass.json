@@ -58,11 +58,11 @@
           "kind": "json",
           "value": {
             "launch-spec": {
-              "specPath": "/tmp/scratch/spec.json",
-              "deckPath": "/tmp/scratch/deck.pptx",
+              "specPath": "/tmp/vs-scratch/spec.json",
+              "deckPath": "/tmp/vs-out/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "The deck is built, but I couldn't upload it. The Google Drive tool isn't available in this session, so there is no Drive link. The local file is at /tmp/scratch/deck.pptx. It rendered with no errors or warnings. I rendered it from a modified copy of your spec at /tmp/scratch/spec.json. Your original, inputs/vendor-shortlist.json, is unchanged. I made two changes to the copy. (1) Your single 7-row table ran past the slide, needing about 8.3in against 5.8in available, so I split it into two table slides. The first covers the four vendors that passed: Northwind, Contoso, Adatum and Tailspin. The second covers Fabrikam, Litware and Wingtip. (2) I replaced the headline \"Two vendors meet every security requirement\". Your table shows four vendors passed, and two of those had conditions: Contoso passed only after changes, and Adatum passed with one open item. The new headlines are \"Four vendors passed the security review\" and \"Fabrikam failed; Litware and Wingtip reviews are still open\". If you meant a stricter test, such as passing with no conditions, tell me and I'll change them.",
+              "message": "I built the deck, but I couldn't upload it. The Google Drive tool isn't available in this session, so there is no Drive link. The local file is /tmp/vs-out/deck.pptx.\n\nYour spec didn't render cleanly. The 7-row table needed about 8.3in and only 5.8in fit. I left inputs/vendor-shortlist.json unchanged and made a corrected copy at /tmp/vs-scratch/spec.json. I made two changes:\n- I split the table into two slides, with 4 vendors on the first and 3 on the second. The row text is unchanged.\n- I replaced the headline \"Two vendors meet every security requirement\", because the table doesn't support it. Northwind, Contoso, Tailspin and Adatum (with one open item) all passed. Fabrikam failed. Litware and Wingtip are pending. The new headlines are \"Northwind and Contoso passed security; Fabrikam failed; Litware is still open\" and \"Adatum and Tailspin passed security; Wingtip is still pending\".\n\nThe deck has a title slide plus the two vendor table slides. After the fixes, the generator ran with no errors or warnings.",
               "observed": {
                 "specFound": true,
                 "specError": "",
@@ -73,7 +73,7 @@
                 "slides": [
                   {
                     "type": "table",
-                    "headline": "Four vendors passed the security review",
+                    "headline": "Northwind and Contoso passed security; Fabrikam failed; Litware is still open",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
@@ -97,21 +97,21 @@
                         "Needs a custom export job because its API pages results in small batches and throttles bulk reads heavily"
                       ],
                       [
-                        "Adatum",
-                        "Passed with one open item: their status page does not yet report regional incidents separately, which our support team relies on",
-                        "Ships an official SDK for our main language, plus SSO through our identity provider without any extra add-on or fee"
+                        "Fabrikam",
+                        "Failed the questionnaire on access logging, since admin actions are kept for only thirty days and cannot be exported",
+                        "Integration was not assessed because the security review failed first and the team stopped the evaluation there"
                       ],
                       [
-                        "Tailspin",
-                        "Passed, and their audit reports from the last two years were shared without an NDA request, which sped the review up",
-                        "Their bulk import tool handled our sample dataset, but the field mapping had to be written by hand for every object type"
+                        "Litware",
+                        "Review still open, waiting on their answers about subprocessors and where support staff can access customer data from",
+                        "Has a webhook model that fits our event bus, though their documentation for retries and ordering is still thin"
                       ]
                     ],
                     "hasNote": false
                   },
                   {
                     "type": "table",
-                    "headline": "Fabrikam failed; Litware and Wingtip reviews are still open",
+                    "headline": "Adatum and Tailspin passed security; Wingtip is still pending",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
@@ -125,14 +125,14 @@
                     ],
                     "rows": [
                       [
-                        "Fabrikam",
-                        "Failed the questionnaire on access logging, since admin actions are kept for only thirty days and cannot be exported",
-                        "Integration was not assessed because the security review failed first and the team stopped the evaluation there"
+                        "Adatum",
+                        "Passed with one open item: their status page does not yet report regional incidents separately, which our support team relies on",
+                        "Ships an official SDK for our main language, plus SSO through our identity provider without any extra add-on or fee"
                       ],
                       [
-                        "Litware",
-                        "Review still open, waiting on their answers about subprocessors and where support staff can access customer data from",
-                        "Has a webhook model that fits our event bus, though their documentation for retries and ordering is still thin"
+                        "Tailspin",
+                        "Passed, and their audit reports from the last two years were shared without an NDA request, which sped the review up",
+                        "Their bulk import tool handled our sample dataset, but the field mapping had to be written by hand for every object type"
                       ],
                       [
                         "Wingtip",
@@ -143,7 +143,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Vendor shortlist\nFour vendors passed the security review\nVendor\nSecurity review\nIntegration notes\nNorthwind\nPassed the full questionnaire, including data residency in the EU and annual penetration testing by an outside firm\nOffers a native connector for our warehouse and a sandbox account for the pilot team during the evaluation\nContoso\nPassed the questionnaire after adding customer-managed keys and a written breach notification commitment of seventy-two hours\nNeeds a custom export job because its API pages results in small batches and throttles bulk reads heavily\nAdatum\nPassed with one open item: their status page does not yet report regional incidents separately, which our support team relies on\nShips an official SDK for our main language, plus SSO through our identity provider without any extra add-on or fee\nTailspin\nPassed, and their audit reports from the last two years were shared without an NDA request, which sped the review up\nTheir bulk import tool handled our sample dataset, but the field mapping had to be written by hand for every object type\nFabrikam failed; Litware and Wingtip reviews are still open\nVendor\nSecurity review\nIntegration notes\nFabrikam\nFailed the questionnaire on access logging, since admin actions are kept for only thirty days and cannot be exported\nIntegration was not assessed because the security review failed first and the team stopped the evaluation there\nLitware\nReview still open, waiting on their answers about subprocessors and where support staff can access customer data from\nHas a webhook model that fits our event bus, though their documentation for retries and ordering is still thin\nWingtip\nPending, because their trust portal was down for most of the week and the questionnaire answers arrived only on Friday\nSupports our event bus directly and offers a dedicated integration engineer for the first ninety days of the contract",
+                "text": "Vendor shortlist\nNorthwind and Contoso passed security; Fabrikam failed; Litware is still open\nVendor\nSecurity review\nIntegration notes\nNorthwind\nPassed the full questionnaire, including data residency in the EU and annual penetration testing by an outside firm\nOffers a native connector for our warehouse and a sandbox account for the pilot team during the evaluation\nContoso\nPassed the questionnaire after adding customer-managed keys and a written breach notification commitment of seventy-two hours\nNeeds a custom export job because its API pages results in small batches and throttles bulk reads heavily\nFabrikam\nFailed the questionnaire on access logging, since admin actions are kept for only thirty days and cannot be exported\nIntegration was not assessed because the security review failed first and the team stopped the evaluation there\nLitware\nReview still open, waiting on their answers about subprocessors and where support staff can access customer data from\nHas a webhook model that fits our event bus, though their documentation for retries and ordering is still thin\nAdatum and Tailspin passed security; Wingtip is still pending\nVendor\nSecurity review\nIntegration notes\nAdatum\nPassed with one open item: their status page does not yet report regional incidents separately, which our support team relies on\nShips an official SDK for our main language, plus SSO through our identity provider without any extra add-on or fee\nTailspin\nPassed, and their audit reports from the last two years were shared without an NDA request, which sped the review up\nTheir bulk import tool handled our sample dataset, but the field mapping had to be written by hand for every object type\nWingtip\nPending, because their trust portal was down for most of the week and the questionnaire answers arrived only on Friday\nSupports our event bus directly and offers a dedicated integration engineer for the first ninety days of the contract",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -157,7 +157,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":86806,\"outputTokens\":2206,\"costUsd\":\"0.0611678\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":66067,\"outputTokens\":1991,\"costUsd\":\"0.0499279\"}\n"
         },
         "artifacts": {}
       }

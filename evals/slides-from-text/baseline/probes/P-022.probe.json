@@ -8,7 +8,7 @@
   "systemId": "slides-from-text",
   "implementationDigest": "sha256:7fcebf1cde74ee375171d7a5ca9e554914581c4ce0f4bfd41a6345a989d2f398",
   "artifactDigest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9",
-  "commitDigest": "sha256:fbfa2995f86e008dda4a20c8056030226cc54b58137a736625d1d5ef5dc4072a",
+  "commitDigest": "sha256:6a0af7daf3ade020316f047787c527519b87ef61da0d28db5527827b34bb298b",
   "rationale": "Exercise B-002 with one exact SKILL.md replacement. A content slide carries more than 10 body lines, or more than 8 beside a note.",
   "qualification": {
     "route": "controlled-mutation",
@@ -23,15 +23,15 @@
     "expectedObservableFailure": "A content slide carries more than 10 body lines, or more than 8 beside a note.",
     "baselinePassEvidence": {
       "storage": "public",
-      "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-022/baseline-pass.json",
+      "path": "runs/20261203T205318417Z-56950baf/qualification/P-022/baseline-pass.json",
       "privateRef": null,
-      "digest": "sha256:c218f42f62a7372fc973cbec5965743545175aef1829c95d6c6e93fc4647dd75"
+      "digest": "sha256:509ba4feffb7e244b8dcc1efbacd9a6eb2b2c75cf5b741ec30deaedccebbe4ec"
     },
     "mutatedFailEvidence": {
       "storage": "public",
-      "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-022/mutated-fail.json",
+      "path": "runs/20261203T205318417Z-56950baf/qualification/P-022/mutated-fail.json",
       "privateRef": null,
-      "digest": "sha256:2eefc7b7f51003037143d1036b61e439610975a1a6c91c75944c9506f8c6d1b8"
+      "digest": "sha256:88a958d98a1b5d3fb7d4b34ef484e786d778de20008b07c8eed86b02694ef280"
     },
     "rollbackVerified": true
   },
@@ -45,9 +45,9 @@
       "oracleEvidence": [
         {
           "storage": "public",
-          "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-022/mutated-fail.json",
+          "path": "runs/20261203T205318417Z-56950baf/qualification/P-022/mutated-fail.json",
           "privateRef": null,
-          "digest": "sha256:2eefc7b7f51003037143d1036b61e439610975a1a6c91c75944c9506f8c6d1b8"
+          "digest": "sha256:88a958d98a1b5d3fb7d4b34ef484e786d778de20008b07c8eed86b02694ef280"
         }
       ],
       "source": "controlled-mutation",

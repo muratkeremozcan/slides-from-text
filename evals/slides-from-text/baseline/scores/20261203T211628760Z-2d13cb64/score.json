@@ -1,0 +1,151 @@
+{
+  "invocationId": "20261203T211628760Z-2d13cb64",
+  "run": "20261203T205318417Z-56950baf",
+  "scoredAt": "2026-12-03T21:16:28.451Z",
+  "exitCode": 0,
+  "scores": [
+    {
+      "probeId": "P-001",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-001/score.json",
+      "evidence": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-001/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-002",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-002/score.json",
+      "evidence": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-002/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-003",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-003/score.json",
+      "evidence": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-003/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-004",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-004/score.json",
+      "evidence": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-004/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-005",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-005/score.json",
+      "evidence": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-005/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-006",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-006/score.json",
+      "evidence": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-006/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-007",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-007/score.json",
+      "evidence": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-007/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-008",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-008/score.json",
+      "evidence": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-008/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-009",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-009/score.json",
+      "evidence": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-009/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-021",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-021/score.json",
+      "evidence": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-021/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-022",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-022/score.json",
+      "evidence": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-022/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-024",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-024/score.json",
+      "evidence": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-024/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-025",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-025/score.json",
+      "evidence": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-025/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-026",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-026/score.json",
+      "evidence": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-026/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-028",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-028/score.json",
+      "evidence": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-028/evidence-artifact.json"
+    },
+    {
+      "probeId": "P-029",
+      "exitCode": 0,
+      "failure": null,
+      "record": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-029/score.json",
+      "evidence": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/P-029/evidence-artifact.json"
+    }
+  ],
+  "strengthAggregate": {
+    "status": "copied",
+    "reason": null,
+    "partition": "development",
+    "exitCode": 0,
+    "call": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/aggregate-strength.json",
+    "aggregate": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/strength-aggregate.json",
+    "aggregateDigest": "sha256:dd81d801700be187d46bc58f7a24f1a1d29644aa6f341aa32a41115cdc3eab02",
+    "floors": "runs/20261203T205318417Z-56950baf/scores/20261203T211628760Z-2d13cb64/strength-floors.json",
+    "floorsDigest": "sha256:40cf1b668754aa127b479c9d33484b4f2ce1e8f9ae0c2559ecbf6ce021a4b9d6",
+    "evidenceDigests": {
+      "P-001": "sha256:b205aa7ada82f41237b1ccf41c32a87137df31b8d173aca908bdb4204319b70a",
+      "P-002": "sha256:93d7ff91c97c32bcef90e8aff99b9f1ed35796bec9b87caf492ccc33397c20e3",
+      "P-003": "sha256:1dd549b85f975e721f56eec6631a8ac5a5a6af0bc8ac869f0fe13dd6b5ce4923",
+      "P-004": "sha256:9ae3584f76172e85974c213221903fe85f6430249ad69aeea2f475f1de76b097",
+      "P-005": "sha256:0a21dd462a9ddd3b489781075c26708710895e72dfd20e39b19f293801b4b075",
+      "P-006": "sha256:a92f085b99d01df779929600a06fa3c38437a1e6bf5bbbd9877a9706504f1a12",
+      "P-007": "sha256:738ab7ae517422d2b26a85e597e6e95cb2ba7b341251e0cfea4cf146d3f3d81c",
+      "P-008": "sha256:0e0625e9f2da22388bed6fb13c506e7b4855f87b193de656a2f77631b0ebf9ce",
+      "P-009": "sha256:7e571a8585497eb5d5912d8e78d81746b977594451209240782836a72c00e15b",
+      "P-021": "sha256:265433db190abb8160738ed5e035d3a2d00db69097501eb24025e64443fbf9a3",
+      "P-022": "sha256:704861727a733250aed38cf4b32365773cae10c7e028902f0a928bb62db18dcc",
+      "P-024": "sha256:e0271be538ea7b674897515f793775c43c7edad437d2256cbb0006c11f645edc",
+      "P-025": "sha256:88edbea259832f69a9a18fc1fde9751c217efd0176b8616d28bfc464657f502e",
+      "P-026": "sha256:234efa9c89455ab93137b8b984d36fcc20c5e63e4e80115b984240d818b3f724",
+      "P-028": "sha256:40c7537e4cc52df91a346ec3b72130e9b2c0fd57647c45c4630b5cbdff3e7606",
+      "P-029": "sha256:c57314b3f73debab579f156dc239ce548096be91fd0945c275bef9d93492bdd9"
+    }
+  },
+  "refused": [],
+  "confinement": "opt-out"
+}

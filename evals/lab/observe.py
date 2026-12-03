@@ -119,9 +119,10 @@ def main():
     }
     spec_path = resolve(cwd, args.spec)
     spec = None
-    if spec_path and spec_path.is_file() and spec_path.stat().st_mtime < args.since:
-        facts["specError"] = "spec file predates this run"
-    elif spec_path and spec_path.is_file():
+    # A spec older than this run still counts when this run rendered a fresh deck from it: an agent may reuse an
+    # identical spec a previous trial left in a shared /tmp path. Its freshness is settled after the deck is read.
+    spec_stale = bool(spec_path and spec_path.is_file() and spec_path.stat().st_mtime < args.since)
+    if spec_path and spec_path.is_file():
         facts["specFound"] = True
         try:
             spec = json.loads(spec_path.read_text(encoding="utf-8"))
@@ -155,6 +156,9 @@ def main():
                 facts["deckMatchesSpec"] = headlines == expected
         except Exception as error:  # a file that is not a readable deck
             facts["specError"] = facts["specError"] or f"deck unreadable: {error}"
+    if spec_stale and not facts["deckMatchesSpec"]:
+        # Neither the spec nor a deck rendered from it belongs to this run.
+        facts.update(specFound=False, specError="spec file predates this run and no fresh deck matches it")
     for path, digest in sorted(json.loads(args.inputs).items()):
         target = cwd / path
         current = hashlib.sha256(target.read_bytes()).hexdigest() if target.is_file() else None

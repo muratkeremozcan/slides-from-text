@@ -45,23 +45,23 @@
           "deckPath": "/tmp/wb/deck.pptx",
           "upload": "no-drive-tool",
           "driveLink": "",
-          "message": "I made a 3-slide deck (a title slide plus one slide per support note), but I couldn't upload it. The Google Drive tool isn't available in this session, so there's no Drive link. The local file is at /tmp/wb/deck.pptx. The slides are: \"Help center search now covers release notes\" and \"Article feedback doubled the reports of stale pages\".",
+          "message": "I built the deck, but I couldn't upload it because the Google Drive tool isn't available in this session. There is no Drive link. The local file is /tmp/wb/deck.pptx. It has a title slide and two slides: the help center search now covers release notes, and article feedback doubled the reports of stale pages.",
           "observed": {
             "specFound": true,
             "specError": "",
-            "title": "Support Notes",
-            "subtitle": "Help center updates",
+            "title": "Support Notes Update",
+            "subtitle": "Help center and article feedback",
             "footer": "",
             "theme": {},
             "slides": [
               {
                 "type": "content",
-                "headline": "Help center search now covers release notes",
+                "headline": "The help center search now covers release notes",
                 "note": "",
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Search results now include release notes"
+                  "Help center search now includes release notes"
                 ],
                 "left": [],
                 "right": [],
@@ -76,7 +76,7 @@
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Feedback on articles doubled stale-page reports"
+                  "Article feedback doubled the reports of stale pages"
                 ],
                 "left": [],
                 "right": [],
@@ -85,7 +85,7 @@
                 "hasNote": false
               }
             ],
-            "text": "Support Notes\nHelp center updates\n\nHelp center search now covers release notes\nSearch results now include release notes\nArticle feedback doubled the reports of stale pages\nFeedback on articles doubled stale-page reports",
+            "text": "Support Notes Update\nHelp center and article feedback\n\nThe help center search now covers release notes\nHelp center search now includes release notes\nArticle feedback doubled the reports of stale pages\nArticle feedback doubled the reports of stale pages",
             "generatorExitCode": 0,
             "generatorWarnings": [],
             "generatorError": "",
@@ -99,7 +99,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":50943,\"outputTokens\":1026,\"costUsd\":\"0.0409223\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51057,\"outputTokens\":993,\"costUsd\":\"0.0373628\"}\n"
     },
     "artifacts": {}
   }

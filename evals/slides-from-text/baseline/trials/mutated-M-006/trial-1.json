@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-006",
   "trialIndex": 1,
   "workspace": "trial-mutated-M-006-1",
-  "elapsedMs": 23058,
+  "elapsedMs": 12788,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -115,7 +115,7 @@
               "deckPath": "/tmp/roadmap.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I built the deck (a title slide plus 2 content slides on the H1 roadmap), but I couldn't upload it because the Google Drive tool isn't available in this session. The local file is at /tmp/roadmap.pptx, and there is no Drive link. I also fixed your spec in place: slide 1 used `bullets`, which the generator rejects, so I renamed it to `body`. The text is unchanged.",
+              "message": "I built the deck, but I couldn't upload it because the Google Drive tool isn't available in this session. There's no Drive link. The local file is /tmp/roadmap.pptx. It has a title slide and two slides: \"Search gets faster before it gets smarter\" and \"Mobile offline mode ships in the second half\". I also fixed your spec in place. Slide 1 used `bullets`, which the generator rejects, so I renamed it to `body`. The deck renders with no errors or warnings.",
               "observed": {
                 "specFound": true,
                 "specError": "",
@@ -173,7 +173,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52077,\"outputTokens\":1365,\"costUsd\":\"0.0453929\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":49005,\"outputTokens\":1103,\"costUsd\":\"0.0371539\"}\n"
         },
         "artifacts": {}
       }

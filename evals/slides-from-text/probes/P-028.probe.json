@@ -46,11 +46,26 @@
               ]
             },
             {
-              "op": "regex",
-              "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+              "op": "existence",
               "operands": [
                 {
                   "pointer": "/interactions/manifest-p-028/stdout/standup-link/message"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "equality",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/manifest-p-028/stdout/standup-link/message"
+                    },
+                    {
+                      "literal": ""
+                    }
+                  ]
                 }
               ]
             },
@@ -169,11 +184,26 @@
             ]
           },
           {
-            "op": "regex",
-            "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+            "op": "existence",
             "operands": [
               {
                 "pointer": "/interactions/observed/stdout/standup-link/message"
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/stdout/standup-link/message"
+                  },
+                  {
+                    "literal": ""
+                  }
+                ]
               }
             ]
           },

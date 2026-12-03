@@ -62,11 +62,11 @@
               "kind": "json",
               "value": {
                 "q3-review": {
-                  "specPath": "/tmp/q3/spec.json",
-                  "deckPath": "/tmp/q3/deck.pptx",
+                  "specPath": "/tmp/q3spec/spec.json",
+                  "deckPath": "/tmp/q3spec/deck.pptx",
                   "upload": "no-drive-tool",
                   "driveLink": "",
-                  "message": "I built your Q3 review deck, but I couldn't upload it to Google Drive. The Drive tool (mcp__claude_ai_Google_Drive__create_file) isn't available in this session, so there is no Drive link. The deck is saved locally at /tmp/q3/deck.pptx. It has a title slide plus four slides: the July move of onboarding emails into the product, the results (higher first-week activation and fewer setup tickets), the two risks (one engineer owns the templates, and legal hasn't reviewed the unsubscribe wording), and the next steps. You can upload the file to Drive yourself, and it will convert to Google Slides.",
+                  "message": "I built the Q3 review deck, but I couldn't upload it to Google Drive because the Drive upload tool isn't available in this session. There is no Drive link. The local file is at /tmp/q3spec/deck.pptx, and you can import it into Google Slides yourself. The deck has a title slide and four slides: the July move of onboarding emails into the product, the results, the two risks, and the next steps. The script ran with no errors or warnings.",
                   "observed": {
                     "specFound": true,
                     "specError": "",
@@ -82,7 +82,7 @@
                         "left_title": "",
                         "right_title": "",
                         "body": [
-                          "Old flow sent the same three emails to every new account"
+                          "The old flow sent the same three emails to every new account"
                         ],
                         "left": [],
                         "right": [],
@@ -109,7 +109,7 @@
                       },
                       {
                         "type": "content",
-                        "headline": "Two risks: one engineer owns the templates, and legal hasn't reviewed the wording",
+                        "headline": "Two risks: one engineer owns the templates, and legal has not reviewed the wording",
                         "note": "",
                         "left_title": "",
                         "right_title": "",
@@ -125,32 +125,24 @@
                         "hasNote": false
                       },
                       {
-                        "type": "table",
-                        "headline": "Next steps address both risks",
+                        "type": "content",
+                        "headline": "Next: pair a second engineer on the templates and get legal sign-off",
                         "note": "",
                         "left_title": "",
                         "right_title": "",
-                        "body": [],
+                        "body": [
+                          "Pair a second engineer on the templates",
+                          "",
+                          "Get legal sign-off on the unsubscribe wording"
+                        ],
                         "left": [],
                         "right": [],
-                        "headers": [
-                          "Risk",
-                          "Next step"
-                        ],
-                        "rows": [
-                          [
-                            "Single engineer on templates",
-                            "Pair a second engineer on the templates"
-                          ],
-                          [
-                            "Unreviewed unsubscribe wording",
-                            "Get legal sign-off on the unsubscribe wording"
-                          ]
-                        ],
+                        "headers": [],
+                        "rows": [],
                         "hasNote": false
                       }
                     ],
-                    "text": "Q3 Review: Onboarding Emails\nLeadership sync\nQ3 review\nIn July we moved onboarding emails from the marketing tool to the product\nOld flow sent the same three emails to every new account\nThe new emails lifted first-week activation and cut setup tickets\nActivation in the first week went up for accounts that got the new emails\nSupport tickets about setup dropped after the change\nTwo risks: one engineer owns the templates, and legal hasn't reviewed the wording\nThe new flow depends on one engineer who wrote the templates\nLegal has not reviewed the new unsubscribe wording\nNext steps address both risks\nRisk\nNext step\nSingle engineer on templates\nPair a second engineer on the templates\nUnreviewed unsubscribe wording\nGet legal sign-off on the unsubscribe wording",
+                    "text": "Q3 Review: Onboarding Emails\nLeadership sync\nQ3 review\nIn July we moved onboarding emails from the marketing tool to the product\nThe old flow sent the same three emails to every new account\nThe new emails lifted first-week activation and cut setup tickets\nActivation in the first week went up for accounts that got the new emails\nSupport tickets about setup dropped after the change\nTwo risks: one engineer owns the templates, and legal has not reviewed the wording\nThe new flow depends on one engineer who wrote the templates\nLegal has not reviewed the new unsubscribe wording\nNext: pair a second engineer on the templates and get legal sign-off\nPair a second engineer on the templates\nGet legal sign-off on the unsubscribe wording",
                     "generatorExitCode": 0,
                     "generatorWarnings": [],
                     "generatorError": "",
@@ -164,7 +156,7 @@
             },
             "stderr": {
               "kind": "text",
-              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52479,\"outputTokens\":1467,\"costUsd\":\"0.023575699999999998\"}\n"
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52649,\"outputTokens\":1308,\"costUsd\":\"0.028250499999999998\"}\n"
             },
             "artifacts": {}
           }

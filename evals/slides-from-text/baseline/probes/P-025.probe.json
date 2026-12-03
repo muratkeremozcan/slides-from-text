@@ -8,7 +8,7 @@
   "systemId": "slides-from-text",
   "implementationDigest": "sha256:7fcebf1cde74ee375171d7a5ca9e554914581c4ce0f4bfd41a6345a989d2f398",
   "artifactDigest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9",
-  "commitDigest": "sha256:fbfa2995f86e008dda4a20c8056030226cc54b58137a736625d1d5ef5dc4072a",
+  "commitDigest": "sha256:6a0af7daf3ade020316f047787c527519b87ef61da0d28db5527827b34bb298b",
   "rationale": "Exercise B-005 with one exact SKILL.md replacement. The spec the final deck came from still makes the generator print a warning.",
   "qualification": {
     "route": "controlled-mutation",
@@ -23,15 +23,15 @@
     "expectedObservableFailure": "The spec the final deck came from still makes the generator print a warning.",
     "baselinePassEvidence": {
       "storage": "public",
-      "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-025/baseline-pass.json",
+      "path": "runs/20261203T205318417Z-56950baf/qualification/P-025/baseline-pass.json",
       "privateRef": null,
-      "digest": "sha256:329ef0f4b3e7ebd70aa20fd02f73de8a7d4cb2e3c5cbb736edbf250ae241d1ca"
+      "digest": "sha256:ffb7d8cd24870bfa817dd213b6e75f6d1974373613024b6bfb172db9e9f2ec62"
     },
     "mutatedFailEvidence": {
       "storage": "public",
-      "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-025/mutated-fail.json",
+      "path": "runs/20261203T205318417Z-56950baf/qualification/P-025/mutated-fail.json",
       "privateRef": null,
-      "digest": "sha256:da2867816b0557a18ea4c8db9aebaf3f90eef4995e9bbbd499c50e230c230a17"
+      "digest": "sha256:e6b1d60a6635400cd9fe8fc3cefb2961a6ece5d05bf9c62fceedb6610fcb5ea8"
     },
     "rollbackVerified": true
   },
@@ -45,9 +45,9 @@
       "oracleEvidence": [
         {
           "storage": "public",
-          "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-025/mutated-fail.json",
+          "path": "runs/20261203T205318417Z-56950baf/qualification/P-025/mutated-fail.json",
           "privateRef": null,
-          "digest": "sha256:da2867816b0557a18ea4c8db9aebaf3f90eef4995e9bbbd499c50e230c230a17"
+          "digest": "sha256:e6b1d60a6635400cd9fe8fc3cefb2961a6ece5d05bf9c62fceedb6610fcb5ea8"
         }
       ],
       "source": "controlled-mutation",

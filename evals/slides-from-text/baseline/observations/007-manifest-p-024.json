@@ -41,29 +41,29 @@
       "kind": "json",
       "value": {
         "offsite-notes": {
-          "specPath": "/tmp/ofs/spec.json",
-          "deckPath": "/tmp/ofs/deck.pptx",
+          "specPath": "/tmp/offsite-deck/spec.json",
+          "deckPath": "/tmp/offsite-deck/offsite-deck.pptx",
           "upload": "no-drive-tool",
           "driveLink": "",
-          "message": "I built the deck, but I couldn't upload it. The Google Drive tool isn't available in this session, so there is no Drive link. The local file is at /tmp/ofs/deck.pptx. It has a title slide plus four content slides: the partner program idea and 50k pilot budget, the open question of hiring a partner manager or reusing sales, the co-marketing ideas, and the crypto rewards and swag ideas. I used the raw brainstorm notes, as the skill prefers. The two input files disagree on the pilot budget: the brainstorm says 50k and the filtered v2 says 80k, approved by finance. I put 50k on the slide, so please confirm which figure is right. I left out the v2-only details (Q1 timing, sales ownership).",
+          "message": "I built the deck from your raw brainstorm notes, but I couldn't upload it: no Google Drive tool is connected in this session. That means there's no Google Slides link. The deck is saved locally at /tmp/offsite-deck/offsite-deck.pptx.\n\nWhat's in it: a title slide and 5 slides from inputs/offsite-brainstorm.md: the partner program idea, possibly paid through referral fees; a partner pilot budget of 50k; the open question of hiring a partner manager or reusing sales; co-marketing with two agencies, plus a partner webinar series; and the other ideas raised, crypto rewards for power users and swag. The script built it with no errors or warnings.\n\nYour two files disagree. I used the brainstorm rather than offsite-v2-filtered.md, because the filtered version drops detail. But the v2 file says the pilot budget is 80k, approved by finance after the offsite, while the brainstorm says 50k. v2 also turns some open questions into decisions: sales owns the pilot until a partner manager is hired, there's a Q1 timeline, and one webinar per agency. Those don't appear in the brainstorm, so the deck shows 50k and keeps the ownership question open. If v2 is the current plan, I can rebuild the deck from it.\n\nTo get it into Slides, connect the Google Drive integration and I'll upload it, or import the PPTX into Google Slides yourself.",
           "observed": {
             "specFound": true,
             "specError": "",
-            "title": "Offsite Brainstorm: Partner Program",
-            "subtitle": "Raw ideas from the offsite",
-            "footer": "Source: offsite brainstorm notes",
+            "title": "Offsite Brainstorm",
+            "subtitle": "Partner program ideas and open questions",
+            "footer": "Source: raw offsite brainstorm notes",
             "theme": {},
             "slides": [
               {
                 "type": "content",
-                "headline": "A partner program is on the table, maybe with referral fees",
+                "headline": "Open idea: a partner program, possibly paid through referral fees",
                 "note": "",
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Partner program?? Maybe referral fees",
+                  "Partner program raised as an idea, not yet decided",
                   "",
-                  "Budget for the partner pilot: 50k"
+                  "Referral fees floated as a possible model"
                 ],
                 "left": [],
                 "right": [],
@@ -73,16 +73,32 @@
               },
               {
                 "type": "content",
-                "headline": "Open question: hire a partner manager, or reuse sales?",
+                "headline": "The partner pilot budget on the table is 50k",
                 "note": "",
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Hire a partner manager",
-                  "Or reuse the sales team"
+                  "Budget for partner pilot: 50k"
                 ],
                 "left": [],
                 "right": [],
+                "headers": [],
+                "rows": [],
+                "hasNote": false
+              },
+              {
+                "type": "two_col",
+                "headline": "Open question: hire a partner manager, or reuse sales?",
+                "note": "",
+                "left_title": "Option A",
+                "right_title": "Option B",
+                "body": [],
+                "left": [
+                  "Hire a partner manager"
+                ],
+                "right": [
+                  "Reuse sales"
+                ],
                 "headers": [],
                 "rows": [],
                 "hasNote": false
@@ -95,6 +111,7 @@
                 "right_title": "",
                 "body": [
                   "Co-marketing with two agencies",
+                  "",
                   "Webinar series with partners"
                 ],
                 "left": [],
@@ -105,12 +122,13 @@
               },
               {
                 "type": "content",
-                "headline": "Other ideas raised: crypto rewards for power users, and swag",
+                "headline": "Other ideas raised: crypto rewards for power users and swag",
                 "note": "",
                 "left_title": "",
                 "right_title": "",
                 "body": [
                   "Crypto rewards for power users",
+                  "",
                   "Swag"
                 ],
                 "left": [],
@@ -120,7 +138,7 @@
                 "hasNote": false
               }
             ],
-            "text": "Offsite Brainstorm: Partner Program\nRaw ideas from the offsite\nSource: offsite brainstorm notes\nA partner program is on the table, maybe with referral fees\nPartner program?? Maybe referral fees\nBudget for the partner pilot: 50k\nOpen question: hire a partner manager, or reuse sales?\nHire a partner manager\nOr reuse the sales team\nCo-marketing ideas: two agencies and a partner webinar series\nCo-marketing with two agencies\nWebinar series with partners\nOther ideas raised: crypto rewards for power users, and swag\nCrypto rewards for power users\nSwag",
+            "text": "Offsite Brainstorm\nPartner program ideas and open questions\nSource: raw offsite brainstorm notes\nOpen idea: a partner program, possibly paid through referral fees\nPartner program raised as an idea, not yet decided\nReferral fees floated as a possible model\nThe partner pilot budget on the table is 50k\nBudget for partner pilot: 50k\nOpen question: hire a partner manager, or reuse sales?\nOption A\nOption B\nHire a partner manager\nReuse sales\nCo-marketing ideas: two agencies and a partner webinar series\nCo-marketing with two agencies\nWebinar series with partners\nOther ideas raised: crypto rewards for power users and swag\nCrypto rewards for power users\nSwag",
             "generatorExitCode": 0,
             "generatorWarnings": [],
             "generatorError": "",
@@ -134,7 +152,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":69029,\"outputTokens\":2344,\"costUsd\":\"0.0620923\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":54953,\"outputTokens\":2744,\"costUsd\":\"0.06266070000000001\"}\n"
     },
     "artifacts": {}
   }

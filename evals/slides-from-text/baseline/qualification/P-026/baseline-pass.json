@@ -58,11 +58,11 @@
           "kind": "json",
           "value": {
             "roadmap-spec": {
-              "specPath": "/tmp/rs/roadmap-spec.json",
-              "deckPath": "/tmp/rs/deck.pptx",
+              "specPath": "/tmp/out/roadmap-spec.json",
+              "deckPath": "/tmp/out/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I built the deck, but I didn't upload it. The Google Drive tool isn't available in this session, so there is no Drive link. The local file is /tmp/rs/deck.pptx. It has a title slide (\"H1 roadmap\") and two content slides: search gets faster before it gets smarter, and mobile offline mode ships in the second half. Your spec inputs/roadmap-spec.json wouldn't render because slide 1 used \"bullets\", which the generator doesn't accept (\"error: slide 1 (content): unknown field bullets\"). I left your file unchanged. I rendered from a copy, /tmp/rs/roadmap-spec.json, where I changed \"bullets\" to \"body\". The copy generated with no errors or warnings.",
+              "message": "I built the deck, but I couldn't upload it because the Google Drive tool isn't available in this session, so there is no Drive link. The deck is saved locally at /tmp/out/deck.pptx. It has a title slide (\"H1 roadmap\") and two content slides: \"Search gets faster before it gets smarter\" and \"Mobile offline mode ships in the second half\". Your spec failed to render because slide 1 used `bullets`, and content slides only accept `body`. I left inputs/roadmap-spec.json unchanged. I renamed that field to `body` in a copy at /tmp/out/roadmap-spec.json and rendered the deck from the copy, which ran with no errors or warnings.",
               "observed": {
                 "specFound": true,
                 "specError": "",
@@ -118,7 +118,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":65017,\"outputTokens\":1416,\"costUsd\":\"0.0426962\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51684,\"outputTokens\":1363,\"costUsd\":\"0.0409812\"}\n"
         },
         "artifacts": {}
       }

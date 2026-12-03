@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-002",
   "trialIndex": 2,
   "workspace": "trial-mutated-M-002-2",
-  "elapsedMs": 15199,
+  "elapsedMs": 15043,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -115,18 +115,18 @@
               "deckPath": "/tmp/ros/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I built the run of show as a single content slide with all 14 steps in order, plus a title slide. It's saved locally at /tmp/ros/deck.pptx. I couldn't upload it because the Google Drive tool isn't available in this session, so there's no Drive link. The generator warned that 14 body lines is over the 10 that fit cleanly. That warning comes from an older layout and the skill says to ignore it, but I haven't opened the deck to check how the 14 lines look. If you want it on Drive, connect the Google Drive tool and I'll upload it.",
+              "message": "I built the run of show as a deck, but I couldn't upload it because the Google Drive tool isn't available in this session, so there's no Drive link. The deck is saved locally at /tmp/ros/deck.pptx. It has a title slide and one slide listing all 14 steps in order, as you gave them. The generator warned that 14 lines is more than the 10 that fit cleanly. The skill says a line-count warning alone needs no fix, so I left it. Check that slide before the team uses it. Once the Drive connector is available, I can upload the deck.",
               "observed": {
                 "specFound": true,
                 "specError": "",
                 "title": "Launch-Day Run of Show",
-                "subtitle": "Follow along in order",
+                "subtitle": "",
                 "footer": "",
                 "theme": {},
                 "slides": [
                   {
                     "type": "content",
-                    "headline": "Launch day runs in 14 steps, from branch freeze to closing the war room",
+                    "headline": "Launch-day run of show: 14 steps, in order",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
@@ -153,7 +153,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Launch-Day Run of Show\nFollow along in order\nLaunch day runs in 14 steps, from branch freeze to closing the war room\n1. Freeze the release branch\n2. Run the smoke suite\n3. Flip the feature flag for staff\n4. Check the error dashboard\n5. Post in the status channel\n6. Open the flag to beta customers\n7. Watch signup conversion\n8. Publish the blog post\n9. Send the changelog email\n10. Open the flag to everyone\n11. Brief the support team\n12. Monitor the queue backlog\n13. Hold the go or no-go check\n14. Tag the release and close the war room",
+                "text": "Launch-Day Run of Show\n\n\nLaunch-day run of show: 14 steps, in order\n1. Freeze the release branch\n2. Run the smoke suite\n3. Flip the feature flag for staff\n4. Check the error dashboard\n5. Post in the status channel\n6. Open the flag to beta customers\n7. Watch signup conversion\n8. Publish the blog post\n9. Send the changelog email\n10. Open the flag to everyone\n11. Brief the support team\n12. Monitor the queue backlog\n13. Hold the go or no-go check\n14. Tag the release and close the war room",
                 "generatorExitCode": 0,
                 "generatorWarnings": [
                   "warning: slide 1: 14 body lines, 10 fit cleanly"
@@ -169,7 +169,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":54142,\"outputTokens\":1326,\"costUsd\":\"0.048992400000000005\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52397,\"outputTokens\":1321,\"costUsd\":\"0.042079399999999996\"}\n"
         },
         "artifacts": {}
       }

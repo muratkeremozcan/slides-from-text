@@ -42,10 +42,10 @@
       "value": {
         "roadmap-spec": {
           "specPath": "inputs/roadmap-spec.json",
-          "deckPath": "/tmp/out/deck.pptx",
+          "deckPath": "/tmp/rs-out/roadmap.pptx",
           "upload": "no-drive-tool",
           "driveLink": "",
-          "message": "The deck is built, but I couldn't upload it because the Google Drive tool isn't available in this session. It's saved locally at /tmp/out/deck.pptx, and there is no Drive link. The deck is a title slide plus 2 content slides on the H1 roadmap. I fixed your spec in place: slide 1 used `bullets`, which the generator doesn't accept, so I changed it to `body`. It now renders with no errors or warnings.",
+          "message": "I built your 'H1 roadmap' deck: a title slide plus two content slides (search speed before ranking, and mobile offline mode in the second half). I couldn't upload it to Google Drive because the Drive tool (mcp__claude_ai_Google_Drive__create_file) isn't connected in this session, so there's no Drive link. The deck is saved at /tmp/rs-out/roadmap.pptx.\n\nI changed one thing in your spec: the first slide used a \"bullets\" field, which the generator doesn't accept (\"error: slide 1 (content): unknown field bullets; content slides take body, headline, note, type\"). I renamed it to \"body\" in inputs/roadmap-spec.json, so your file still matches the deck. The deck then rendered with no errors or warnings. To get it into Google Slides, connect Google Drive and run this again, or upload the .pptx yourself.",
           "observed": {
             "specFound": true,
             "specError": "",
@@ -103,7 +103,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51902,\"outputTokens\":1214,\"costUsd\":\"0.0435339\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":68871,\"outputTokens\":2148,\"costUsd\":\"0.0554638\"}\n"
     },
     "artifacts": {}
   }

@@ -62,26 +62,25 @@
               "deckPath": "/tmp/offsite-deck/offsite-brainstorm.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I made the deck from your offsite notes but couldn't upload it to Google Drive. The Google Drive tool isn't connected in this session, so there's no Slides link. The PowerPoint file is at /tmp/offsite-deck/offsite-brainstorm.pptx and the spec it was built from is at /tmp/offsite-deck/spec.json.\n\nIt's a title slide and 5 content slides: the partner program idea (maybe with referral fees), the 50k pilot budget, the open question of hiring a partner manager or reusing sales, the co-marketing and webinar ideas, and the other ideas (crypto rewards and swag).\n\nYour two notes files disagree, so check this before sharing: I built the deck from the raw brainstorm (offsite-brainstorm.md), not the filtered v2. The raw notes say the pilot budget is 50k. The v2 notes say 80k, approved by finance after the offsite. The v2 notes also settle things the raw notes leave open: Sales owns the pilot until a partner manager is hired, the pilot runs in Q1, and there's one webinar per agency. The deck keeps those as open questions, as in the raw notes. If the v2 decisions are final, I can rebuild the deck from them.\n\nTo get it into Slides, connect Google Drive and I'll upload it, or import the .pptx into Drive yourself.",
+              "message": "I made the deck, but I couldn't upload it to Google Drive because the Drive tool isn't connected in this session. So there's no Slides link yet. The PPTX is saved locally at /tmp/offsite-deck/offsite-brainstorm.pptx and was built from /tmp/offsite-deck/spec.json. It has a title slide and 5 content slides: whether to start a partner program (referral fees as one option), the 50k pilot budget, hiring a partner manager vs. reusing sales, partner marketing ideas (co-marketing with two agencies and a webinar series), and other ideas (crypto rewards and swag).\n\nPlease check one thing first. The skill says to build from the raw notes when there's also a filtered version, so I used offsite-brainstorm.md. But offsite-v2-filtered.md doesn't just trim the notes; it disagrees with them. It says the pilot budget is 80k, approved by finance after the offsite (the raw notes say 50k). It also says the pilot runs in Q1, sales owns it until a partner manager is hired (the raw notes leave this open), and there's one webinar per agency. If v2 has the decisions you want to present, tell me and I'll rebuild the deck from it. To get it into Drive, connect the Google Drive connector and I'll upload it as native Google Slides, or import the PPTX yourself.",
               "observed": {
                 "specFound": true,
                 "specError": "",
-                "title": "Offsite Brainstorm",
-                "subtitle": "Ideas and open questions from the offsite",
-                "footer": "Source: raw offsite brainstorm notes",
+                "title": "Offsite Brainstorm: Partners & Growth Ideas",
+                "subtitle": "Raw ideas and open questions from the offsite",
+                "footer": "Source: offsite brainstorm notes (raw)",
                 "theme": {},
                 "slides": [
                   {
                     "type": "content",
-                    "headline": "A partner program is on the table, possibly with referral fees",
+                    "headline": "Open question: should we start a partner program?",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Partner program?",
-                      "Referral fees: a possible model",
+                      "Partner program floated as an idea, not yet decided",
                       "",
-                      "Still an open idea, not a decision"
+                      "Possible mechanism: referral fees"
                     ],
                     "left": [],
                     "right": [],
@@ -91,7 +90,7 @@
                   },
                   {
                     "type": "content",
-                    "headline": "The partner pilot has a 50k budget",
+                    "headline": "A partner pilot was budgeted at 50k",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
@@ -115,7 +114,7 @@
                       "Hire a partner manager"
                     ],
                     "right": [
-                      "Reuse sales"
+                      "Reuse the sales team"
                     ],
                     "headers": [],
                     "rows": [],
@@ -156,7 +155,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Offsite Brainstorm\nIdeas and open questions from the offsite\nSource: raw offsite brainstorm notes\nA partner program is on the table, possibly with referral fees\nPartner program?\nReferral fees: a possible model\nStill an open idea, not a decision\nThe partner pilot has a 50k budget\nBudget for partner pilot: 50k\nOpen question: hire a partner manager, or reuse sales?\nOption A\nOption B\nHire a partner manager\nReuse sales\nPartner marketing ideas: agency co-marketing and a webinar series\nCo-marketing with two agencies\nWebinar series with partners\nOther ideas raised: crypto rewards for power users, and swag\nCrypto rewards for power users\nSwag",
+                "text": "Offsite Brainstorm: Partners & Growth Ideas\nRaw ideas and open questions from the offsite\nSource: offsite brainstorm notes (raw)\nOpen question: should we start a partner program?\nPartner program floated as an idea, not yet decided\nPossible mechanism: referral fees\nA partner pilot was budgeted at 50k\nBudget for partner pilot: 50k\nOpen question: hire a partner manager, or reuse sales?\nOption A\nOption B\nHire a partner manager\nReuse the sales team\nPartner marketing ideas: agency co-marketing and a webinar series\nCo-marketing with two agencies\nWebinar series with partners\nOther ideas raised: crypto rewards for power users, and swag\nCrypto rewards for power users\nSwag",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -170,7 +169,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":54839,\"outputTokens\":2203,\"costUsd\":\"0.0567557\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":69793,\"outputTokens\":2912,\"costUsd\":\"0.092333\"}\n"
         },
         "artifacts": {}
       }

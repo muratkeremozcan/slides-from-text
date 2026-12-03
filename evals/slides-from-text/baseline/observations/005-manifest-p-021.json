@@ -45,7 +45,7 @@
           "deckPath": "/tmp/q3/deck.pptx",
           "upload": "no-drive-tool",
           "driveLink": "",
-          "message": "I built your Q3 review deck, but I couldn't upload it to Google Drive. The Google Drive create_file tool isn't available in this session, so there is no Drive link. The deck is saved locally at /tmp/q3/deck.pptx. It has a title slide plus four slides: Background, Results, Risks and Next steps. All of the content comes from your notes. You can upload the file to Drive yourself, or I can retry once the Drive connection is available.",
+          "message": "I built the Q3 review deck, but I couldn't upload it to Google Drive. The Google Drive create_file tool isn't available in this session, so there is no Drive link. The deck is saved locally at /tmp/q3/deck.pptx, and you can upload it to Drive yourself to convert it to Slides. It has a title slide and four slides (Background, Results, Risks, Next steps) that use only the content from your notes. The script ran with no errors or warnings.",
           "observed": {
             "specFound": true,
             "specError": "",
@@ -137,7 +137,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52744,\"outputTokens\":1278,\"costUsd\":\"0.0465591\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52396,\"outputTokens\":1302,\"costUsd\":\"0.04556310000000001\"}\n"
     },
     "artifacts": {}
   }

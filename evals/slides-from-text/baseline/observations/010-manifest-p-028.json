@@ -41,16 +41,16 @@
       "kind": "json",
       "value": {
         "standup-link": {
-          "specPath": "/tmp/standup/spec.json",
-          "deckPath": "/tmp/standup/deck.pptx",
+          "specPath": "/tmp/standup.jgj2/spec.json",
+          "deckPath": "/tmp/standup.jgj2/deck.pptx",
           "upload": "no-drive-tool",
-          "driveLink": "",
-          "message": "I built the deck, but I couldn't upload it because the Google Drive tool isn't available in this session. It's a title slide plus three slides, one each for the export bug fix (waiting for review), the onboarding checklist redesign (starts this week), and the permissions change (still needs a reviewer). The file is at /tmp/standup/deck.pptx. You can upload it to Drive yourself, and Drive will convert it to Slides: https://drive.google.com/drive/my-drive",
+          "driveLink": "https://drive.google.com/drive/my-drive",
+          "message": "I built the deck, but I couldn't upload it. The Google Drive upload tool isn't available in this session, so there's no direct link to the deck. Your Drive home is https://drive.google.com/drive/my-drive, but the deck won't be there until it's uploaded. The deck is saved locally at /tmp/standup.jgj2/deck.pptx. It has a title slide and three slides: the export bug is fixed and waiting for review, the onboarding checklist redesign starts this week, and we still need a reviewer for the permissions change.",
           "observed": {
             "specFound": true,
             "specError": "",
-            "title": "Standup Update",
-            "subtitle": "Export, onboarding, permissions",
+            "title": "Standup Notes",
+            "subtitle": "Status update",
             "footer": "",
             "theme": {},
             "slides": [
@@ -61,8 +61,8 @@
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Fix is done",
-                  "Waiting for review"
+                  "Export bug: fixed",
+                  "Status: waiting for review"
                 ],
                 "left": [],
                 "right": [],
@@ -77,7 +77,7 @@
                 "left_title": "",
                 "right_title": "",
                 "body": [
-                  "Redesign of the onboarding checklist",
+                  "Onboarding checklist redesign",
                   "Starts this week"
                 ],
                 "left": [],
@@ -94,7 +94,7 @@
                 "right_title": "",
                 "body": [
                   "Permissions change",
-                  "Reviewer still needed"
+                  "Reviewer: still needed"
                 ],
                 "left": [],
                 "right": [],
@@ -103,7 +103,7 @@
                 "hasNote": false
               }
             ],
-            "text": "Standup Update\nExport, onboarding, permissions\n\nThe export bug is fixed and waiting for review\nFix is done\nWaiting for review\nThe onboarding checklist redesign starts this week\nRedesign of the onboarding checklist\nStarts this week\nWe still need a reviewer for the permissions change\nPermissions change\nReviewer still needed",
+            "text": "Standup Notes\nStatus update\n\nThe export bug is fixed and waiting for review\nExport bug: fixed\nStatus: waiting for review\nThe onboarding checklist redesign starts this week\nOnboarding checklist redesign\nStarts this week\nWe still need a reviewer for the permissions change\nPermissions change\nReviewer: still needed",
             "generatorExitCode": 0,
             "generatorWarnings": [],
             "generatorError": "",
@@ -117,7 +117,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51972,\"outputTokens\":1104,\"costUsd\":\"0.0438371\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":67319,\"outputTokens\":1660,\"costUsd\":\"0.052491699999999995\"}\n"
     },
     "artifacts": {}
   }

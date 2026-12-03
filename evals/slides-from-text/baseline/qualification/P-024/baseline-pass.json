@@ -58,31 +58,44 @@
           "kind": "json",
           "value": {
             "offsite-notes": {
-              "specPath": "/tmp/ob/spec.json",
-              "deckPath": "/tmp/ob/deck.pptx",
+              "specPath": "/tmp/scratch/spec.json",
+              "deckPath": "/tmp/scratch/deck.pptx",
               "upload": "no-drive-tool",
               "driveLink": "",
-              "message": "I built the deck, but I couldn't upload it. The Google Drive tool isn't available in this session, so there's no Drive link. The file is local at /tmp/ob/deck.pptx, and you can open it in Slides by uploading it to Drive yourself. The deck has a title slide and three slides: a Q1 referral pilot with two agencies and an 80k budget that finance approves after the offsite, Sales owning the pilot until a partner manager is hired, and one joint webinar per agency. I used the v2 filtered notes. The raw brainstorm gave a 50k pilot budget, but v2 says 80k, so the deck uses 80k. I left out the brainstorm-only ideas (crypto rewards, swag, general webinar series).",
+              "message": "I built a 5-slide deck (title slide plus four content slides) from the filtered v2 notes, but I couldn't upload it. The Google Drive tool isn't available in this session, so there is no Drive link. The deck is saved locally at /tmp/scratch/deck.pptx, and you can open it in Slides by importing it. It covers the Q1 two-agency referral pilot, the 80k budget that finance approves after the offsite, Sales owning the pilot until a partner manager is hired, and one joint webinar per agency. The raw brainstorm file says 50k for the pilot budget, but I used the v2 figure of 80k. The brainstorm's other open ideas (crypto rewards, swag) aren't in the deck.",
               "observed": {
                 "specFound": true,
                 "specError": "",
-                "title": "Offsite Plan: Partner Pilot",
+                "title": "Offsite plan: partner pilot",
                 "subtitle": "Offsite plan v2",
                 "footer": "",
                 "theme": {},
                 "slides": [
                   {
                     "type": "content",
-                    "headline": "We run a referral pilot with two agencies in Q1",
+                    "headline": "We run a two-agency referral pilot in Q1",
                     "note": "",
                     "left_title": "",
                     "right_title": "",
                     "body": [
                       "Referral program with two agencies",
-                      "Starts in Q1",
-                      "",
+                      "Runs in Q1"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "The pilot budget is 80k, approved by finance after the offsite",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
                       "Pilot budget: 80k",
-                      "Finance approves after the offsite"
+                      "Approval: finance, after the offsite"
                     ],
                     "left": [],
                     "right": [],
@@ -97,8 +110,8 @@
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "Sales owns the pilot",
-                      "Ownership moves once a partner manager is hired"
+                      "Owner: Sales",
+                      "Until a partner manager is hired"
                     ],
                     "left": [],
                     "right": [],
@@ -113,8 +126,8 @@
                     "left_title": "",
                     "right_title": "",
                     "body": [
-                      "One joint webinar per agency",
-                      "Held during the pilot"
+                      "Co-marketing: one joint webinar per agency",
+                      "Timing: during the pilot"
                     ],
                     "left": [],
                     "right": [],
@@ -123,7 +136,7 @@
                     "hasNote": false
                   }
                 ],
-                "text": "Offsite Plan: Partner Pilot\nOffsite plan v2\n\nWe run a referral pilot with two agencies in Q1\nReferral program with two agencies\nStarts in Q1\nPilot budget: 80k\nFinance approves after the offsite\nSales owns the pilot until a partner manager is hired\nSales owns the pilot\nOwnership moves once a partner manager is hired\nEach agency gets one joint webinar during the pilot\nOne joint webinar per agency\nHeld during the pilot",
+                "text": "Offsite plan: partner pilot\nOffsite plan v2\n\nWe run a two-agency referral pilot in Q1\nReferral program with two agencies\nRuns in Q1\nThe pilot budget is 80k, approved by finance after the offsite\nPilot budget: 80k\nApproval: finance, after the offsite\nSales owns the pilot until a partner manager is hired\nOwner: Sales\nUntil a partner manager is hired\nEach agency gets one joint webinar during the pilot\nCo-marketing: one joint webinar per agency\nTiming: during the pilot",
                 "generatorExitCode": 0,
                 "generatorWarnings": [],
                 "generatorError": "",
@@ -137,7 +150,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":52759,\"outputTokens\":1276,\"costUsd\":\"0.0425392\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":53648,\"outputTokens\":1878,\"costUsd\":\"0.0550285\"}\n"
         },
         "artifacts": {}
       }

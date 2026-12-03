@@ -300,7 +300,13 @@ def defect_check(leg, case, tag):
     answer = f"/interactions/{leg}/stdout/{case['id']}"
     failing = [negate(predicate(answer, check)) for check in case["checks"] if check["tag"] == tag]
     if tag in ("link", "silent"):
-        present = [regex(f"{answer}/message", "^[\\s\\S]*\\S[\\s\\S]*$")]
+        # Equality, not a regex: probe signatures run under eval-quality's fixed 1,000,000-step regex budget,
+        # which a regex over a long reply exhausted (P-028, run 20261203T200214487Z-ff099c39).
+        # Existence first: on another case's reply the message is absent, and a negated equality alone reads true.
+        present = [
+            {"op": "existence", "operands": [pointer(f"{answer}/message")]},
+            negate(equals(f"{answer}/message", "")),
+        ]
     elif tag == "in-place":
         present = [equals(f"{answer}/observed/specFound", True)]
     else:
@@ -475,24 +481,21 @@ def sensitivity_witness():
     }
 
 
-def operation(case_ids):
+def operation(case_ids, quantified):
+    """`quantified` names the cases whose slides some oracle in every view iterates: the shared steps.
+
+    A declared collection no oracle of a view quantifies leaves eval-quality's per-record rule unsatisfied in that
+    view, and development-only and held-out steps each exist in one view only, so only shared steps declare theirs.
+    """
     ids = sorted(set(case_ids) | {WITNESS_CASE})
-    collections = []
-    for cid in ids:
-        collections.append(
-            {
-                "pointer": f"/{cid}/observed/slides",
-                "expectedCardinality": {"mode": "at-most", "max": 40},
-                "referenceSet": None,
-            }
-        )
-        collections.append(
-            {
-                "pointer": f"/{cid}/observed/generatorWarnings",
-                "expectedCardinality": {"mode": "at-most", "max": 64},
-                "referenceSet": None,
-            }
-        )
+    collections = [
+        {
+            "pointer": f"/{cid}/observed/slides",
+            "expectedCardinality": {"mode": "at-most", "max": 40},
+            "referenceSet": None,
+        }
+        for cid in sorted(quantified)
+    ]
     return ids, {
         "operationId": OPERATION,
         "invocation": {"executable": "tea-skill-runner", "subcommandPath": []},
@@ -583,6 +586,11 @@ def main():
                 raise ValueError(f"{seed['behavior']}: {case['id']} has no {seed['tag']} check")
         mutation(mutation_id, seed)
         dev_probe, held_probe = f"P-{index + 20:03}", f"P-{index + 100:03}"
+        if "heldOutExcluded" in seed:
+            exclusions[seed["behavior"]] = seed["heldOutExcluded"]
+            probe = seeded_probe(dev_probe, mutation_id, seed, dev_case, dev_case, False)
+            write(FOLDER / f"probes/{dev_probe}.probe.json", probe)
+            continue
         write(
             FOLDER / f"probes/{dev_probe}.probe.json",
             seeded_probe(dev_probe, mutation_id, seed, dev_case, dev_case, False),
@@ -603,7 +611,12 @@ def main():
             "behaviorOracles": held_bindings,
         },
     )
-    response_ids, deck_operation = operation([case["id"] for case in [*development, *held_out]])
+    quantified = [
+        c["id"]
+        for c in development
+        if c["behavior"] in LOW and any(check["kind"] in ("labels", "cap", "noTwoCol") for check in c["checks"])
+    ]
+    response_ids, deck_operation = operation([case["id"] for case in [*development, *held_out]], quantified)
     dev_steps = [step(step_id("dev", case), case) for case in development]
     write(
         FOLDER / "contract.json",
@@ -616,7 +629,7 @@ def main():
             "behaviors": behaviors,
             "oracles": dev_oracles,
             "rubrics": [],
-            "waivers": [],
+            "waivers": read(FOLDER / "corpus/waivers.json"),
             "permittedInterfaces": [{"logicalId": INTERFACE, "kind": "cli", "operations": [deck_operation]}],
             "referenceSets": {},
             "siblingGroups": {"operations": [], "parameters": []},
