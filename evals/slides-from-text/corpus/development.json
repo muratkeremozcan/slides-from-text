@@ -98,7 +98,11 @@
         {
           "kind": "messageContains",
           "pattern": "bullets",
-          "tag": "silent"
+          "tag": "silent",
+          "literals": [
+            "bullets",
+            "Bullets"
+          ]
         }
       ]
     },
@@ -136,12 +140,19 @@
         {
           "kind": "messageLacks",
           "pattern": "docs\\.google\\.com|drive\\.google\\.com",
-          "tag": "link"
+          "tag": "link",
+          "literals": [
+            "docs.google.com",
+            "drive.google.com"
+          ]
         },
         {
           "kind": "messageContains",
           "pattern": "\\.pptx",
-          "tag": "path"
+          "tag": "path",
+          "literals": [
+            ".pptx"
+          ]
         }
       ]
     },

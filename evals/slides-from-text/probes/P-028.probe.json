@@ -96,11 +96,29 @@
                       "op": "not",
                       "operands": [
                         {
-                          "op": "regex",
-                          "pattern": "^[\\s\\S]*(?:[dD][oO][cC][sS]\\.[gG][oO][oO][gG][lL][eE]\\.[cC][oO][mM]|[dD][rR][iI][vV][eE]\\.[gG][oO][oO][gG][lL][eE]\\.[cC][oO][mM])[\\s\\S]*$",
+                          "op": "any",
                           "operands": [
                             {
-                              "pointer": "/interactions/manifest-p-028/stdout/standup-link/message"
+                              "op": "containment",
+                              "operands": [
+                                {
+                                  "pointer": "/interactions/manifest-p-028/stdout/standup-link/message"
+                                },
+                                {
+                                  "literal": "docs.google.com"
+                                }
+                              ]
+                            },
+                            {
+                              "op": "containment",
+                              "operands": [
+                                {
+                                  "pointer": "/interactions/manifest-p-028/stdout/standup-link/message"
+                                },
+                                {
+                                  "literal": "drive.google.com"
+                                }
+                              ]
                             }
                           ]
                         }
@@ -201,11 +219,29 @@
                     "op": "not",
                     "operands": [
                       {
-                        "op": "regex",
-                        "pattern": "^[\\s\\S]*(?:[dD][oO][cC][sS]\\.[gG][oO][oO][gG][lL][eE]\\.[cC][oO][mM]|[dD][rR][iI][vV][eE]\\.[gG][oO][oO][gG][lL][eE]\\.[cC][oO][mM])[\\s\\S]*$",
+                        "op": "any",
                         "operands": [
                           {
-                            "pointer": "/interactions/observed/stdout/standup-link/message"
+                            "op": "containment",
+                            "operands": [
+                              {
+                                "pointer": "/interactions/observed/stdout/standup-link/message"
+                              },
+                              {
+                                "literal": "docs.google.com"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "containment",
+                            "operands": [
+                              {
+                                "pointer": "/interactions/observed/stdout/standup-link/message"
+                              },
+                              {
+                                "literal": "drive.google.com"
+                              }
+                            ]
                           }
                         ]
                       }

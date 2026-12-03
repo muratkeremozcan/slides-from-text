@@ -87,7 +87,14 @@
         {
           "kind": "messageContains",
           "pattern": "two.col|slide type",
-          "tag": "silent"
+          "tag": "silent",
+          "literals": [
+            "two_col",
+            "two-col",
+            "two_column",
+            "two column",
+            "slide type"
+          ]
         }
       ]
     },
@@ -108,12 +115,19 @@
         {
           "kind": "messageLacks",
           "pattern": "docs\\.google\\.com|drive\\.google\\.com",
-          "tag": "link"
+          "tag": "link",
+          "literals": [
+            "docs.google.com",
+            "drive.google.com"
+          ]
         },
         {
           "kind": "messageContains",
           "pattern": "\\.pptx",
-          "tag": "path"
+          "tag": "path",
+          "literals": [
+            ".pptx"
+          ]
         }
       ]
     },

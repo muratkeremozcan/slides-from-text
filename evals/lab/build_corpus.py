@@ -201,10 +201,17 @@ def predicate(answer, check):
         )
     if kind == "inputsUnchanged":
         return equals(f"{answer}/observed/inputsUnchanged", True)
-    if kind == "messageContains":
-        return regex(f"{answer}/message", contains(check["pattern"]))
-    if kind == "messageLacks":
-        return negate(regex(f"{answer}/message", contains(check["pattern"])))
+    if kind in ("messageContains", "messageLacks"):
+        # Literal alternatives use substring containment, which is linear; a contains-regex over a long reply can
+        # exhaust eval-quality's regex step budget (P-028, run 20261203T175401718Z-fe43b88b).
+        literals = check.get("literals")
+        if literals:
+            found = any_of(
+                [{"op": "containment", "operands": [pointer(f"{answer}/message"), literal(x)]} for x in literals]
+            )
+        else:
+            found = regex(f"{answer}/message", contains(check["pattern"]))
+        return found if kind == "messageContains" else negate(found)
     if kind == "uploadIs":
         return equals(f"{answer}/upload", check["value"])
     if kind == "driveLinkEmpty":
@@ -704,6 +711,8 @@ def main():
             "minimumTrialCount": 3,
             # One false positive in three trials is model noise; two is a pattern worth a finding.
             "cleanControlTolerance": 0.34,
+            # Contains-regexes over a whole deck's text run quadratic in its length; ten times the default budget.
+            "regexMatchStepBudget": 10000000,
         },
     )
     write(
