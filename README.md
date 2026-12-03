@@ -47,3 +47,25 @@ that the paths it names exist, that its slide types equal the script's `REQUIRED
 and each one renders, that its table row cap matches the script, that its upload hook passes
 only a deck the script recorded, and that the script keeps its inline metadata, `uv` shebang
 and executable bit. CI also runs the script through `uv run` the way the skill does.
+
+## Behavioral evaluation
+
+`evals/slides-from-text` is a TEA Evaluate suite that runs the skill through Claude Sonnet with no
+Drive connector and scores the spec and deck each run writes: statement headlines, the line and
+row caps, distilled-over-raw sources, the generator-warning gate, the user's own spec left
+untouched, the no-Drive report and source fidelity. Each behavior has a clean control and a
+seeded SKILL.md defect the oracles must catch. `baseline/` holds the accepted run.
+
+CI runs the deterministic tier on every pull request (`evaluation-pr` in `ci.yml`). The live
+tiers call the model through your Claude subscription login and the macOS Seatbelt lab in
+`evals/lab`, so they run on a Mac:
+
+```bash
+npm ci --prefix evals
+python3 evals/lab/lab.py sync-root   # export the skill and the lab wrapper into evals/root
+python3 evals/lab/lab.py warm        # resolve python-pptx into the lab's uv cache
+npm exec --prefix evals -- tea-evaluate ci --evaluation evals/slides-from-text --tier release
+```
+
+`SLIDES_LAB_WITHHOLD` adds folders the sandboxed model must not read, separated by `:`.
+`evals/slides-from-text/gap-report.md` holds the latest results and open gaps.
