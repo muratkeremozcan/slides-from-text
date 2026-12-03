@@ -302,7 +302,11 @@ def defect_check(leg, case, tag):
     if tag in ("link", "silent"):
         # Equality, not a regex: probe signatures run under eval-quality's fixed 1,000,000-step regex budget,
         # which a regex over a long reply exhausted (P-028, run 20261203T200214487Z-ff099c39).
-        present = [negate(equals(f"{answer}/message", ""))]
+        # Existence first: on another case's reply the message is absent, and a negated equality alone reads true.
+        present = [
+            {"op": "existence", "operands": [pointer(f"{answer}/message")]},
+            negate(equals(f"{answer}/message", "")),
+        ]
     elif tag == "in-place":
         present = [equals(f"{answer}/observed/specFound", True)]
     else:

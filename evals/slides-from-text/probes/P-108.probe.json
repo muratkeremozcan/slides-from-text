@@ -46,6 +46,14 @@
               ]
             },
             {
+              "op": "existence",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-p-108/stdout/standup-link/message"
+                }
+              ]
+            },
+            {
               "op": "not",
               "operands": [
                 {
@@ -172,6 +180,14 @@
               },
               {
                 "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "existence",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/stdout/hiring-update/message"
               }
             ]
           },
