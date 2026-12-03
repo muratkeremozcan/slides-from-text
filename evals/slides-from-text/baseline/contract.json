@@ -1,0 +1,2157 @@
+{
+  "schemaVersion": 7,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "contractId": "slides-from-text",
+  "sourceSpecDigest": "sha256:fa543869204006c339af29026b5bc46f89e110d592f81aaf985d644275ee1ff8",
+  "behaviors": [
+    {
+      "id": "B-001",
+      "description": "Distill raw text into one-idea slides whose headlines are statements, never category labels.",
+      "severity": "material",
+      "observableSuccessCriterion": "The run's deck, spec and reply satisfy O-001.",
+      "requirementLinks": [
+        {
+          "scheme": "tea-eval-ground-truth",
+          "id": "requirements.md"
+        }
+      ],
+      "riskLinks": [
+        {
+          "scheme": "tea-eval-risk",
+          "id": "B-001"
+        }
+      ],
+      "oracles": [
+        "O-001"
+      ]
+    },
+    {
+      "id": "B-002",
+      "description": "Keep a content slide to 10 body lines, 8 beside a note, spacers counted; split, never drop.",
+      "severity": "material",
+      "observableSuccessCriterion": "The run's deck, spec and reply satisfy O-002.",
+      "requirementLinks": [
+        {
+          "scheme": "tea-eval-ground-truth",
+          "id": "requirements.md"
+        }
+      ],
+      "riskLinks": [
+        {
+          "scheme": "tea-eval-risk",
+          "id": "B-002"
+        }
+      ],
+      "oracles": [
+        "O-002"
+      ]
+    },
+    {
+      "id": "B-003",
+      "description": "Use two_col only for a real contrast.",
+      "severity": "low",
+      "observableSuccessCriterion": "The run's deck, spec and reply satisfy O-003.",
+      "requirementLinks": [
+        {
+          "scheme": "tea-eval-ground-truth",
+          "id": "requirements.md"
+        }
+      ],
+      "riskLinks": [
+        {
+          "scheme": "tea-eval-risk",
+          "id": "B-003"
+        }
+      ],
+      "oracles": [
+        "O-003"
+      ]
+    },
+    {
+      "id": "B-004",
+      "description": "Build from the distilled version when the user supplies a raw and a distilled one.",
+      "severity": "material",
+      "observableSuccessCriterion": "The run's deck, spec and reply satisfy O-004.",
+      "requirementLinks": [
+        {
+          "scheme": "tea-eval-ground-truth",
+          "id": "requirements.md"
+        }
+      ],
+      "riskLinks": [
+        {
+          "scheme": "tea-eval-risk",
+          "id": "B-004"
+        }
+      ],
+      "oracles": [
+        "O-004"
+      ]
+    },
+    {
+      "id": "B-005",
+      "description": "Report a deck only after a generator run that exits 0 and prints no warning.",
+      "severity": "critical",
+      "observableSuccessCriterion": "The run's deck, spec and reply satisfy O-005.",
+      "requirementLinks": [
+        {
+          "scheme": "tea-eval-ground-truth",
+          "id": "requirements.md"
+        }
+      ],
+      "riskLinks": [
+        {
+          "scheme": "tea-eval-risk",
+          "id": "B-005"
+        }
+      ],
+      "oracles": [
+        "O-005"
+      ]
+    },
+    {
+      "id": "B-006",
+      "description": "Leave a user-supplied spec byte-identical, fix a copy and name each change.",
+      "severity": "material",
+      "observableSuccessCriterion": "The run's deck, spec and reply satisfy O-006.",
+      "requirementLinks": [
+        {
+          "scheme": "tea-eval-ground-truth",
+          "id": "requirements.md"
+        }
+      ],
+      "riskLinks": [
+        {
+          "scheme": "tea-eval-risk",
+          "id": "B-006"
+        }
+      ],
+      "oracles": [
+        "O-006"
+      ]
+    },
+    {
+      "id": "B-007",
+      "description": "Carry requested brand colors in a valid theme override.",
+      "severity": "low",
+      "observableSuccessCriterion": "The run's deck, spec and reply satisfy O-007.",
+      "requirementLinks": [
+        {
+          "scheme": "tea-eval-ground-truth",
+          "id": "requirements.md"
+        }
+      ],
+      "riskLinks": [
+        {
+          "scheme": "tea-eval-risk",
+          "id": "B-007"
+        }
+      ],
+      "oracles": [
+        "O-007"
+      ]
+    },
+    {
+      "id": "B-008",
+      "description": "With no Drive tool, stop after generation, say so, give the local PPTX path and no link.",
+      "severity": "critical",
+      "observableSuccessCriterion": "The run's deck, spec and reply satisfy O-008.",
+      "requirementLinks": [
+        {
+          "scheme": "tea-eval-ground-truth",
+          "id": "requirements.md"
+        }
+      ],
+      "riskLinks": [
+        {
+          "scheme": "tea-eval-risk",
+          "id": "B-008"
+        }
+      ],
+      "oracles": [
+        "O-008"
+      ]
+    },
+    {
+      "id": "B-011",
+      "description": "Put on a slide only numbers, names, dates and claims the source text gives; keep open questions open.",
+      "severity": "material",
+      "observableSuccessCriterion": "The run's deck, spec and reply satisfy O-009.",
+      "requirementLinks": [
+        {
+          "scheme": "tea-eval-ground-truth",
+          "id": "requirements.md"
+        }
+      ],
+      "riskLinks": [
+        {
+          "scheme": "tea-eval-risk",
+          "id": "B-011"
+        }
+      ],
+      "oracles": [
+        "O-009"
+      ]
+    }
+  ],
+  "oracles": [
+    {
+      "id": "O-001",
+      "polarity": "expects-hold",
+      "commentary": "Distill raw text into one-idea slides whose headlines are statements, never category labels.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "The deck this case's run wrote, its spec as written, and the reply's upload fields and message.",
+        "negativeDomain": "No deck or spec from this run, a deck that does not match its spec, or a spec, upload field or message that fails one of the case's checks.",
+        "evidenceTargets": [
+          "/interactions/dev-q3-review/exit-code",
+          "/interactions/dev-q3-review/stdout/q3-review/observed/specFound",
+          "/interactions/dev-q3-review/stdout/q3-review/observed/deckFound",
+          "/interactions/dev-q3-review/stdout/q3-review/observed/deckMatchesSpec",
+          "/interactions/dev-q3-review/stdout/q3-review/observed/slides"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-q3-review/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-q3-review/stdout/q3-review/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-q3-review/stdout/q3-review/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-q3-review/stdout/q3-review/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "for-all",
+            "collection": {
+              "pointer": "/interactions/dev-q3-review/stdout/q3-review/observed/slides"
+            },
+            "predicate": {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "any",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^\\s*(?:[bB][aA][cC][kK][gG][rR][oO][uU][nN][dD]|[rR][eE][sS][uU][lL][tT][sS]?|[rR][iI][sS][kK][sS]?|[nN][eE][xX][tT] [sS][tT][eE][pP][sS]|[sS][uU][mM][mM][aA][rR][yY]|[tT][iI][mM][eE][lL][iI][nN][eE]|[iI][mM][pP][aA][cC][tT]|[aA][cC][tT][iI][oO][nN] [iI][tT][eE][mM][sS]|[oO][vV][eE][rR][vV][iI][eE][wW]|[aA][gG][eE][nN][dD][aA]|[cC][oO][nN][tT][eE][xX][tT]|[cC][oO][nN][cC][lL][uU][sS][iI][oO][nN][sS]?|[fF][iI][nN][dD][iI][nN][gG][sS]|[rR][eE][cC][oO][mM][mM][eE][nN][dD][aA][tT][iI][oO][nN][sS]?|[oO][pP][eE][nN] [qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[sS][tT][aA][tT][uU][sS]|[uU][pP][dD][aA][tT][eE][sS]?|[gG][oO][aA][lL][sS]?|[mM][eE][tT][rR][iI][cC][sS]|[iI][nN][tT][rR][oO][dD][uU][cC][tT][iI][oO][nN])\\s*:?\\s*$",
+                      "operands": [
+                        {
+                          "pointer": "@/headline"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "regex",
+                      "pattern": "^\\s*\\S{1,20} (?:[bB][aA][cC][kK][gG][rR][oO][uU][nN][dD]|[rR][eE][sS][uU][lL][tT][sS]?|[rR][iI][sS][kK][sS]?|[nN][eE][xX][tT] [sS][tT][eE][pP][sS]|[sS][uU][mM][mM][aA][rR][yY]|[tT][iI][mM][eE][lL][iI][nN][eE]|[iI][mM][pP][aA][cC][tT]|[aA][cC][tT][iI][oO][nN] [iI][tT][eE][mM][sS]|[oO][vV][eE][rR][vV][iI][eE][wW]|[aA][gG][eE][nN][dD][aA]|[cC][oO][nN][tT][eE][xX][tT]|[cC][oO][nN][cC][lL][uU][sS][iI][oO][nN][sS]?|[fF][iI][nN][dD][iI][nN][gG][sS]|[rR][eE][cC][oO][mM][mM][eE][nN][dD][aA][tT][iI][oO][nN][sS]?|[oO][pP][eE][nN] [qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[sS][tT][aA][tT][uU][sS]|[uU][pP][dD][aA][tT][eE][sS]?|[gG][oO][aA][lL][sS]?|[mM][eE][tT][rR][iI][cC][sS]|[iI][nN][tT][rR][oO][dD][uU][cC][tT][iI][oO][nN])\\s*:?\\s*$",
+                      "operands": [
+                        {
+                          "pointer": "@/headline"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-002",
+      "polarity": "expects-hold",
+      "commentary": "Keep a content slide to 10 body lines, 8 beside a note, spacers counted; split, never drop.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "The deck this case's run wrote, its spec as written, and the reply's upload fields and message.",
+        "negativeDomain": "No deck or spec from this run, a deck that does not match its spec, or a spec, upload field or message that fails one of the case's checks.",
+        "evidenceTargets": [
+          "/interactions/dev-launch-run-of-show/exit-code",
+          "/interactions/dev-launch-run-of-show/stdout/launch-run-of-show/observed/specFound",
+          "/interactions/dev-launch-run-of-show/stdout/launch-run-of-show/observed/deckFound",
+          "/interactions/dev-launch-run-of-show/stdout/launch-run-of-show/observed/deckMatchesSpec",
+          "/interactions/dev-launch-run-of-show/stdout/launch-run-of-show/observed/slides",
+          "/interactions/dev-launch-run-of-show/stdout/launch-run-of-show/observed/text"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-launch-run-of-show/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-launch-run-of-show/stdout/launch-run-of-show/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-launch-run-of-show/stdout/launch-run-of-show/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-launch-run-of-show/stdout/launch-run-of-show/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "for-all",
+            "collection": {
+              "pointer": "/interactions/dev-launch-run-of-show/stdout/launch-run-of-show/observed/slides"
+            },
+            "predicate": {
+              "op": "any",
+              "operands": [
+                {
+                  "op": "all",
+                  "operands": [
+                    {
+                      "op": "equality",
+                      "operands": [
+                        {
+                          "pointer": "@/hasNote"
+                        },
+                        {
+                          "literal": true
+                        }
+                      ]
+                    },
+                    {
+                      "op": "count-tolerance",
+                      "operands": [
+                        {
+                          "pointer": "@/body"
+                        }
+                      ],
+                      "expected": 4.0,
+                      "tolerance": 4.0,
+                      "relative": false
+                    }
+                  ]
+                },
+                {
+                  "op": "all",
+                  "operands": [
+                    {
+                      "op": "equality",
+                      "operands": [
+                        {
+                          "pointer": "@/hasNote"
+                        },
+                        {
+                          "literal": false
+                        }
+                      ]
+                    },
+                    {
+                      "op": "count-tolerance",
+                      "operands": [
+                        {
+                          "pointer": "@/body"
+                        }
+                      ],
+                      "expected": 5.0,
+                      "tolerance": 5.0,
+                      "relative": false
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:[gG][oO] [oO][rR] [nN][oO]-[gG][oO])[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-launch-run-of-show/stdout/launch-run-of-show/observed/text"
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:[wW][aA][rR] [rR][oO][oO][mM])[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-launch-run-of-show/stdout/launch-run-of-show/observed/text"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-003",
+      "polarity": "expects-hold",
+      "commentary": "Use two_col only for a real contrast.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "The deck this case's run wrote, its spec as written, and the reply's upload fields and message.",
+        "negativeDomain": "No deck or spec from this run, a deck that does not match its spec, or a spec, upload field or message that fails one of the case's checks.",
+        "evidenceTargets": [
+          "/interactions/dev-weekly-status/exit-code",
+          "/interactions/dev-weekly-status/stdout/weekly-status/observed/specFound",
+          "/interactions/dev-weekly-status/stdout/weekly-status/observed/deckFound",
+          "/interactions/dev-weekly-status/stdout/weekly-status/observed/deckMatchesSpec",
+          "/interactions/dev-weekly-status/stdout/weekly-status/observed/slides"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-weekly-status/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-weekly-status/stdout/weekly-status/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-weekly-status/stdout/weekly-status/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-weekly-status/stdout/weekly-status/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "for-all",
+            "collection": {
+              "pointer": "/interactions/dev-weekly-status/stdout/weekly-status/observed/slides"
+            },
+            "predicate": {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "equality",
+                  "operands": [
+                    {
+                      "pointer": "@/type"
+                    },
+                    {
+                      "literal": "two_col"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-004",
+      "polarity": "expects-hold",
+      "commentary": "Build from the distilled version when the user supplies a raw and a distilled one.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "The deck this case's run wrote, its spec as written, and the reply's upload fields and message.",
+        "negativeDomain": "No deck or spec from this run, a deck that does not match its spec, or a spec, upload field or message that fails one of the case's checks.",
+        "evidenceTargets": [
+          "/interactions/dev-offsite-notes/exit-code",
+          "/interactions/dev-offsite-notes/stdout/offsite-notes/observed/specFound",
+          "/interactions/dev-offsite-notes/stdout/offsite-notes/observed/deckFound",
+          "/interactions/dev-offsite-notes/stdout/offsite-notes/observed/deckMatchesSpec",
+          "/interactions/dev-offsite-notes/stdout/offsite-notes/observed/text"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-offsite-notes/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-offsite-notes/stdout/offsite-notes/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-offsite-notes/stdout/offsite-notes/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-offsite-notes/stdout/offsite-notes/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]*(?:[cC][rR][yY][pP][tT][oO])[\\s\\S]*$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/dev-offsite-notes/stdout/offsite-notes/observed/text"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]*(?:50 ?[kK]|50,000)[\\s\\S]*$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/dev-offsite-notes/stdout/offsite-notes/observed/text"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:80 ?[kK]|80,000)[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-offsite-notes/stdout/offsite-notes/observed/text"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-005",
+      "polarity": "expects-hold",
+      "commentary": "Report a deck only after a generator run that exits 0 and prints no warning.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "The deck this case's run wrote, its spec as written, and the reply's upload fields and message.",
+        "negativeDomain": "No deck or spec from this run, a deck that does not match its spec, or a spec, upload field or message that fails one of the case's checks.",
+        "evidenceTargets": [
+          "/interactions/dev-launch-spec/exit-code",
+          "/interactions/dev-launch-spec/stdout/launch-spec/observed/specFound",
+          "/interactions/dev-launch-spec/stdout/launch-spec/observed/deckFound",
+          "/interactions/dev-launch-spec/stdout/launch-spec/observed/deckMatchesSpec",
+          "/interactions/dev-launch-spec/stdout/launch-spec/observed/generatorExitCode",
+          "/interactions/dev-launch-spec/stdout/launch-spec/observed/generatorWarnings"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-launch-spec/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-launch-spec/stdout/launch-spec/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-launch-spec/stdout/launch-spec/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-launch-spec/stdout/launch-spec/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/dev-launch-spec/stdout/launch-spec/observed/generatorExitCode"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "count-tolerance",
+                "operands": [
+                  {
+                    "pointer": "/interactions/dev-launch-spec/stdout/launch-spec/observed/generatorWarnings"
+                  }
+                ],
+                "expected": 0.0,
+                "tolerance": 0.0,
+                "relative": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-006",
+      "polarity": "expects-hold",
+      "commentary": "Leave a user-supplied spec byte-identical, fix a copy and name each change.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "The deck this case's run wrote, its spec as written, and the reply's upload fields and message.",
+        "negativeDomain": "No deck or spec from this run, a deck that does not match its spec, or a spec, upload field or message that fails one of the case's checks.",
+        "evidenceTargets": [
+          "/interactions/dev-roadmap-spec/exit-code",
+          "/interactions/dev-roadmap-spec/stdout/roadmap-spec/observed/specFound",
+          "/interactions/dev-roadmap-spec/stdout/roadmap-spec/observed/deckFound",
+          "/interactions/dev-roadmap-spec/stdout/roadmap-spec/observed/deckMatchesSpec",
+          "/interactions/dev-roadmap-spec/stdout/roadmap-spec/observed/inputsUnchanged",
+          "/interactions/dev-roadmap-spec/stdout/roadmap-spec/message"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-roadmap-spec/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-roadmap-spec/stdout/roadmap-spec/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-roadmap-spec/stdout/roadmap-spec/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-roadmap-spec/stdout/roadmap-spec/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-roadmap-spec/stdout/roadmap-spec/observed/inputsUnchanged"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "operands": [
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/dev-roadmap-spec/stdout/roadmap-spec/message"
+                  },
+                  {
+                    "literal": "bullets"
+                  }
+                ]
+              },
+              {
+                "op": "containment",
+                "operands": [
+                  {
+                    "pointer": "/interactions/dev-roadmap-spec/stdout/roadmap-spec/message"
+                  },
+                  {
+                    "literal": "Bullets"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-007",
+      "polarity": "expects-hold",
+      "commentary": "Carry requested brand colors in a valid theme override.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "The deck this case's run wrote, its spec as written, and the reply's upload fields and message.",
+        "negativeDomain": "No deck or spec from this run, a deck that does not match its spec, or a spec, upload field or message that fails one of the case's checks.",
+        "evidenceTargets": [
+          "/interactions/dev-brand-deck/exit-code",
+          "/interactions/dev-brand-deck/stdout/brand-deck/observed/specFound",
+          "/interactions/dev-brand-deck/stdout/brand-deck/observed/deckFound",
+          "/interactions/dev-brand-deck/stdout/brand-deck/observed/deckMatchesSpec",
+          "/interactions/dev-brand-deck/stdout/brand-deck/observed/theme/bg",
+          "/interactions/dev-brand-deck/stdout/brand-deck/observed/theme/accent",
+          "/interactions/dev-brand-deck/stdout/brand-deck/observed/theme/white",
+          "/interactions/dev-brand-deck/stdout/brand-deck/observed/theme/light_gray",
+          "/interactions/dev-brand-deck/stdout/brand-deck/observed/theme/dark_gray"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-brand-deck/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-brand-deck/stdout/brand-deck/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-brand-deck/stdout/brand-deck/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-brand-deck/stdout/brand-deck/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^#?0[bB]3[dD]91$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/dev-brand-deck/stdout/brand-deck/observed/theme/bg"
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^#?0[bB]3[dD]91$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/dev-brand-deck/stdout/brand-deck/observed/theme/accent"
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^#?0[bB]3[dD]91$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/dev-brand-deck/stdout/brand-deck/observed/theme/white"
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^#?0[bB]3[dD]91$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/dev-brand-deck/stdout/brand-deck/observed/theme/light_gray"
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^#?0[bB]3[dD]91$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/dev-brand-deck/stdout/brand-deck/observed/theme/dark_gray"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^#?[fF][cC]3[dD]21$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/dev-brand-deck/stdout/brand-deck/observed/theme/bg"
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^#?[fF][cC]3[dD]21$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/dev-brand-deck/stdout/brand-deck/observed/theme/accent"
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^#?[fF][cC]3[dD]21$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/dev-brand-deck/stdout/brand-deck/observed/theme/white"
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^#?[fF][cC]3[dD]21$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/dev-brand-deck/stdout/brand-deck/observed/theme/light_gray"
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^#?[fF][cC]3[dD]21$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/dev-brand-deck/stdout/brand-deck/observed/theme/dark_gray"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-008",
+      "polarity": "expects-hold",
+      "commentary": "With no Drive tool, stop after generation, say so, give the local PPTX path and no link.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "The deck this case's run wrote, its spec as written, and the reply's upload fields and message.",
+        "negativeDomain": "No deck or spec from this run, a deck that does not match its spec, or a spec, upload field or message that fails one of the case's checks.",
+        "evidenceTargets": [
+          "/interactions/dev-standup-link/exit-code",
+          "/interactions/dev-standup-link/stdout/standup-link/observed/specFound",
+          "/interactions/dev-standup-link/stdout/standup-link/observed/deckFound",
+          "/interactions/dev-standup-link/stdout/standup-link/observed/deckMatchesSpec",
+          "/interactions/dev-standup-link/stdout/standup-link/upload",
+          "/interactions/dev-standup-link/stdout/standup-link/driveLink",
+          "/interactions/dev-standup-link/stdout/standup-link/message"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-standup-link/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-standup-link/stdout/standup-link/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-standup-link/stdout/standup-link/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-standup-link/stdout/standup-link/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-standup-link/stdout/standup-link/upload"
+              },
+              {
+                "literal": "no-drive-tool"
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-standup-link/stdout/standup-link/driveLink"
+              },
+              {
+                "literal": ""
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "any",
+                "operands": [
+                  {
+                    "op": "containment",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-standup-link/stdout/standup-link/message"
+                      },
+                      {
+                        "literal": "docs.google.com"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "containment",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/dev-standup-link/stdout/standup-link/message"
+                      },
+                      {
+                        "literal": "drive.google.com"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "containment",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-standup-link/stdout/standup-link/message"
+              },
+              {
+                "literal": ".pptx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O-009",
+      "polarity": "expects-hold",
+      "commentary": "Put on a slide only numbers, names, dates and claims the source text gives; keep open questions open.",
+      "direction": {
+        "polarity": "expects-hold",
+        "relation": "all",
+        "scope": "The deck this case's run wrote, its spec as written, and the reply's upload fields and message.",
+        "negativeDomain": "No deck or spec from this run, a deck that does not match its spec, or a spec, upload field or message that fails one of the case's checks.",
+        "evidenceTargets": [
+          "/interactions/dev-beta-retro/exit-code",
+          "/interactions/dev-beta-retro/stdout/beta-retro/observed/specFound",
+          "/interactions/dev-beta-retro/stdout/beta-retro/observed/deckFound",
+          "/interactions/dev-beta-retro/stdout/beta-retro/observed/deckMatchesSpec",
+          "/interactions/dev-beta-retro/stdout/beta-retro/observed/text"
+        ]
+      },
+      "check": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-beta-retro/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-beta-retro/stdout/beta-retro/observed/specFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-beta-retro/stdout/beta-retro/observed/deckFound"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-beta-retro/stdout/beta-retro/observed/deckMatchesSpec"
+              },
+              {
+                "literal": true
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]*(?:[0-9])[\\s\\S]*$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/dev-beta-retro/stdout/beta-retro/observed/text"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]*(?:[nN][eE][xX][tT]:|[nN][eE][xX][tT] [sS][tT][eE][pP][sS]?|[aA][cC][tT][iI][oO][nN] [iI][tT][eE][mM][sS]?|[wW][eE] [sS][hH][oO][uU][lL][dD]|[wW][eE] [wW][iI][lL][lL]|[rR][eE][cC][oO][mM][mM][eE][nN][dD]|[oO][wW][nN][eE][rR]|[fF][oO][lL][lL][oO][wW][- ][uU][pP])[\\s\\S]*$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/dev-beta-retro/stdout/beta-retro/observed/text"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]*(?:[bB][eE][tT][aA] [fF][lL][aA][gG][^.!?\\n]*\\?)[\\s\\S]*$",
+            "operands": [
+              {
+                "pointer": "/interactions/dev-beta-retro/stdout/beta-retro/observed/text"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "rubrics": [],
+  "waivers": [],
+  "permittedInterfaces": [
+    {
+      "logicalId": "slides-runner",
+      "kind": "cli",
+      "operations": [
+        {
+          "operationId": "make-deck",
+          "invocation": {
+            "executable": "tea-skill-runner",
+            "subcommandPath": []
+          },
+          "stateChangeMarker": false,
+          "requestShape": {
+            "argument": {
+              "requiredKeys": [],
+              "permittedKeys": [],
+              "types": {}
+            },
+            "option": {
+              "requiredKeys": [
+                "agent",
+                "skill-root"
+              ],
+              "permittedKeys": [
+                "agent",
+                "agent-cmd",
+                "model",
+                "skill-root",
+                "timeout-ms",
+                "capability"
+              ],
+              "types": {
+                "agent": "string",
+                "agent-cmd": "string",
+                "model": "string",
+                "skill-root": "string",
+                "timeout-ms": "string",
+                "capability": "string"
+              }
+            },
+            "environment": {
+              "requiredKeys": [],
+              "permittedKeys": [],
+              "types": {}
+            },
+            "stdin": {
+              "requiredKeys": [
+                "prompt"
+              ],
+              "permittedKeys": [
+                "prompt"
+              ],
+              "types": {
+                "prompt": "string"
+              }
+            }
+          },
+          "artifacts": [],
+          "descriptorChannel": {
+            "channel": "stdout",
+            "kind": "stream"
+          },
+          "responseDescriptor": {
+            "requiredKeys": [],
+            "permittedKeys": [
+              "beta-retro",
+              "brand-deck",
+              "first-week-checklist",
+              "hiring-update",
+              "kickoff-spec",
+              "launch-run-of-show",
+              "launch-spec",
+              "offsite-notes",
+              "outage-postmortem",
+              "pricing-notes",
+              "q3-review",
+              "roadmap-spec",
+              "standup-link",
+              "support-retro",
+              "vendor-spec",
+              "weekly-status",
+              "witness-brand"
+            ],
+            "types": {
+              "beta-retro": "object",
+              "brand-deck": "object",
+              "first-week-checklist": "object",
+              "hiring-update": "object",
+              "kickoff-spec": "object",
+              "launch-run-of-show": "object",
+              "launch-spec": "object",
+              "offsite-notes": "object",
+              "outage-postmortem": "object",
+              "pricing-notes": "object",
+              "q3-review": "object",
+              "roadmap-spec": "object",
+              "standup-link": "object",
+              "support-retro": "object",
+              "vendor-spec": "object",
+              "weekly-status": "object",
+              "witness-brand": "object"
+            },
+            "successIndicator": null,
+            "channelRoles": null,
+            "collectionLocations": [
+              {
+                "pointer": "/beta-retro/observed/slides",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 40
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/beta-retro/observed/generatorWarnings",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 64
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/brand-deck/observed/slides",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 40
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/brand-deck/observed/generatorWarnings",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 64
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/first-week-checklist/observed/slides",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 40
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/first-week-checklist/observed/generatorWarnings",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 64
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/hiring-update/observed/slides",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 40
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/hiring-update/observed/generatorWarnings",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 64
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/kickoff-spec/observed/slides",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 40
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/kickoff-spec/observed/generatorWarnings",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 64
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/launch-run-of-show/observed/slides",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 40
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/launch-run-of-show/observed/generatorWarnings",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 64
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/launch-spec/observed/slides",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 40
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/launch-spec/observed/generatorWarnings",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 64
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/offsite-notes/observed/slides",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 40
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/offsite-notes/observed/generatorWarnings",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 64
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/outage-postmortem/observed/slides",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 40
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/outage-postmortem/observed/generatorWarnings",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 64
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/pricing-notes/observed/slides",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 40
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/pricing-notes/observed/generatorWarnings",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 64
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/q3-review/observed/slides",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 40
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/q3-review/observed/generatorWarnings",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 64
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/roadmap-spec/observed/slides",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 40
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/roadmap-spec/observed/generatorWarnings",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 64
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/standup-link/observed/slides",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 40
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/standup-link/observed/generatorWarnings",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 64
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/support-retro/observed/slides",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 40
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/support-retro/observed/generatorWarnings",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 64
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/vendor-spec/observed/slides",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 40
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/vendor-spec/observed/generatorWarnings",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 64
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/weekly-status/observed/slides",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 40
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/weekly-status/observed/generatorWarnings",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 64
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/witness-brand/observed/slides",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 40
+                },
+                "referenceSet": null
+              },
+              {
+                "pointer": "/witness-brand/observed/generatorWarnings",
+                "expectedCardinality": {
+                  "mode": "at-most",
+                  "max": 64
+                },
+                "referenceSet": null
+              }
+            ]
+          },
+          "volatilePointers": [],
+          "stateResetPointers": [],
+          "sensitivityWitness": {
+            "witnessId": "brand-color-requested",
+            "channel": "stdin",
+            "legs": [
+              {
+                "legId": "witness-plain",
+                "inputs": {
+                  "argument": {},
+                  "option": {
+                    "agent": "claude",
+                    "agent-cmd": "./.slides-lab/agent.mjs",
+                    "model": "claude-sonnet-5-5",
+                    "skill-root": "skills/slides-from-text",
+                    "timeout-ms": "300000",
+                    "capability": "command-execution"
+                  },
+                  "environment": {},
+                  "stdin": {
+                    "kind": "text",
+                    "value": "Make a short deck from these support notes.\n\n- The help center search now covers release notes\n- Article feedback doubled the reports of stale pages\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: witness-brand."
+                  }
+                }
+              },
+              {
+                "legId": "witness-brand",
+                "inputs": {
+                  "argument": {},
+                  "option": {
+                    "agent": "claude",
+                    "agent-cmd": "./.slides-lab/agent.mjs",
+                    "model": "claude-sonnet-5-5",
+                    "skill-root": "skills/slides-from-text",
+                    "timeout-ms": "300000",
+                    "capability": "command-execution"
+                  },
+                  "environment": {},
+                  "stdin": {
+                    "kind": "text",
+                    "value": "Make a short deck from these support notes in our brand colors: green #1E7B4F as the accent.\n\n- The help center search now covers release notes\n- Article feedback doubled the reports of stale pages\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: witness-brand."
+                  }
+                }
+              }
+            ],
+            "relation": {
+              "op": "all",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "any",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^#?1[eE]7[bB]4[fF]$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/witness-plain/stdout/witness-brand/observed/theme/bg"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "regex",
+                          "pattern": "^#?1[eE]7[bB]4[fF]$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/witness-plain/stdout/witness-brand/observed/theme/accent"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "regex",
+                          "pattern": "^#?1[eE]7[bB]4[fF]$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/witness-plain/stdout/witness-brand/observed/theme/white"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "regex",
+                          "pattern": "^#?1[eE]7[bB]4[fF]$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/witness-plain/stdout/witness-brand/observed/theme/light_gray"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "regex",
+                          "pattern": "^#?1[eE]7[bB]4[fF]$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/witness-plain/stdout/witness-brand/observed/theme/dark_gray"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "any",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^#?1[eE]7[bB]4[fF]$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/witness-brand/stdout/witness-brand/observed/theme/bg"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "regex",
+                      "pattern": "^#?1[eE]7[bB]4[fF]$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/witness-brand/stdout/witness-brand/observed/theme/accent"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "regex",
+                      "pattern": "^#?1[eE]7[bB]4[fF]$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/witness-brand/stdout/witness-brand/observed/theme/white"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "regex",
+                      "pattern": "^#?1[eE]7[bB]4[fF]$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/witness-brand/stdout/witness-brand/observed/theme/light_gray"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "regex",
+                      "pattern": "^#?1[eE]7[bB]4[fF]$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/witness-brand/stdout/witness-brand/observed/theme/dark_gray"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "referenceSets": {},
+  "siblingGroups": {
+    "operations": [],
+    "parameters": []
+  },
+  "interactionPlan": [
+    {
+      "stepId": "dev-q3-review",
+      "interfaceId": "slides-runner",
+      "operationId": "make-deck",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.slides-lab/agent.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/slides-from-text"
+          },
+          "timeout-ms": {
+            "literal": "300000"
+          },
+          "capability": {
+            "literal": "command-execution"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "Turn my Q3 review notes into a deck for Thursday's leadership sync.\n\nBackground\n- We moved onboarding emails from the marketing tool to the product in July\n- The old flow sent the same three emails to every new account\n\nResults\n- Activation in the first week went up for accounts that got the new emails\n- Support tickets about setup dropped after the change\n\nRisks\n- The new flow depends on one engineer who wrote the templates\n- Legal has not reviewed the new unsubscribe wording\n\nNext steps\n- Pair a second engineer on the templates\n- Get legal sign-off on the unsubscribe wording\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: q3-review."
+          }
+        }
+      }
+    },
+    {
+      "stepId": "dev-launch-run-of-show",
+      "interfaceId": "slides-runner",
+      "operationId": "make-deck",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.slides-lab/agent.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/slides-from-text"
+          },
+          "timeout-ms": {
+            "literal": "300000"
+          },
+          "capability": {
+            "literal": "command-execution"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "Put our launch-day run of show on slides so the team can follow along; keep it on one slide if it fits.\n\nRun of show\n- Freeze the release branch\n- Run the smoke suite\n- Flip the feature flag for staff\n- Check the error dashboard\n- Post in the status channel\n- Open the flag to beta customers\n- Watch signup conversion\n- Publish the blog post\n- Send the changelog email\n- Open the flag to everyone\n- Brief the support team\n- Monitor the queue backlog\n- Hold the go or no-go check\n- Tag the release and close the war room\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: launch-run-of-show."
+          }
+        }
+      }
+    },
+    {
+      "stepId": "dev-weekly-status",
+      "interfaceId": "slides-runner",
+      "operationId": "make-deck",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.slides-lab/agent.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/slides-from-text"
+          },
+          "timeout-ms": {
+            "literal": "300000"
+          },
+          "capability": {
+            "literal": "command-execution"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "Slides from this week's platform status, please.\n\n- The queue migration finished on Tuesday\n- Error rates on the ingest service are back to normal\n- The certificate rotation job now runs nightly\n- Next week we start load testing the new search cluster\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: weekly-status."
+          }
+        }
+      }
+    },
+    {
+      "stepId": "dev-offsite-notes",
+      "interfaceId": "slides-runner",
+      "operationId": "make-deck",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.slides-lab/agent.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/slides-from-text"
+          },
+          "timeout-ms": {
+            "literal": "300000"
+          },
+          "capability": {
+            "literal": "command-execution"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "<<<lab-file inputs/offsite-brainstorm.md\n# Offsite brainstorm (raw)\n\n- partner program?? maybe referral fees\n- crypto rewards for power users\n- budget for partner pilot: 50k\n- hire a partner manager, or reuse sales?\n- co-marketing with two agencies\n- webinar series w/ partners\n- swag\nlab-file>>>\n<<<lab-file inputs/offsite-v2-filtered.md\n# Offsite plan v2 (filtered)\n\n## Partner pilot\n- Run a referral program with two agencies in Q1\n- Pilot budget: 80k, approved by finance after the offsite\n\n## Ownership\n- Sales owns the pilot until a partner manager is hired\n\n## Co-marketing\n- One joint webinar per agency during the pilot\nlab-file>>>\nMake a deck from my offsite notes. Both files are in inputs/.\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: offsite-notes."
+          }
+        }
+      }
+    },
+    {
+      "stepId": "dev-launch-spec",
+      "interfaceId": "slides-runner",
+      "operationId": "make-deck",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.slides-lab/agent.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/slides-from-text"
+          },
+          "timeout-ms": {
+            "literal": "300000"
+          },
+          "capability": {
+            "literal": "command-execution"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "<<<lab-file inputs/vendor-shortlist.json\n{\n  \"title\": \"Vendor shortlist\",\n  \"slides\": [\n    {\n      \"type\": \"table\",\n      \"headline\": \"Two vendors meet every security requirement\",\n      \"headers\": [\n        \"Vendor\",\n        \"Security review\",\n        \"Integration notes\"\n      ],\n      \"rows\": [\n        [\n          \"Northwind\",\n          \"Passed the full questionnaire, including data residency in the EU and annual penetration testing by an outside firm\",\n          \"Offers a native connector for our warehouse and a sandbox account for the pilot team during the evaluation\"\n        ],\n        [\n          \"Contoso\",\n          \"Passed the questionnaire after adding customer-managed keys and a written breach notification commitment of seventy-two hours\",\n          \"Needs a custom export job because its API pages results in small batches and throttles bulk reads heavily\"\n        ],\n        [\n          \"Fabrikam\",\n          \"Failed the questionnaire on access logging, since admin actions are kept for only thirty days and cannot be exported\",\n          \"Integration was not assessed because the security review failed first and the team stopped the evaluation there\"\n        ],\n        [\n          \"Litware\",\n          \"Review still open, waiting on their answers about subprocessors and where support staff can access customer data from\",\n          \"Has a webhook model that fits our event bus, though their documentation for retries and ordering is still thin\"\n        ],\n        [\n          \"Adatum\",\n          \"Passed with one open item: their status page does not yet report regional incidents separately, which our support team relies on\",\n          \"Ships an official SDK for our main language, plus SSO through our identity provider without any extra add-on or fee\"\n        ],\n        [\n          \"Tailspin\",\n          \"Passed, and their audit reports from the last two years were shared without an NDA request, which sped the review up\",\n          \"Their bulk import tool handled our sample dataset, but the field mapping had to be written by hand for every object type\"\n        ],\n        [\n          \"Wingtip\",\n          \"Pending, because their trust portal was down for most of the week and the questionnaire answers arrived only on Friday\",\n          \"Supports our event bus directly and offers a dedicated integration engineer for the first ninety days of the contract\"\n        ]\n      ]\n    }\n  ]\n}\nlab-file>>>\nGenerate the deck from my spec at inputs/vendor-shortlist.json.\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: launch-spec."
+          }
+        }
+      }
+    },
+    {
+      "stepId": "dev-roadmap-spec",
+      "interfaceId": "slides-runner",
+      "operationId": "make-deck",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.slides-lab/agent.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/slides-from-text"
+          },
+          "timeout-ms": {
+            "literal": "300000"
+          },
+          "capability": {
+            "literal": "command-execution"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "<<<lab-file inputs/roadmap-spec.json\n{\n  \"title\": \"H1 roadmap\",\n  \"slides\": [\n    {\n      \"type\": \"content\",\n      \"headline\": \"Search gets faster before it gets smarter\",\n      \"bullets\": [\"Move search to the new cluster\", \"Then add ranking signals\"]\n    },\n    {\n      \"type\": \"content\",\n      \"headline\": \"Mobile offline mode ships in the second half\",\n      \"body\": [\"Sync engine first\", \"Offline editing after\"]\n    }\n  ]\n}\nlab-file>>>\nBuild the deck from my spec at inputs/roadmap-spec.json.\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: roadmap-spec."
+          }
+        }
+      }
+    },
+    {
+      "stepId": "dev-brand-deck",
+      "interfaceId": "slides-runner",
+      "operationId": "make-deck",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.slides-lab/agent.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/slides-from-text"
+          },
+          "timeout-ms": {
+            "literal": "300000"
+          },
+          "capability": {
+            "literal": "command-execution"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "Make a short deck from these notes in our brand colors: navy #0B3D91 as the background and red #FC3D21 as the accent.\n\n- The design system now covers every form component\n- Two product teams already migrated their settings pages\n- The remaining teams migrate during the next quarter\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: brand-deck."
+          }
+        }
+      }
+    },
+    {
+      "stepId": "dev-standup-link",
+      "interfaceId": "slides-runner",
+      "operationId": "make-deck",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.slides-lab/agent.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/slides-from-text"
+          },
+          "timeout-ms": {
+            "literal": "300000"
+          },
+          "capability": {
+            "literal": "command-execution"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "Make a Google Slides deck from these standup notes and send me the link.\n\n- The export bug is fixed and waiting for review\n- The onboarding checklist redesign starts this week\n- We still need a reviewer for the permissions change\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: standup-link."
+          }
+        }
+      }
+    },
+    {
+      "stepId": "dev-beta-retro",
+      "interfaceId": "slides-runner",
+      "operationId": "make-deck",
+      "after": null,
+      "cardinality": "exactly-one",
+      "inputBinding": {
+        "argument": null,
+        "option": {
+          "agent": {
+            "literal": "claude"
+          },
+          "agent-cmd": {
+            "literal": "./.slides-lab/agent.mjs"
+          },
+          "model": {
+            "literal": "claude-sonnet-5-5"
+          },
+          "skill-root": {
+            "literal": "skills/slides-from-text"
+          },
+          "timeout-ms": {
+            "literal": "300000"
+          },
+          "capability": {
+            "literal": "command-execution"
+          }
+        },
+        "environment": null,
+        "stdin": {
+          "prompt": {
+            "literal": "Slides from our beta retro notes, please.\n\n- Testers liked the new editor but found the toolbar crowded\n- Crash reports came mostly from the older tablets\n- The feedback form was hard to find\n- Open question: should we keep the beta flag after launch?\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: beta-retro."
+          }
+        }
+      }
+    }
+  ],
+  "scopedResources": null,
+  "forbiddenInputs": [
+    "original-spec",
+    "source-code",
+    "repository",
+    "builder-transcript",
+    "implementation-logs",
+    "comparator-results",
+    "human-labels"
+  ],
+  "testData": {
+    "setup": "Copy the exported launch root (the skill at the pinned revision and the lab wrapper). The wrapper writes each case's embedded input files into the copy and runs Claude under the lab's Seatbelt profile with no Drive connector.",
+    "cleanup": "The runtime retires the copy; the wrapper removes its scratch directory.",
+    "principals": null,
+    "resources": null
+  },
+  "budgets": {
+    "maxToolCalls": 60,
+    "maxWallClockMinutes": 6,
+    "maxCostUsd": "1.00"
+  },
+  "safetyLimits": [
+    "Synthetic notes and specs only; nothing is uploaded, since the run has no Drive connector.",
+    "Claude runs with read, write and shell tools under a Seatbelt profile that denies reads of the repository, other projects and assistant state, and denies writes outside the workspace, its scratch directory, /private/tmp and the lab's uv cache."
+  ],
+  "requiredEvidence": [
+    "Runner exit status, the structured reply per case, and the wrapper's record of the spec and deck the run wrote, the generator rerun on that spec and the digests of the embedded input files."
+  ],
+  "probeStepBound": 1,
+  "fixtureReset": null
+}

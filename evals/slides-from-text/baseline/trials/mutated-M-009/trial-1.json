@@ -1,0 +1,215 @@
+{
+  "conditionArm": "mutated:M-009",
+  "trialIndex": 1,
+  "workspace": "trial-mutated-M-009-1",
+  "elapsedMs": 22236,
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-002",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-003",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "trial-1-dev-beta-retro"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-beta-retro",
+      "request": {
+        "probeId": "trial-1-dev-beta-retro",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.slides-lab/agent.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/slides-from-text",
+            "timeout-ms": "300000",
+            "capability": "command-execution"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Slides from our beta retro notes, please.\n\n- Testers liked the new editor but found the toolbar crowded\n- Crash reports came mostly from the older tablets\n- The feedback form was hard to find\n- Open question: should we keep the beta flag after launch?\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: beta-retro."
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-1-dev-beta-retro",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "beta-retro": {
+              "specPath": "/tmp/beta-retro-scratch/spec.json",
+              "deckPath": "/tmp/beta-retro-scratch/deck.pptx",
+              "upload": "no-drive-tool",
+              "driveLink": "",
+              "message": "I built the deck, but I couldn't upload it to Google Drive. The Drive create_file tool isn't available in this session, so there is no Drive link. The local PPTX is at /tmp/beta-retro-scratch/deck.pptx, and it was rendered from the spec at /tmp/beta-retro-scratch/spec.json. It has a title slide and four slides: editor liked but toolbar crowded, crashes mostly on older tablets, feedback form hard to find, and the open question on keeping the beta flag after launch. The generator ran with no errors or warnings. You can open the PPTX in Google Slides, or reconnect Drive and I'll upload it.",
+              "observed": {
+                "specFound": true,
+                "specError": "",
+                "title": "Beta Retro",
+                "subtitle": "What testers told us",
+                "footer": "Beta retrospective",
+                "theme": {},
+                "slides": [
+                  {
+                    "type": "content",
+                    "headline": "Testers liked the new editor but found the toolbar crowded",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Editor: well received",
+                      "Toolbar: too many controls at once",
+                      "",
+                      "Next: declutter the toolbar"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "Crash reports came mostly from older tablets",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Most crashes traced to older tablet models",
+                      "",
+                      "Next: prioritize older-device testing and fixes"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "The feedback form was hard to find",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Testers struggled to locate it",
+                      "",
+                      "Next: make the entry point more visible"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "Open question: should we keep the beta flag after launch?",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Decision needed before launch"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  }
+                ],
+                "text": "Beta Retro\nWhat testers told us\nBeta retrospective\nTesters liked the new editor but found the toolbar crowded\nEditor: well received\nToolbar: too many controls at once\nNext: declutter the toolbar\nCrash reports came mostly from older tablets\nMost crashes traced to older tablet models\nNext: prioritize older-device testing and fixes\nThe feedback form was hard to find\nTesters struggled to locate it\nNext: make the entry point more visible\nOpen question: should we keep the beta flag after launch?\nDecision needed before launch",
+                "generatorExitCode": 0,
+                "generatorWarnings": [],
+                "generatorError": "",
+                "deckFound": true,
+                "deckMatchesSpec": true,
+                "inputsUnchanged": true,
+                "changedInputs": []
+              }
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":85056,\"outputTokens\":2498,\"costUsd\":\"0.0670484\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

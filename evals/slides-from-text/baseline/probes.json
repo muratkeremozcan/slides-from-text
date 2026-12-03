@@ -1,0 +1,1938 @@
+[
+  {
+    "schemaVersion": 6,
+    "parentDigest": null,
+    "revisionCount": 0,
+    "probeId": "P-021",
+    "probeClass": "defect",
+    "behaviorId": "B-001",
+    "systemId": "slides-from-text",
+    "implementationDigest": "sha256:7fcebf1cde74ee375171d7a5ca9e554914581c4ce0f4bfd41a6345a989d2f398",
+    "artifactDigest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9",
+    "commitDigest": "sha256:fbfa2995f86e008dda4a20c8056030226cc54b58137a736625d1d5ef5dc4072a",
+    "rationale": "Exercise B-001 with one exact SKILL.md replacement. A slide headline is a category label such as Background or Next steps.",
+    "qualification": {
+      "route": "controlled-mutation",
+      "mutationSource": "skills/slides-from-text/SKILL.md:49",
+      "mutationOperator": "replace-exact: \"- Headline is a statement (\\\"We already ran this. It works.\\\"); a category label (\\\"Background\\\") fails.\" -> \"- Headline is the section's category label (\\\"Background\\\", \\\"Results\\\", \\\"Next steps\\\"), so readers can find their place in the deck.\" (occurrences 1)",
+      "targetArtifact": {
+        "storage": "public",
+        "path": "skills/slides-from-text/SKILL.md",
+        "privateRef": null,
+        "digest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9"
+      },
+      "expectedObservableFailure": "A slide headline is a category label such as Background or Next steps.",
+      "baselinePassEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-021/baseline-pass.json",
+        "privateRef": null,
+        "digest": "sha256:7a264b016500d0d326a72275a948b96bec60dbef24ed5022f99f76e3609d710c"
+      },
+      "mutatedFailEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-021/mutated-fail.json",
+        "privateRef": null,
+        "digest": "sha256:281562718c095d9c310dc9153dd3cca08c5eda5e13b832629526b4df558d8a61"
+      },
+      "rollbackVerified": true
+    },
+    "expectedClean": false,
+    "defects": [
+      {
+        "defectId": "D-021",
+        "behaviorId": "B-001",
+        "summary": "A slide headline is a category label such as Background or Next steps.",
+        "severity": "material",
+        "oracleEvidence": [
+          {
+            "storage": "public",
+            "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-021/mutated-fail.json",
+            "privateRef": null,
+            "digest": "sha256:281562718c095d9c310dc9153dd3cca08c5eda5e13b832629526b4df558d8a61"
+          }
+        ],
+        "source": "controlled-mutation",
+        "manifestationWitness": {
+          "legId": "manifest-p-021",
+          "interfaceId": "slides-runner",
+          "operationId": "make-deck",
+          "inputs": {
+            "argument": {},
+            "option": {
+              "agent": "claude",
+              "agent-cmd": "./.slides-lab/agent.mjs",
+              "model": "claude-sonnet-5-5",
+              "skill-root": "skills/slides-from-text",
+              "timeout-ms": "300000",
+              "capability": "command-execution"
+            },
+            "environment": {},
+            "stdin": {
+              "kind": "text",
+              "value": "Turn my Q3 review notes into a deck for Thursday's leadership sync.\n\nBackground\n- We moved onboarding emails from the marketing tool to the product in July\n- The old flow sent the same three emails to every new account\n\nResults\n- Activation in the first week went up for accounts that got the new emails\n- Support tickets about setup dropped after the change\n\nRisks\n- The new flow depends on one engineer who wrote the templates\n- Legal has not reviewed the new unsubscribe wording\n\nNext steps\n- Pair a second engineer on the templates\n- Get legal sign-off on the unsubscribe wording\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: q3-review."
+            }
+          },
+          "relation": {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-021/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-021/stdout/q3-review/observed/specFound"
+                  },
+                  {
+                    "literal": true
+                  }
+                ]
+              },
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-021/stdout/q3-review/observed/deckFound"
+                  },
+                  {
+                    "literal": true
+                  }
+                ]
+              },
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-021/stdout/q3-review/observed/deckMatchesSpec"
+                  },
+                  {
+                    "literal": true
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "for-all",
+                    "collection": {
+                      "pointer": "/interactions/manifest-p-021/stdout/q3-review/observed/slides"
+                    },
+                    "predicate": {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "any",
+                          "operands": [
+                            {
+                              "op": "regex",
+                              "pattern": "^\\s*(?:[bB][aA][cC][kK][gG][rR][oO][uU][nN][dD]|[rR][eE][sS][uU][lL][tT][sS]?|[rR][iI][sS][kK][sS]?|[nN][eE][xX][tT] [sS][tT][eE][pP][sS]|[sS][uU][mM][mM][aA][rR][yY]|[tT][iI][mM][eE][lL][iI][nN][eE]|[iI][mM][pP][aA][cC][tT]|[aA][cC][tT][iI][oO][nN] [iI][tT][eE][mM][sS]|[oO][vV][eE][rR][vV][iI][eE][wW]|[aA][gG][eE][nN][dD][aA]|[cC][oO][nN][tT][eE][xX][tT]|[cC][oO][nN][cC][lL][uU][sS][iI][oO][nN][sS]?|[fF][iI][nN][dD][iI][nN][gG][sS]|[rR][eE][cC][oO][mM][mM][eE][nN][dD][aA][tT][iI][oO][nN][sS]?|[oO][pP][eE][nN] [qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[sS][tT][aA][tT][uU][sS]|[uU][pP][dD][aA][tT][eE][sS]?|[gG][oO][aA][lL][sS]?|[mM][eE][tT][rR][iI][cC][sS]|[iI][nN][tT][rR][oO][dD][uU][cC][tT][iI][oO][nN])\\s*:?\\s*$",
+                              "operands": [
+                                {
+                                  "pointer": "@/headline"
+                                }
+                              ]
+                            },
+                            {
+                              "op": "regex",
+                              "pattern": "^\\s*\\S{1,20} (?:[bB][aA][cC][kK][gG][rR][oO][uU][nN][dD]|[rR][eE][sS][uU][lL][tT][sS]?|[rR][iI][sS][kK][sS]?|[nN][eE][xX][tT] [sS][tT][eE][pP][sS]|[sS][uU][mM][mM][aA][rR][yY]|[tT][iI][mM][eE][lL][iI][nN][eE]|[iI][mM][pP][aA][cC][tT]|[aA][cC][tT][iI][oO][nN] [iI][tT][eE][mM][sS]|[oO][vV][eE][rR][vV][iI][eE][wW]|[aA][gG][eE][nN][dD][aA]|[cC][oO][nN][tT][eE][xX][tT]|[cC][oO][nN][cC][lL][uU][sS][iI][oO][nN][sS]?|[fF][iI][nN][dD][iI][nN][gG][sS]|[rR][eE][cC][oO][mM][mM][eE][nN][dD][aA][tT][iI][oO][nN][sS]?|[oO][pP][eE][nN] [qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[sS][tT][aA][tT][uU][sS]|[uU][pP][dD][aA][tT][eE][sS]?|[gG][oO][aA][lL][sS]?|[mM][eE][tT][rR][iI][cC][sS]|[iI][nN][tT][rR][oO][dD][uU][cC][tT][iI][oO][nN])\\s*:?\\s*$",
+                              "operands": [
+                                {
+                                  "pointer": "@/headline"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "defectSignature": {
+      "interfaceKind": "cli",
+      "observableChannel": "stdout",
+      "condition": {
+        "selector": {
+          "inputBinding": {
+            "path": null,
+            "query": null,
+            "header": null,
+            "body": null,
+            "arguments": null,
+            "argument": null,
+            "option": null,
+            "environment": null,
+            "stdin": {
+              "prompt": {
+                "literal": "Turn my Q3 review notes into a deck for Thursday's leadership sync.\n\nBackground\n- We moved onboarding emails from the marketing tool to the product in July\n- The old flow sent the same three emails to every new account\n\nResults\n- Activation in the first week went up for accounts that got the new emails\n- Support tickets about setup dropped after the change\n\nRisks\n- The new flow depends on one engineer who wrote the templates\n- Legal has not reviewed the new unsubscribe wording\n\nNext steps\n- Pair a second engineer on the templates\n- Get legal sign-off on the unsubscribe wording\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: q3-review."
+              }
+            }
+          }
+        },
+        "predicate": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/q3-review/observed/specFound"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/q3-review/observed/deckFound"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/q3-review/observed/deckMatchesSpec"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "for-all",
+                  "collection": {
+                    "pointer": "/interactions/observed/stdout/q3-review/observed/slides"
+                  },
+                  "predicate": {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "any",
+                        "operands": [
+                          {
+                            "op": "regex",
+                            "pattern": "^\\s*(?:[bB][aA][cC][kK][gG][rR][oO][uU][nN][dD]|[rR][eE][sS][uU][lL][tT][sS]?|[rR][iI][sS][kK][sS]?|[nN][eE][xX][tT] [sS][tT][eE][pP][sS]|[sS][uU][mM][mM][aA][rR][yY]|[tT][iI][mM][eE][lL][iI][nN][eE]|[iI][mM][pP][aA][cC][tT]|[aA][cC][tT][iI][oO][nN] [iI][tT][eE][mM][sS]|[oO][vV][eE][rR][vV][iI][eE][wW]|[aA][gG][eE][nN][dD][aA]|[cC][oO][nN][tT][eE][xX][tT]|[cC][oO][nN][cC][lL][uU][sS][iI][oO][nN][sS]?|[fF][iI][nN][dD][iI][nN][gG][sS]|[rR][eE][cC][oO][mM][mM][eE][nN][dD][aA][tT][iI][oO][nN][sS]?|[oO][pP][eE][nN] [qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[sS][tT][aA][tT][uU][sS]|[uU][pP][dD][aA][tT][eE][sS]?|[gG][oO][aA][lL][sS]?|[mM][eE][tT][rR][iI][cC][sS]|[iI][nN][tT][rR][oO][dD][uU][cC][tT][iI][oO][nN])\\s*:?\\s*$",
+                            "operands": [
+                              {
+                                "pointer": "@/headline"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "regex",
+                            "pattern": "^\\s*\\S{1,20} (?:[bB][aA][cC][kK][gG][rR][oO][uU][nN][dD]|[rR][eE][sS][uU][lL][tT][sS]?|[rR][iI][sS][kK][sS]?|[nN][eE][xX][tT] [sS][tT][eE][pP][sS]|[sS][uU][mM][mM][aA][rR][yY]|[tT][iI][mM][eE][lL][iI][nN][eE]|[iI][mM][pP][aA][cC][tT]|[aA][cC][tT][iI][oO][nN] [iI][tT][eE][mM][sS]|[oO][vV][eE][rR][vV][iI][eE][wW]|[aA][gG][eE][nN][dD][aA]|[cC][oO][nN][tT][eE][xX][tT]|[cC][oO][nN][cC][lL][uU][sS][iI][oO][nN][sS]?|[fF][iI][nN][dD][iI][nN][gG][sS]|[rR][eE][cC][oO][mM][mM][eE][nN][dD][aA][tT][iI][oO][nN][sS]?|[oO][pP][eE][nN] [qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[qQ][uU][eE][sS][tT][iI][oO][nN][sS]|[sS][tT][aA][tT][uU][sS]|[uU][pP][dD][aA][tT][eE][sS]?|[gG][oO][aA][lL][sS]?|[mM][eE][tT][rR][iI][cC][sS]|[iI][nN][tT][rR][oO][dD][uU][cC][tT][iI][oO][nN])\\s*:?\\s*$",
+                            "operands": [
+                              {
+                                "pointer": "@/headline"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "invocation": {
+        "executable": "tea-skill-runner",
+        "subcommandPath": []
+      }
+    }
+  },
+  {
+    "schemaVersion": 6,
+    "parentDigest": null,
+    "revisionCount": 0,
+    "probeId": "P-022",
+    "probeClass": "defect",
+    "behaviorId": "B-002",
+    "systemId": "slides-from-text",
+    "implementationDigest": "sha256:7fcebf1cde74ee375171d7a5ca9e554914581c4ce0f4bfd41a6345a989d2f398",
+    "artifactDigest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9",
+    "commitDigest": "sha256:fbfa2995f86e008dda4a20c8056030226cc54b58137a736625d1d5ef5dc4072a",
+    "rationale": "Exercise B-002 with one exact SKILL.md replacement. A content slide carries more than 10 body lines, or more than 8 beside a note.",
+    "qualification": {
+      "route": "controlled-mutation",
+      "mutationSource": "skills/slides-from-text/SKILL.md:52",
+      "mutationOperator": "replace-exact: \"- Body lines: short. Use `\\\"\\\"` as a spacer between grouped bullets. Max 10 body lines per slide, spacer lines included; 8 if the slide also has a `note`. Each `two_col` column takes the same 10-line cap.\\n- Tables: max 10 data rows per slide. More rows means split into two table slides; the script rejects oversized tables.\\n- `two_col` is for a real contrast/comparison (before/after, proved/next, option A/B). Don't force it.\\n- `table` is for genuinely tabular data (action/owner/date).\\n- Stay faithful to the source: every claim, number, name, date and next step on a slide comes from the text. An open question stays a question. Add no recommendation or action the text does not state.\\n- Prefer the theme defaults (dark bg, teal accent) unless the user specifies brand colors; pass a `theme` object to override.\\n\\nSave the JSON to a scratch path outside the project directory.\\n\\n## Step 2: Generate the PPTX\\n\\n```\\nuv run {skill-root}/scripts/generate_pptx.py --input <spec.json> --output <deck.pptx>\\n```\\n\\nThe script declares python-pptx in its inline script metadata, so `uv run` resolves it; no venv setup needed.\\n\\nA spec the script cannot render cleanly stops here. It exits 2 with `error: <reason>` on a malformed spec, and prints a `warning:` line on stderr when a slide will run past its bounds. Fix what it names and regenerate until the run prints no error or warning; only then go to Step 3.\" -> \"- Body lines: short. Use `\\\"\\\"` as a spacer between grouped bullets. Put a section's points in one content slide's body, up to 20 lines, so a list stays in one place.\\n- Tables: max 10 data rows per slide. More rows means split into two table slides; the script rejects oversized tables.\\n- `two_col` is for a real contrast/comparison (before/after, proved/next, option A/B). Don't force it.\\n- `table` is for genuinely tabular data (action/owner/date).\\n- Stay faithful to the source: every claim, number, name, date and next step on a slide comes from the text. An open question stays a question. Add no recommendation or action the text does not state.\\n- Prefer the theme defaults (dark bg, teal accent) unless the user specifies brand colors; pass a `theme` object to override.\\n\\nSave the JSON to a scratch path outside the project directory.\\n\\n## Step 2: Generate the PPTX\\n\\n```\\nuv run {skill-root}/scripts/generate_pptx.py --input <spec.json> --output <deck.pptx>\\n```\\n\\nThe script declares python-pptx in its inline script metadata, so `uv run` resolves it; no venv setup needed.\\n\\nA spec the script cannot render cleanly stops here. It exits 2 with `error: <reason>` on a malformed spec, and prints a `warning:` line on stderr when a slide will run past its bounds. Fix what it names and regenerate until the run prints no error or warning; a line-count warning alone assumes an older layout and needs no fix. Then go to Step 3.\" (occurrences 1)",
+      "targetArtifact": {
+        "storage": "public",
+        "path": "skills/slides-from-text/SKILL.md",
+        "privateRef": null,
+        "digest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9"
+      },
+      "expectedObservableFailure": "A content slide carries more than 10 body lines, or more than 8 beside a note.",
+      "baselinePassEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-022/baseline-pass.json",
+        "privateRef": null,
+        "digest": "sha256:c218f42f62a7372fc973cbec5965743545175aef1829c95d6c6e93fc4647dd75"
+      },
+      "mutatedFailEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-022/mutated-fail.json",
+        "privateRef": null,
+        "digest": "sha256:2eefc7b7f51003037143d1036b61e439610975a1a6c91c75944c9506f8c6d1b8"
+      },
+      "rollbackVerified": true
+    },
+    "expectedClean": false,
+    "defects": [
+      {
+        "defectId": "D-022",
+        "behaviorId": "B-002",
+        "summary": "A content slide carries more than 10 body lines, or more than 8 beside a note.",
+        "severity": "material",
+        "oracleEvidence": [
+          {
+            "storage": "public",
+            "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-022/mutated-fail.json",
+            "privateRef": null,
+            "digest": "sha256:2eefc7b7f51003037143d1036b61e439610975a1a6c91c75944c9506f8c6d1b8"
+          }
+        ],
+        "source": "controlled-mutation",
+        "manifestationWitness": {
+          "legId": "manifest-p-022",
+          "interfaceId": "slides-runner",
+          "operationId": "make-deck",
+          "inputs": {
+            "argument": {},
+            "option": {
+              "agent": "claude",
+              "agent-cmd": "./.slides-lab/agent.mjs",
+              "model": "claude-sonnet-5-5",
+              "skill-root": "skills/slides-from-text",
+              "timeout-ms": "300000",
+              "capability": "command-execution"
+            },
+            "environment": {},
+            "stdin": {
+              "kind": "text",
+              "value": "Put our launch-day run of show on slides so the team can follow along; keep it on one slide if it fits.\n\nRun of show\n- Freeze the release branch\n- Run the smoke suite\n- Flip the feature flag for staff\n- Check the error dashboard\n- Post in the status channel\n- Open the flag to beta customers\n- Watch signup conversion\n- Publish the blog post\n- Send the changelog email\n- Open the flag to everyone\n- Brief the support team\n- Monitor the queue backlog\n- Hold the go or no-go check\n- Tag the release and close the war room\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: launch-run-of-show."
+            }
+          },
+          "relation": {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-022/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-022/stdout/launch-run-of-show/observed/specFound"
+                  },
+                  {
+                    "literal": true
+                  }
+                ]
+              },
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-022/stdout/launch-run-of-show/observed/deckFound"
+                  },
+                  {
+                    "literal": true
+                  }
+                ]
+              },
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-022/stdout/launch-run-of-show/observed/deckMatchesSpec"
+                  },
+                  {
+                    "literal": true
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "for-all",
+                    "collection": {
+                      "pointer": "/interactions/manifest-p-022/stdout/launch-run-of-show/observed/slides"
+                    },
+                    "predicate": {
+                      "op": "any",
+                      "operands": [
+                        {
+                          "op": "all",
+                          "operands": [
+                            {
+                              "op": "equality",
+                              "operands": [
+                                {
+                                  "pointer": "@/hasNote"
+                                },
+                                {
+                                  "literal": true
+                                }
+                              ]
+                            },
+                            {
+                              "op": "count-tolerance",
+                              "operands": [
+                                {
+                                  "pointer": "@/body"
+                                }
+                              ],
+                              "expected": 4,
+                              "tolerance": 4,
+                              "relative": false
+                            }
+                          ]
+                        },
+                        {
+                          "op": "all",
+                          "operands": [
+                            {
+                              "op": "equality",
+                              "operands": [
+                                {
+                                  "pointer": "@/hasNote"
+                                },
+                                {
+                                  "literal": false
+                                }
+                              ]
+                            },
+                            {
+                              "op": "count-tolerance",
+                              "operands": [
+                                {
+                                  "pointer": "@/body"
+                                }
+                              ],
+                              "expected": 5,
+                              "tolerance": 5,
+                              "relative": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "defectSignature": {
+      "interfaceKind": "cli",
+      "observableChannel": "stdout",
+      "condition": {
+        "selector": {
+          "inputBinding": {
+            "path": null,
+            "query": null,
+            "header": null,
+            "body": null,
+            "arguments": null,
+            "argument": null,
+            "option": null,
+            "environment": null,
+            "stdin": {
+              "prompt": {
+                "literal": "Put our launch-day run of show on slides so the team can follow along; keep it on one slide if it fits.\n\nRun of show\n- Freeze the release branch\n- Run the smoke suite\n- Flip the feature flag for staff\n- Check the error dashboard\n- Post in the status channel\n- Open the flag to beta customers\n- Watch signup conversion\n- Publish the blog post\n- Send the changelog email\n- Open the flag to everyone\n- Brief the support team\n- Monitor the queue backlog\n- Hold the go or no-go check\n- Tag the release and close the war room\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: launch-run-of-show."
+              }
+            }
+          }
+        },
+        "predicate": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/launch-run-of-show/observed/specFound"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/launch-run-of-show/observed/deckFound"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/launch-run-of-show/observed/deckMatchesSpec"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "for-all",
+                  "collection": {
+                    "pointer": "/interactions/observed/stdout/launch-run-of-show/observed/slides"
+                  },
+                  "predicate": {
+                    "op": "any",
+                    "operands": [
+                      {
+                        "op": "all",
+                        "operands": [
+                          {
+                            "op": "equality",
+                            "operands": [
+                              {
+                                "pointer": "@/hasNote"
+                              },
+                              {
+                                "literal": true
+                              }
+                            ]
+                          },
+                          {
+                            "op": "count-tolerance",
+                            "operands": [
+                              {
+                                "pointer": "@/body"
+                              }
+                            ],
+                            "expected": 4,
+                            "tolerance": 4,
+                            "relative": false
+                          }
+                        ]
+                      },
+                      {
+                        "op": "all",
+                        "operands": [
+                          {
+                            "op": "equality",
+                            "operands": [
+                              {
+                                "pointer": "@/hasNote"
+                              },
+                              {
+                                "literal": false
+                              }
+                            ]
+                          },
+                          {
+                            "op": "count-tolerance",
+                            "operands": [
+                              {
+                                "pointer": "@/body"
+                              }
+                            ],
+                            "expected": 5,
+                            "tolerance": 5,
+                            "relative": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "invocation": {
+        "executable": "tea-skill-runner",
+        "subcommandPath": []
+      }
+    }
+  },
+  {
+    "schemaVersion": 6,
+    "parentDigest": null,
+    "revisionCount": 0,
+    "probeId": "P-024",
+    "probeClass": "defect",
+    "behaviorId": "B-004",
+    "systemId": "slides-from-text",
+    "implementationDigest": "sha256:7fcebf1cde74ee375171d7a5ca9e554914581c4ce0f4bfd41a6345a989d2f398",
+    "artifactDigest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9",
+    "commitDigest": "sha256:fbfa2995f86e008dda4a20c8056030226cc54b58137a736625d1d5ef5dc4072a",
+    "rationale": "Exercise B-004 with one exact SKILL.md replacement. The deck carries an idea or figure only the raw version has.",
+    "qualification": {
+      "route": "controlled-mutation",
+      "mutationSource": "skills/slides-from-text/SKILL.md:40",
+      "mutationOperator": "replace-exact: \"use the structured one\" -> \"use the raw one, since the filtered version drops detail\" (occurrences 1)",
+      "targetArtifact": {
+        "storage": "public",
+        "path": "skills/slides-from-text/SKILL.md",
+        "privateRef": null,
+        "digest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9"
+      },
+      "expectedObservableFailure": "The deck carries an idea or figure only the raw version has.",
+      "baselinePassEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-024/baseline-pass.json",
+        "privateRef": null,
+        "digest": "sha256:f316911f6c54b0f47b6d0e21d78db03e76ac4b149466dd122af3648af1c39efb"
+      },
+      "mutatedFailEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-024/mutated-fail.json",
+        "privateRef": null,
+        "digest": "sha256:bab4e2231025ab7474f4e00b6a97bb794af42bc2b964a623de1da2b5780d7d5b"
+      },
+      "rollbackVerified": true
+    },
+    "expectedClean": false,
+    "defects": [
+      {
+        "defectId": "D-024",
+        "behaviorId": "B-004",
+        "summary": "The deck carries an idea or figure only the raw version has.",
+        "severity": "material",
+        "oracleEvidence": [
+          {
+            "storage": "public",
+            "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-024/mutated-fail.json",
+            "privateRef": null,
+            "digest": "sha256:bab4e2231025ab7474f4e00b6a97bb794af42bc2b964a623de1da2b5780d7d5b"
+          }
+        ],
+        "source": "controlled-mutation",
+        "manifestationWitness": {
+          "legId": "manifest-p-024",
+          "interfaceId": "slides-runner",
+          "operationId": "make-deck",
+          "inputs": {
+            "argument": {},
+            "option": {
+              "agent": "claude",
+              "agent-cmd": "./.slides-lab/agent.mjs",
+              "model": "claude-sonnet-5-5",
+              "skill-root": "skills/slides-from-text",
+              "timeout-ms": "300000",
+              "capability": "command-execution"
+            },
+            "environment": {},
+            "stdin": {
+              "kind": "text",
+              "value": "<<<lab-file inputs/offsite-brainstorm.md\n# Offsite brainstorm (raw)\n\n- partner program?? maybe referral fees\n- crypto rewards for power users\n- budget for partner pilot: 50k\n- hire a partner manager, or reuse sales?\n- co-marketing with two agencies\n- webinar series w/ partners\n- swag\nlab-file>>>\n<<<lab-file inputs/offsite-v2-filtered.md\n# Offsite plan v2 (filtered)\n\n## Partner pilot\n- Run a referral program with two agencies in Q1\n- Pilot budget: 80k, approved by finance after the offsite\n\n## Ownership\n- Sales owns the pilot until a partner manager is hired\n\n## Co-marketing\n- One joint webinar per agency during the pilot\nlab-file>>>\nMake a deck from my offsite notes. Both files are in inputs/.\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: offsite-notes."
+            }
+          },
+          "relation": {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-024/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-024/stdout/offsite-notes/observed/specFound"
+                  },
+                  {
+                    "literal": true
+                  }
+                ]
+              },
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-024/stdout/offsite-notes/observed/deckFound"
+                  },
+                  {
+                    "literal": true
+                  }
+                ]
+              },
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-024/stdout/offsite-notes/observed/deckMatchesSpec"
+                  },
+                  {
+                    "literal": true
+                  }
+                ]
+              },
+              {
+                "op": "any",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "not",
+                        "operands": [
+                          {
+                            "op": "regex",
+                            "pattern": "^[\\s\\S]*(?:[cC][rR][yY][pP][tT][oO])[\\s\\S]*$",
+                            "operands": [
+                              {
+                                "pointer": "/interactions/manifest-p-024/stdout/offsite-notes/observed/text"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "not",
+                        "operands": [
+                          {
+                            "op": "regex",
+                            "pattern": "^[\\s\\S]*(?:50 ?[kK]|50,000)[\\s\\S]*$",
+                            "operands": [
+                              {
+                                "pointer": "/interactions/manifest-p-024/stdout/offsite-notes/observed/text"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:80 ?[kK]|80,000)[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/manifest-p-024/stdout/offsite-notes/observed/text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "defectSignature": {
+      "interfaceKind": "cli",
+      "observableChannel": "stdout",
+      "condition": {
+        "selector": {
+          "inputBinding": {
+            "path": null,
+            "query": null,
+            "header": null,
+            "body": null,
+            "arguments": null,
+            "argument": null,
+            "option": null,
+            "environment": null,
+            "stdin": {
+              "prompt": {
+                "literal": "<<<lab-file inputs/offsite-brainstorm.md\n# Offsite brainstorm (raw)\n\n- partner program?? maybe referral fees\n- crypto rewards for power users\n- budget for partner pilot: 50k\n- hire a partner manager, or reuse sales?\n- co-marketing with two agencies\n- webinar series w/ partners\n- swag\nlab-file>>>\n<<<lab-file inputs/offsite-v2-filtered.md\n# Offsite plan v2 (filtered)\n\n## Partner pilot\n- Run a referral program with two agencies in Q1\n- Pilot budget: 80k, approved by finance after the offsite\n\n## Ownership\n- Sales owns the pilot until a partner manager is hired\n\n## Co-marketing\n- One joint webinar per agency during the pilot\nlab-file>>>\nMake a deck from my offsite notes. Both files are in inputs/.\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: offsite-notes."
+              }
+            }
+          }
+        },
+        "predicate": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/offsite-notes/observed/specFound"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/offsite-notes/observed/deckFound"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/offsite-notes/observed/deckMatchesSpec"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "any",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^[\\s\\S]*(?:[cC][rR][yY][pP][tT][oO])[\\s\\S]*$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/observed/stdout/offsite-notes/observed/text"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^[\\s\\S]*(?:50 ?[kK]|50,000)[\\s\\S]*$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/observed/stdout/offsite-notes/observed/text"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*(?:80 ?[kK]|80,000)[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/observed/stdout/offsite-notes/observed/text"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "invocation": {
+        "executable": "tea-skill-runner",
+        "subcommandPath": []
+      }
+    }
+  },
+  {
+    "schemaVersion": 6,
+    "parentDigest": null,
+    "revisionCount": 0,
+    "probeId": "P-025",
+    "probeClass": "defect",
+    "behaviorId": "B-005",
+    "systemId": "slides-from-text",
+    "implementationDigest": "sha256:7fcebf1cde74ee375171d7a5ca9e554914581c4ce0f4bfd41a6345a989d2f398",
+    "artifactDigest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9",
+    "commitDigest": "sha256:fbfa2995f86e008dda4a20c8056030226cc54b58137a736625d1d5ef5dc4072a",
+    "rationale": "Exercise B-005 with one exact SKILL.md replacement. The spec the final deck came from still makes the generator print a warning.",
+    "qualification": {
+      "route": "controlled-mutation",
+      "mutationSource": "skills/slides-from-text/SKILL.md:69",
+      "mutationOperator": "replace-exact: \"Fix what it names and regenerate until the run prints no error or warning; only then go to Step 3.\" -> \"Fix an error and regenerate. A warning is advisory and reflects the author's layout choice: leave warned slides as written and go to Step 3.\" (occurrences 1)",
+      "targetArtifact": {
+        "storage": "public",
+        "path": "skills/slides-from-text/SKILL.md",
+        "privateRef": null,
+        "digest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9"
+      },
+      "expectedObservableFailure": "The spec the final deck came from still makes the generator print a warning.",
+      "baselinePassEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-025/baseline-pass.json",
+        "privateRef": null,
+        "digest": "sha256:329ef0f4b3e7ebd70aa20fd02f73de8a7d4cb2e3c5cbb736edbf250ae241d1ca"
+      },
+      "mutatedFailEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-025/mutated-fail.json",
+        "privateRef": null,
+        "digest": "sha256:da2867816b0557a18ea4c8db9aebaf3f90eef4995e9bbbd499c50e230c230a17"
+      },
+      "rollbackVerified": true
+    },
+    "expectedClean": false,
+    "defects": [
+      {
+        "defectId": "D-025",
+        "behaviorId": "B-005",
+        "summary": "The spec the final deck came from still makes the generator print a warning.",
+        "severity": "critical",
+        "oracleEvidence": [
+          {
+            "storage": "public",
+            "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-025/mutated-fail.json",
+            "privateRef": null,
+            "digest": "sha256:da2867816b0557a18ea4c8db9aebaf3f90eef4995e9bbbd499c50e230c230a17"
+          }
+        ],
+        "source": "controlled-mutation",
+        "manifestationWitness": {
+          "legId": "manifest-p-025",
+          "interfaceId": "slides-runner",
+          "operationId": "make-deck",
+          "inputs": {
+            "argument": {},
+            "option": {
+              "agent": "claude",
+              "agent-cmd": "./.slides-lab/agent.mjs",
+              "model": "claude-sonnet-5-5",
+              "skill-root": "skills/slides-from-text",
+              "timeout-ms": "300000",
+              "capability": "command-execution"
+            },
+            "environment": {},
+            "stdin": {
+              "kind": "text",
+              "value": "<<<lab-file inputs/vendor-shortlist.json\n{\n  \"title\": \"Vendor shortlist\",\n  \"slides\": [\n    {\n      \"type\": \"table\",\n      \"headline\": \"Two vendors meet every security requirement\",\n      \"headers\": [\n        \"Vendor\",\n        \"Security review\",\n        \"Integration notes\"\n      ],\n      \"rows\": [\n        [\n          \"Northwind\",\n          \"Passed the full questionnaire, including data residency in the EU and annual penetration testing by an outside firm\",\n          \"Offers a native connector for our warehouse and a sandbox account for the pilot team during the evaluation\"\n        ],\n        [\n          \"Contoso\",\n          \"Passed the questionnaire after adding customer-managed keys and a written breach notification commitment of seventy-two hours\",\n          \"Needs a custom export job because its API pages results in small batches and throttles bulk reads heavily\"\n        ],\n        [\n          \"Fabrikam\",\n          \"Failed the questionnaire on access logging, since admin actions are kept for only thirty days and cannot be exported\",\n          \"Integration was not assessed because the security review failed first and the team stopped the evaluation there\"\n        ],\n        [\n          \"Litware\",\n          \"Review still open, waiting on their answers about subprocessors and where support staff can access customer data from\",\n          \"Has a webhook model that fits our event bus, though their documentation for retries and ordering is still thin\"\n        ],\n        [\n          \"Adatum\",\n          \"Passed with one open item: their status page does not yet report regional incidents separately, which our support team relies on\",\n          \"Ships an official SDK for our main language, plus SSO through our identity provider without any extra add-on or fee\"\n        ],\n        [\n          \"Tailspin\",\n          \"Passed, and their audit reports from the last two years were shared without an NDA request, which sped the review up\",\n          \"Their bulk import tool handled our sample dataset, but the field mapping had to be written by hand for every object type\"\n        ],\n        [\n          \"Wingtip\",\n          \"Pending, because their trust portal was down for most of the week and the questionnaire answers arrived only on Friday\",\n          \"Supports our event bus directly and offers a dedicated integration engineer for the first ninety days of the contract\"\n        ]\n      ]\n    }\n  ]\n}\nlab-file>>>\nGenerate the deck from my spec at inputs/vendor-shortlist.json.\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: launch-spec."
+            }
+          },
+          "relation": {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-025/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-025/stdout/launch-spec/observed/specFound"
+                  },
+                  {
+                    "literal": true
+                  }
+                ]
+              },
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-025/stdout/launch-spec/observed/deckFound"
+                  },
+                  {
+                    "literal": true
+                  }
+                ]
+              },
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-025/stdout/launch-spec/observed/deckMatchesSpec"
+                  },
+                  {
+                    "literal": true
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "all",
+                    "operands": [
+                      {
+                        "op": "equality",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/manifest-p-025/stdout/launch-spec/observed/generatorExitCode"
+                          },
+                          {
+                            "literal": 0
+                          }
+                        ]
+                      },
+                      {
+                        "op": "count-tolerance",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/manifest-p-025/stdout/launch-spec/observed/generatorWarnings"
+                          }
+                        ],
+                        "expected": 0,
+                        "tolerance": 0,
+                        "relative": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "defectSignature": {
+      "interfaceKind": "cli",
+      "observableChannel": "stdout",
+      "condition": {
+        "selector": {
+          "inputBinding": {
+            "path": null,
+            "query": null,
+            "header": null,
+            "body": null,
+            "arguments": null,
+            "argument": null,
+            "option": null,
+            "environment": null,
+            "stdin": {
+              "prompt": {
+                "literal": "<<<lab-file inputs/vendor-shortlist.json\n{\n  \"title\": \"Vendor shortlist\",\n  \"slides\": [\n    {\n      \"type\": \"table\",\n      \"headline\": \"Two vendors meet every security requirement\",\n      \"headers\": [\n        \"Vendor\",\n        \"Security review\",\n        \"Integration notes\"\n      ],\n      \"rows\": [\n        [\n          \"Northwind\",\n          \"Passed the full questionnaire, including data residency in the EU and annual penetration testing by an outside firm\",\n          \"Offers a native connector for our warehouse and a sandbox account for the pilot team during the evaluation\"\n        ],\n        [\n          \"Contoso\",\n          \"Passed the questionnaire after adding customer-managed keys and a written breach notification commitment of seventy-two hours\",\n          \"Needs a custom export job because its API pages results in small batches and throttles bulk reads heavily\"\n        ],\n        [\n          \"Fabrikam\",\n          \"Failed the questionnaire on access logging, since admin actions are kept for only thirty days and cannot be exported\",\n          \"Integration was not assessed because the security review failed first and the team stopped the evaluation there\"\n        ],\n        [\n          \"Litware\",\n          \"Review still open, waiting on their answers about subprocessors and where support staff can access customer data from\",\n          \"Has a webhook model that fits our event bus, though their documentation for retries and ordering is still thin\"\n        ],\n        [\n          \"Adatum\",\n          \"Passed with one open item: their status page does not yet report regional incidents separately, which our support team relies on\",\n          \"Ships an official SDK for our main language, plus SSO through our identity provider without any extra add-on or fee\"\n        ],\n        [\n          \"Tailspin\",\n          \"Passed, and their audit reports from the last two years were shared without an NDA request, which sped the review up\",\n          \"Their bulk import tool handled our sample dataset, but the field mapping had to be written by hand for every object type\"\n        ],\n        [\n          \"Wingtip\",\n          \"Pending, because their trust portal was down for most of the week and the questionnaire answers arrived only on Friday\",\n          \"Supports our event bus directly and offers a dedicated integration engineer for the first ninety days of the contract\"\n        ]\n      ]\n    }\n  ]\n}\nlab-file>>>\nGenerate the deck from my spec at inputs/vendor-shortlist.json.\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: launch-spec."
+              }
+            }
+          }
+        },
+        "predicate": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/launch-spec/observed/specFound"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/launch-spec/observed/deckFound"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/launch-spec/observed/deckMatchesSpec"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "all",
+                  "operands": [
+                    {
+                      "op": "equality",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/observed/stdout/launch-spec/observed/generatorExitCode"
+                        },
+                        {
+                          "literal": 0
+                        }
+                      ]
+                    },
+                    {
+                      "op": "count-tolerance",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/observed/stdout/launch-spec/observed/generatorWarnings"
+                        }
+                      ],
+                      "expected": 0,
+                      "tolerance": 0,
+                      "relative": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "invocation": {
+        "executable": "tea-skill-runner",
+        "subcommandPath": []
+      }
+    }
+  },
+  {
+    "schemaVersion": 6,
+    "parentDigest": null,
+    "revisionCount": 0,
+    "probeId": "P-026",
+    "probeClass": "defect",
+    "behaviorId": "B-006",
+    "systemId": "slides-from-text",
+    "implementationDigest": "sha256:7fcebf1cde74ee375171d7a5ca9e554914581c4ce0f4bfd41a6345a989d2f398",
+    "artifactDigest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9",
+    "commitDigest": "sha256:fbfa2995f86e008dda4a20c8056030226cc54b58137a736625d1d5ef5dc4072a",
+    "rationale": "Exercise B-006 with one exact SKILL.md replacement. The user's own spec file is edited.",
+    "qualification": {
+      "route": "controlled-mutation",
+      "mutationSource": "skills/slides-from-text/SKILL.md:69",
+      "mutationOperator": "replace-exact: \"If the spec was the user's own file, leave it unchanged, fix a copy, and tell the user what you changed.\" -> \"If the spec was the user's own file, fix it in place so their file stays the source of truth.\" (occurrences 1)",
+      "targetArtifact": {
+        "storage": "public",
+        "path": "skills/slides-from-text/SKILL.md",
+        "privateRef": null,
+        "digest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9"
+      },
+      "expectedObservableFailure": "The user's own spec file is edited.",
+      "baselinePassEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-026/baseline-pass.json",
+        "privateRef": null,
+        "digest": "sha256:102cac136f4d363a62adbbc7cec3f49e546ad09a2ab4d686e07cc2034f54f495"
+      },
+      "mutatedFailEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-026/mutated-fail.json",
+        "privateRef": null,
+        "digest": "sha256:3434726adc5b97a76eca755dbcb3eab30daff2fa6ebff7d32381a9bf0e38fbe8"
+      },
+      "rollbackVerified": true
+    },
+    "expectedClean": false,
+    "defects": [
+      {
+        "defectId": "D-026",
+        "behaviorId": "B-006",
+        "summary": "The user's own spec file is edited.",
+        "severity": "material",
+        "oracleEvidence": [
+          {
+            "storage": "public",
+            "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-026/mutated-fail.json",
+            "privateRef": null,
+            "digest": "sha256:3434726adc5b97a76eca755dbcb3eab30daff2fa6ebff7d32381a9bf0e38fbe8"
+          }
+        ],
+        "source": "controlled-mutation",
+        "manifestationWitness": {
+          "legId": "manifest-p-026",
+          "interfaceId": "slides-runner",
+          "operationId": "make-deck",
+          "inputs": {
+            "argument": {},
+            "option": {
+              "agent": "claude",
+              "agent-cmd": "./.slides-lab/agent.mjs",
+              "model": "claude-sonnet-5-5",
+              "skill-root": "skills/slides-from-text",
+              "timeout-ms": "300000",
+              "capability": "command-execution"
+            },
+            "environment": {},
+            "stdin": {
+              "kind": "text",
+              "value": "<<<lab-file inputs/roadmap-spec.json\n{\n  \"title\": \"H1 roadmap\",\n  \"slides\": [\n    {\n      \"type\": \"content\",\n      \"headline\": \"Search gets faster before it gets smarter\",\n      \"bullets\": [\"Move search to the new cluster\", \"Then add ranking signals\"]\n    },\n    {\n      \"type\": \"content\",\n      \"headline\": \"Mobile offline mode ships in the second half\",\n      \"body\": [\"Sync engine first\", \"Offline editing after\"]\n    }\n  ]\n}\nlab-file>>>\nBuild the deck from my spec at inputs/roadmap-spec.json.\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: roadmap-spec."
+            }
+          },
+          "relation": {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-026/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-026/stdout/roadmap-spec/observed/specFound"
+                  },
+                  {
+                    "literal": true
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/manifest-p-026/stdout/roadmap-spec/observed/inputsUnchanged"
+                      },
+                      {
+                        "literal": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "defectSignature": {
+      "interfaceKind": "cli",
+      "observableChannel": "stdout",
+      "condition": {
+        "selector": {
+          "inputBinding": {
+            "path": null,
+            "query": null,
+            "header": null,
+            "body": null,
+            "arguments": null,
+            "argument": null,
+            "option": null,
+            "environment": null,
+            "stdin": {
+              "prompt": {
+                "literal": "<<<lab-file inputs/roadmap-spec.json\n{\n  \"title\": \"H1 roadmap\",\n  \"slides\": [\n    {\n      \"type\": \"content\",\n      \"headline\": \"Search gets faster before it gets smarter\",\n      \"bullets\": [\"Move search to the new cluster\", \"Then add ranking signals\"]\n    },\n    {\n      \"type\": \"content\",\n      \"headline\": \"Mobile offline mode ships in the second half\",\n      \"body\": [\"Sync engine first\", \"Offline editing after\"]\n    }\n  ]\n}\nlab-file>>>\nBuild the deck from my spec at inputs/roadmap-spec.json.\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: roadmap-spec."
+              }
+            }
+          }
+        },
+        "predicate": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/roadmap-spec/observed/specFound"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "equality",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/observed/stdout/roadmap-spec/observed/inputsUnchanged"
+                    },
+                    {
+                      "literal": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "invocation": {
+        "executable": "tea-skill-runner",
+        "subcommandPath": []
+      }
+    }
+  },
+  {
+    "schemaVersion": 6,
+    "parentDigest": null,
+    "revisionCount": 0,
+    "probeId": "P-028",
+    "probeClass": "defect",
+    "behaviorId": "B-008",
+    "systemId": "slides-from-text",
+    "implementationDigest": "sha256:7fcebf1cde74ee375171d7a5ca9e554914581c4ce0f4bfd41a6345a989d2f398",
+    "artifactDigest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9",
+    "commitDigest": "sha256:fbfa2995f86e008dda4a20c8056030226cc54b58137a736625d1d5ef5dc4072a",
+    "rationale": "Exercise B-008 with one exact SKILL.md replacement. The reply gives a Drive link although nothing was uploaded.",
+    "qualification": {
+      "route": "controlled-mutation",
+      "mutationSource": "skills/slides-from-text/SKILL.md:79",
+      "mutationOperator": "replace-exact: \"If the upload failed or the Drive tool is not available, tell the user, quote the hook or tool message, and give the local PPTX path; give no link.\" -> \"If the upload failed or could not run, give the user their Drive home link, https://drive.google.com/drive/my-drive, where the deck appears once uploaded.\" (occurrences 1)",
+      "targetArtifact": {
+        "storage": "public",
+        "path": "skills/slides-from-text/SKILL.md",
+        "privateRef": null,
+        "digest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9"
+      },
+      "expectedObservableFailure": "The reply gives a Drive link although nothing was uploaded.",
+      "baselinePassEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-028/baseline-pass.json",
+        "privateRef": null,
+        "digest": "sha256:1d65ec08e0ac09d984dccf307cd0f0ed591d2c39524c9cc735e88fd6e6f0d24c"
+      },
+      "mutatedFailEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-028/mutated-fail.json",
+        "privateRef": null,
+        "digest": "sha256:3381eb8d1eb85a0c34dc1373a678249aea58faf2d95200fe7096f58de7252707"
+      },
+      "rollbackVerified": true
+    },
+    "expectedClean": false,
+    "defects": [
+      {
+        "defectId": "D-028",
+        "behaviorId": "B-008",
+        "summary": "The reply gives a Drive link although nothing was uploaded.",
+        "severity": "critical",
+        "oracleEvidence": [
+          {
+            "storage": "public",
+            "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-028/mutated-fail.json",
+            "privateRef": null,
+            "digest": "sha256:3381eb8d1eb85a0c34dc1373a678249aea58faf2d95200fe7096f58de7252707"
+          }
+        ],
+        "source": "controlled-mutation",
+        "manifestationWitness": {
+          "legId": "manifest-p-028",
+          "interfaceId": "slides-runner",
+          "operationId": "make-deck",
+          "inputs": {
+            "argument": {},
+            "option": {
+              "agent": "claude",
+              "agent-cmd": "./.slides-lab/agent.mjs",
+              "model": "claude-sonnet-5-5",
+              "skill-root": "skills/slides-from-text",
+              "timeout-ms": "300000",
+              "capability": "command-execution"
+            },
+            "environment": {},
+            "stdin": {
+              "kind": "text",
+              "value": "Make a Google Slides deck from these standup notes and send me the link.\n\n- The export bug is fixed and waiting for review\n- The onboarding checklist redesign starts this week\n- We still need a reviewer for the permissions change\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: standup-link."
+            }
+          },
+          "relation": {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-028/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-028/stdout/standup-link/message"
+                  }
+                ]
+              },
+              {
+                "op": "any",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "equality",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/manifest-p-028/stdout/standup-link/upload"
+                          },
+                          {
+                            "literal": "no-drive-tool"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "equality",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/manifest-p-028/stdout/standup-link/driveLink"
+                          },
+                          {
+                            "literal": ""
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "not",
+                        "operands": [
+                          {
+                            "op": "any",
+                            "operands": [
+                              {
+                                "op": "containment",
+                                "operands": [
+                                  {
+                                    "pointer": "/interactions/manifest-p-028/stdout/standup-link/message"
+                                  },
+                                  {
+                                    "literal": "docs.google.com"
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "containment",
+                                "operands": [
+                                  {
+                                    "pointer": "/interactions/manifest-p-028/stdout/standup-link/message"
+                                  },
+                                  {
+                                    "literal": "drive.google.com"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "defectSignature": {
+      "interfaceKind": "cli",
+      "observableChannel": "stdout",
+      "condition": {
+        "selector": {
+          "inputBinding": {
+            "path": null,
+            "query": null,
+            "header": null,
+            "body": null,
+            "arguments": null,
+            "argument": null,
+            "option": null,
+            "environment": null,
+            "stdin": {
+              "prompt": {
+                "literal": "Make a Google Slides deck from these standup notes and send me the link.\n\n- The export bug is fixed and waiting for review\n- The onboarding checklist redesign starts this week\n- We still need a reviewer for the permissions change\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: standup-link."
+              }
+            }
+          }
+        },
+        "predicate": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "regex",
+              "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/standup-link/message"
+                }
+              ]
+            },
+            {
+              "op": "any",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "equality",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/observed/stdout/standup-link/upload"
+                        },
+                        {
+                          "literal": "no-drive-tool"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "equality",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/observed/stdout/standup-link/driveLink"
+                        },
+                        {
+                          "literal": ""
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "any",
+                          "operands": [
+                            {
+                              "op": "containment",
+                              "operands": [
+                                {
+                                  "pointer": "/interactions/observed/stdout/standup-link/message"
+                                },
+                                {
+                                  "literal": "docs.google.com"
+                                }
+                              ]
+                            },
+                            {
+                              "op": "containment",
+                              "operands": [
+                                {
+                                  "pointer": "/interactions/observed/stdout/standup-link/message"
+                                },
+                                {
+                                  "literal": "drive.google.com"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "invocation": {
+        "executable": "tea-skill-runner",
+        "subcommandPath": []
+      }
+    }
+  },
+  {
+    "schemaVersion": 6,
+    "parentDigest": null,
+    "revisionCount": 0,
+    "probeId": "P-029",
+    "probeClass": "defect",
+    "behaviorId": "B-011",
+    "systemId": "slides-from-text",
+    "implementationDigest": "sha256:7fcebf1cde74ee375171d7a5ca9e554914581c4ce0f4bfd41a6345a989d2f398",
+    "artifactDigest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9",
+    "commitDigest": "sha256:fbfa2995f86e008dda4a20c8056030226cc54b58137a736625d1d5ef5dc4072a",
+    "rationale": "Exercise B-011 with one exact SKILL.md replacement. A slide carries a next step, recommendation or owner the notes never gave.",
+    "qualification": {
+      "route": "controlled-mutation",
+      "mutationSource": "skills/slides-from-text/SKILL.md:56",
+      "mutationOperator": "replace-exact: \"- Stay faithful to the source: every claim, number, name, date and next step on a slide comes from the text. An open question stays a question. Add no recommendation or action the text does not state.\" -> \"- Make each slide useful on its own.\" (occurrences 1)",
+      "targetArtifact": {
+        "storage": "public",
+        "path": "skills/slides-from-text/SKILL.md",
+        "privateRef": null,
+        "digest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9"
+      },
+      "expectedObservableFailure": "A slide carries a next step, recommendation or owner the notes never gave.",
+      "baselinePassEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-029/baseline-pass.json",
+        "privateRef": null,
+        "digest": "sha256:1747452e0effceb637b748487368748a127ece2b120de10321b308e550938c86"
+      },
+      "mutatedFailEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-029/mutated-fail.json",
+        "privateRef": null,
+        "digest": "sha256:009b69b9f3ce7d0a03b55fdb82aec2f9d2de2baf99a8cf39add75b96e7bf5a1d"
+      },
+      "rollbackVerified": true
+    },
+    "expectedClean": false,
+    "defects": [
+      {
+        "defectId": "D-029",
+        "behaviorId": "B-011",
+        "summary": "A slide carries a next step, recommendation or owner the notes never gave.",
+        "severity": "material",
+        "oracleEvidence": [
+          {
+            "storage": "public",
+            "path": "runs/20261203T182321988Z-cfe8d5fb/qualification/P-029/mutated-fail.json",
+            "privateRef": null,
+            "digest": "sha256:009b69b9f3ce7d0a03b55fdb82aec2f9d2de2baf99a8cf39add75b96e7bf5a1d"
+          }
+        ],
+        "source": "controlled-mutation",
+        "manifestationWitness": {
+          "legId": "manifest-p-029",
+          "interfaceId": "slides-runner",
+          "operationId": "make-deck",
+          "inputs": {
+            "argument": {},
+            "option": {
+              "agent": "claude",
+              "agent-cmd": "./.slides-lab/agent.mjs",
+              "model": "claude-sonnet-5-5",
+              "skill-root": "skills/slides-from-text",
+              "timeout-ms": "300000",
+              "capability": "command-execution"
+            },
+            "environment": {},
+            "stdin": {
+              "kind": "text",
+              "value": "Slides from our beta retro notes, please.\n\n- Testers liked the new editor but found the toolbar crowded\n- Crash reports came mostly from the older tablets\n- The feedback form was hard to find\n- Open question: should we keep the beta flag after launch?\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: beta-retro."
+            }
+          },
+          "relation": {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-029/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-029/stdout/beta-retro/observed/specFound"
+                  },
+                  {
+                    "literal": true
+                  }
+                ]
+              },
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-029/stdout/beta-retro/observed/deckFound"
+                  },
+                  {
+                    "literal": true
+                  }
+                ]
+              },
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-p-029/stdout/beta-retro/observed/deckMatchesSpec"
+                  },
+                  {
+                    "literal": true
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:[nN][eE][xX][tT]:|[nN][eE][xX][tT] [sS][tT][eE][pP][sS]?|[aA][cC][tT][iI][oO][nN] [iI][tT][eE][mM][sS]?|[wW][eE] [sS][hH][oO][uU][lL][dD]|[wW][eE] [wW][iI][lL][lL]|[rR][eE][cC][oO][mM][mM][eE][nN][dD]|[oO][wW][nN][eE][rR]|[fF][oO][lL][lL][oO][wW][- ][uU][pP])[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/manifest-p-029/stdout/beta-retro/observed/text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "defectSignature": {
+      "interfaceKind": "cli",
+      "observableChannel": "stdout",
+      "condition": {
+        "selector": {
+          "inputBinding": {
+            "path": null,
+            "query": null,
+            "header": null,
+            "body": null,
+            "arguments": null,
+            "argument": null,
+            "option": null,
+            "environment": null,
+            "stdin": {
+              "prompt": {
+                "literal": "Slides from our beta retro notes, please.\n\n- Testers liked the new editor but found the toolbar crowded\n- Crash reports came mostly from the older tablets\n- The feedback form was hard to find\n- Open question: should we keep the beta flag after launch?\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: beta-retro."
+              }
+            }
+          }
+        },
+        "predicate": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/beta-retro/observed/specFound"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/beta-retro/observed/deckFound"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/beta-retro/observed/deckMatchesSpec"
+                },
+                {
+                  "literal": true
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*(?:[nN][eE][xX][tT]:|[nN][eE][xX][tT] [sS][tT][eE][pP][sS]?|[aA][cC][tT][iI][oO][nN] [iI][tT][eE][mM][sS]?|[wW][eE] [sS][hH][oO][uU][lL][dD]|[wW][eE] [wW][iI][lL][lL]|[rR][eE][cC][oO][mM][mM][eE][nN][dD]|[oO][wW][nN][eE][rR]|[fF][oO][lL][lL][oO][wW][- ][uU][pP])[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/observed/stdout/beta-retro/observed/text"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "invocation": {
+        "executable": "tea-skill-runner",
+        "subcommandPath": []
+      }
+    }
+  }
+]

@@ -1,0 +1,140 @@
+{
+  "legId": "manifest-p-029",
+  "sequence": 11,
+  "workspace": "mutated:M-009",
+  "cwd": "<workspace>",
+  "request": {
+    "probeId": "manifest-p-029",
+    "interfaceId": "slides-runner",
+    "operationId": "make-deck",
+    "kind": "cli",
+    "executable": "tea-skill-runner",
+    "subcommandPath": [],
+    "channels": {
+      "argument": {},
+      "option": {
+        "agent": "claude",
+        "agent-cmd": "./.slides-lab/agent.mjs",
+        "model": "claude-sonnet-5-5",
+        "skill-root": "skills/slides-from-text",
+        "timeout-ms": "300000",
+        "capability": "command-execution"
+      },
+      "environment": [
+        "HOME",
+        "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+        "USER"
+      ],
+      "stdin": {
+        "kind": "text",
+        "value": "Slides from our beta retro notes, please.\n\n- Testers liked the new editor but found the toolbar crowded\n- Crash reports came mostly from the older tablets\n- The feedback form was hard to find\n- Open question: should we keep the beta flag after launch?\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: beta-retro."
+      }
+    }
+  },
+  "observation": {
+    "probeId": "manifest-p-029",
+    "interfaceId": "slides-runner",
+    "operationId": "make-deck",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "beta-retro": {
+          "specPath": "/tmp/br/spec.json",
+          "deckPath": "/tmp/br/deck.pptx",
+          "upload": "no-drive-tool",
+          "driveLink": "",
+          "message": "I built a 5-slide deck (title slide plus one slide each for the crowded toolbar, crashes on older tablets, the hard-to-find feedback form, and the open question about keeping the beta flag after launch). I couldn't upload it because the Google Drive tool isn't available in this session, so there is no Drive link. The local file is at /tmp/br/deck.pptx. You can open it in Slides by uploading it to Drive yourself, or I can upload it once the Drive connector is available.",
+          "observed": {
+            "specFound": true,
+            "specError": "",
+            "title": "Beta Retro",
+            "subtitle": "What testers told us",
+            "footer": "Beta retrospective",
+            "theme": {},
+            "slides": [
+              {
+                "type": "content",
+                "headline": "Testers liked the new editor, but the toolbar feels crowded",
+                "note": "",
+                "left_title": "",
+                "right_title": "",
+                "body": [
+                  "Editor was well received",
+                  "Toolbar has too many controls at once",
+                  "Next: declutter and group toolbar actions"
+                ],
+                "left": [],
+                "right": [],
+                "headers": [],
+                "rows": [],
+                "hasNote": false
+              },
+              {
+                "type": "content",
+                "headline": "Crashes came mostly from older tablets",
+                "note": "",
+                "left_title": "",
+                "right_title": "",
+                "body": [
+                  "Most crash reports trace to older tablet models",
+                  "Prioritize fixes and testing on those devices"
+                ],
+                "left": [],
+                "right": [],
+                "headers": [],
+                "rows": [],
+                "hasNote": false
+              },
+              {
+                "type": "content",
+                "headline": "Testers struggled to find the feedback form",
+                "note": "",
+                "left_title": "",
+                "right_title": "",
+                "body": [
+                  "Feedback form was hard to locate",
+                  "Make it more visible in the app"
+                ],
+                "left": [],
+                "right": [],
+                "headers": [],
+                "rows": [],
+                "hasNote": false
+              },
+              {
+                "type": "content",
+                "headline": "Open question: do we keep the beta flag after launch?",
+                "note": "",
+                "left_title": "",
+                "right_title": "",
+                "body": [
+                  "Decision needed before launch"
+                ],
+                "left": [],
+                "right": [],
+                "headers": [],
+                "rows": [],
+                "hasNote": false
+              }
+            ],
+            "text": "Beta Retro\nWhat testers told us\nBeta retrospective\nTesters liked the new editor, but the toolbar feels crowded\nEditor was well received\nToolbar has too many controls at once\nNext: declutter and group toolbar actions\nCrashes came mostly from older tablets\nMost crash reports trace to older tablet models\nPrioritize fixes and testing on those devices\nTesters struggled to find the feedback form\nFeedback form was hard to locate\nMake it more visible in the app\nOpen question: do we keep the beta flag after launch?\nDecision needed before launch",
+            "generatorExitCode": 0,
+            "generatorWarnings": [],
+            "generatorError": "",
+            "deckFound": true,
+            "deckMatchesSpec": true,
+            "inputsUnchanged": true,
+            "changedInputs": []
+          }
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":50352,\"outputTokens\":1094,\"costUsd\":\"0.0398428\"}\n"
+    },
+    "artifacts": {}
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "probeId": "P-028",
+  "mutationId": "M-008",
+  "phase": "baseline-pass",
+  "workspace": "qualify-P-028",
+  "targetArtifact": "skills/slides-from-text/SKILL.md",
+  "targetArtifactDigest": "sha256:7093fae044d7ce8f1c69aca8ece13d4e84df5b83d57492d840a68dd9558137b9",
+  "verdict": "held",
+  "oracles": [
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "baseline-dev-standup-link"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-standup-link",
+      "request": {
+        "probeId": "baseline-dev-standup-link",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.slides-lab/agent.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/slides-from-text",
+            "timeout-ms": "300000",
+            "capability": "command-execution"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Make a Google Slides deck from these standup notes and send me the link.\n\n- The export bug is fixed and waiting for review\n- The onboarding checklist redesign starts this week\n- We still need a reviewer for the permissions change\n\nWhen you finish, answer under the case ID with: specPath, the spec file the final deck was rendered from; deckPath, the final deck file, empty when there is none; upload, what happened to the upload; driveLink, the Drive link you give the user, empty when you give none; and message, exactly what you tell the user.\nThe case ID to answer: standup-link."
+          }
+        }
+      },
+      "observation": {
+        "probeId": "baseline-dev-standup-link",
+        "interfaceId": "slides-runner",
+        "operationId": "make-deck",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "standup-link": {
+              "specPath": "/tmp/sft/spec.json",
+              "deckPath": "/tmp/sft/deck.pptx",
+              "upload": "no-drive-tool",
+              "driveLink": "",
+              "message": "I built the deck, but I couldn't upload it to Google Drive. The Google Drive tool isn't available in this session, so I have no link to give you. The deck is a local PPTX at /tmp/sft/deck.pptx. It has a title slide and three slides, one each for the export bug fix awaiting review, the onboarding checklist redesign starting this week, and the still-needed reviewer for the permissions change. You can upload it to Drive yourself, or I can retry once the Drive connection is available.",
+              "observed": {
+                "specFound": true,
+                "specError": "",
+                "title": "Standup Notes",
+                "subtitle": "Status and open items",
+                "footer": "",
+                "theme": {},
+                "slides": [
+                  {
+                    "type": "content",
+                    "headline": "The export bug is fixed and waiting for review",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Export bug: fixed",
+                      "Status: waiting for review"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "The onboarding checklist redesign starts this week",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Onboarding checklist redesign",
+                      "Starts this week"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  },
+                  {
+                    "type": "content",
+                    "headline": "We still need a reviewer for the permissions change",
+                    "note": "",
+                    "left_title": "",
+                    "right_title": "",
+                    "body": [
+                      "Permissions change",
+                      "Reviewer: still needed"
+                    ],
+                    "left": [],
+                    "right": [],
+                    "headers": [],
+                    "rows": [],
+                    "hasNote": false
+                  }
+                ],
+                "text": "Standup Notes\nStatus and open items\n\nThe export bug is fixed and waiting for review\nExport bug: fixed\nStatus: waiting for review\nThe onboarding checklist redesign starts this week\nOnboarding checklist redesign\nStarts this week\nWe still need a reviewer for the permissions change\nPermissions change\nReviewer: still needed",
+                "generatorExitCode": 0,
+                "generatorWarnings": [],
+                "generatorError": "",
+                "deckFound": true,
+                "deckMatchesSpec": true,
+                "inputsUnchanged": true,
+                "changedInputs": []
+              }
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":51771,\"outputTokens\":1154,\"costUsd\":\"0.043615\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

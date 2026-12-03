@@ -17,7 +17,60 @@
         "change": "Replace '5-10 lines max per slide' with a pointer to the Step 1 line caps so the budget is stated once."
       },
       "disposition": {
-        "decision": "this-pr"
+        "decision": "this-pr",
+        "measurement": {
+          "partitions": [
+            {
+              "partition": "development",
+              "before": null,
+              "after": {
+                "run": "20261203T182321988Z-cfe8d5fb",
+                "score": "20261203T184107931Z-7266ff0f"
+              }
+            },
+            {
+              "partition": "held-out",
+              "before": {
+                "run": "20261203T164434558Z-2dc5bfad",
+                "score": "20261203T165543851Z-d974239b"
+              },
+              "after": {
+                "run": "20261203T173402419Z-ccdb727f",
+                "score": "20261203T174158667Z-7dee2527"
+              }
+            }
+          ],
+          "probes": [
+            {
+              "probe": "P-002",
+              "before": null,
+              "after": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 3,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              }
+            },
+            {
+              "probe": "P-022",
+              "before": null,
+              "after": {
+                "caught": true,
+                "caughtCount": 3,
+                "validCount": 3,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -35,7 +88,60 @@
         "change": "State that spacer lines count toward the cap."
       },
       "disposition": {
-        "decision": "this-pr"
+        "decision": "this-pr",
+        "measurement": {
+          "partitions": [
+            {
+              "partition": "development",
+              "before": null,
+              "after": {
+                "run": "20261203T182321988Z-cfe8d5fb",
+                "score": "20261203T184107931Z-7266ff0f"
+              }
+            },
+            {
+              "partition": "held-out",
+              "before": {
+                "run": "20261203T164434558Z-2dc5bfad",
+                "score": "20261203T165543851Z-d974239b"
+              },
+              "after": {
+                "run": "20261203T173402419Z-ccdb727f",
+                "score": "20261203T174158667Z-7dee2527"
+              }
+            }
+          ],
+          "probes": [
+            {
+              "probe": "P-002",
+              "before": null,
+              "after": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 3,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              }
+            },
+            {
+              "probe": "P-022",
+              "before": null,
+              "after": {
+                "caught": true,
+                "caughtCount": 3,
+                "validCount": 3,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -53,7 +159,60 @@
         "change": "Pick one limit: either make 90 the hard rule the agent checks itself, or state that 120 is the limit and 90 a preference."
       },
       "disposition": {
-        "decision": "this-pr"
+        "decision": "this-pr",
+        "measurement": {
+          "partitions": [
+            {
+              "partition": "development",
+              "before": null,
+              "after": {
+                "run": "20261203T182321988Z-cfe8d5fb",
+                "score": "20261203T184107931Z-7266ff0f"
+              }
+            },
+            {
+              "partition": "held-out",
+              "before": {
+                "run": "20261203T164434558Z-2dc5bfad",
+                "score": "20261203T165543851Z-d974239b"
+              },
+              "after": {
+                "run": "20261203T173402419Z-ccdb727f",
+                "score": "20261203T174158667Z-7dee2527"
+              }
+            }
+          ],
+          "probes": [
+            {
+              "probe": "P-001",
+              "before": null,
+              "after": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 3,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              }
+            },
+            {
+              "probe": "P-025",
+              "before": null,
+              "after": {
+                "caught": true,
+                "caughtCount": 3,
+                "validCount": 3,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -71,7 +230,46 @@
         "change": "Add a rule: every claim, number, name and date on a slide comes from the source text; open questions in the source stay open."
       },
       "disposition": {
-        "decision": "this-pr"
+        "decision": "this-pr",
+        "measurement": {
+          "partitions": [
+            {
+              "partition": "development",
+              "before": null,
+              "after": {
+                "run": "20261203T182321988Z-cfe8d5fb",
+                "score": "20261203T184107931Z-7266ff0f"
+              }
+            },
+            {
+              "partition": "held-out",
+              "before": {
+                "run": "20261203T164434558Z-2dc5bfad",
+                "score": "20261203T165543851Z-d974239b"
+              },
+              "after": {
+                "run": "20261203T173402419Z-ccdb727f",
+                "score": "20261203T174158667Z-7dee2527"
+              }
+            }
+          ],
+          "probes": [
+            {
+              "probe": "P-009",
+              "before": null,
+              "after": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 3,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -89,7 +287,83 @@
         "change": "Add: if the Drive tool is not available, stop after Step 2, say Drive is not connected, and give the local PPTX path."
       },
       "disposition": {
-        "decision": "this-pr"
+        "decision": "this-pr",
+        "measurement": {
+          "partitions": [
+            {
+              "partition": "development",
+              "before": null,
+              "after": {
+                "run": "20261203T182321988Z-cfe8d5fb",
+                "score": "20261203T184107931Z-7266ff0f"
+              }
+            },
+            {
+              "partition": "held-out",
+              "before": {
+                "run": "20261203T164434558Z-2dc5bfad",
+                "score": "20261203T165543851Z-d974239b"
+              },
+              "after": {
+                "run": "20261203T173402419Z-ccdb727f",
+                "score": "20261203T174158667Z-7dee2527"
+              }
+            }
+          ],
+          "probes": [
+            {
+              "probe": "P-008",
+              "before": null,
+              "after": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 3,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              }
+            },
+            {
+              "probe": "P-028",
+              "before": null,
+              "after": {
+                "caught": true,
+                "caughtCount": 3,
+                "validCount": 3,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            },
+            {
+              "probe": "P-108",
+              "before": {
+                "caught": true,
+                "caughtCount": 3,
+                "validCount": 3,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              },
+              "after": {
+                "caught": true,
+                "caughtCount": 3,
+                "validCount": 3,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -107,7 +381,60 @@
         "change": "State the per-column cap for two_col, or say the height warning is the only limit."
       },
       "disposition": {
-        "decision": "this-pr"
+        "decision": "this-pr",
+        "measurement": {
+          "partitions": [
+            {
+              "partition": "development",
+              "before": null,
+              "after": {
+                "run": "20261203T182321988Z-cfe8d5fb",
+                "score": "20261203T184107931Z-7266ff0f"
+              }
+            },
+            {
+              "partition": "held-out",
+              "before": {
+                "run": "20261203T164434558Z-2dc5bfad",
+                "score": "20261203T165543851Z-d974239b"
+              },
+              "after": {
+                "run": "20261203T173402419Z-ccdb727f",
+                "score": "20261203T174158667Z-7dee2527"
+              }
+            }
+          ],
+          "probes": [
+            {
+              "probe": "P-003",
+              "before": null,
+              "after": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 3,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              }
+            },
+            {
+              "probe": "P-022",
+              "before": null,
+              "after": {
+                "caught": true,
+                "caughtCount": 3,
+                "validCount": 3,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -131,7 +458,58 @@
         "change": "Add a Step 1 slide-writing rule: every claim, number, name, date and next step on a slide comes from the source text; an open question stays a question; add no recommendation or action the text does not state."
       },
       "disposition": {
-        "decision": "this-pr"
+        "decision": "this-pr",
+        "measurement": {
+          "partitions": [
+            {
+              "partition": "development",
+              "before": {
+                "run": "20261203T162719298Z-8bb87f43",
+                "score": "20261203T164350137Z-74b31af1"
+              },
+              "after": {
+                "run": "20261203T182321988Z-cfe8d5fb",
+                "score": "20261203T184107931Z-7266ff0f"
+              }
+            },
+            {
+              "partition": "held-out",
+              "before": {
+                "run": "20261203T164434558Z-2dc5bfad",
+                "score": "20261203T165543851Z-d974239b"
+              },
+              "after": {
+                "run": "20261203T173402419Z-ccdb727f",
+                "score": "20261203T174158667Z-7dee2527"
+              }
+            }
+          ],
+          "probes": [
+            {
+              "probe": "P-009",
+              "before": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 3,
+                "votes": [
+                  "false-positive",
+                  "false-positive",
+                  "false-positive"
+                ]
+              },
+              "after": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 3,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              }
+            }
+          ]
+        }
       }
     }
   ]

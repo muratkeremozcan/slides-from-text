@@ -69,3 +69,8 @@ Pending adopter answers at intake: Drive scope, target model, evaluation folder 
 Stage 12 appends this section.
 
 - Existing CI: `.github/workflows/ci.yml` on `pull_request` and push to `main`: `lint` (ruff check and format) and `test` (pytest on ubuntu and macOS, Python 3.11 and 3.13, plus a `uv run` smoke of the script).
+- Merge flow: no branch protection file in the repository; Murat merges by hand.
+- Release flow: none; no tags or release workflow. The release event is a maintainer's change to `skills/slides-from-text/`, run locally on a Mac.
+- Risk profile: two critical behaviors (B-005, B-008); about 100 Sonnet calls per development run and 55 per held-out run on Murat's subscription; a missed defect reaches anyone who pulls the repository.
+- Tier exits: `pr` 0 (5 checks, 0 blocking, replay CONCERNS warnings, G-006); `release` not run here after acceptance (held-out fails until G-005 closes).
+- Hand-off: `bmad-tea-framework` with CI scope, Edit on `.github/workflows/ci.yml`.
