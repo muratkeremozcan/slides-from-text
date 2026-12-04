@@ -107,8 +107,19 @@ skill. Write the verdict and cited evidence to `grading.json` in each attempt fo
 Inspect the tool calls behind isolated trigger hits before interpreting the canary scores.
 The runners keep each run in its own ignored folder under `.eval-results/`.
 
-For the grounding comparison, copy the original skill at `11dfac9` and add this
-line to the candidate's Step 1 before the theme rule.
+Create two skill directories for the grounding comparison.
+
+```bash
+mkdir -p .eval-results
+comparison="$(mktemp -d .eval-results/grounding.XXXXXX)"
+git archive 11dfac9 skills/slides-from-text | tar -xf - -C "$comparison"
+prior="$comparison/skills/slides-from-text"
+candidate="$comparison/candidate/slides-from-text"
+mkdir -p "$comparison/candidate"
+cp -R "$prior" "$candidate"
+```
+
+Add this bullet to `$candidate/SKILL.md` in Step 1 before the theme rule.
 
 > Before finalizing, check each headline, body line and title-slide date against
 > the source. Keep the scope, time frame and decision status in the same line as
