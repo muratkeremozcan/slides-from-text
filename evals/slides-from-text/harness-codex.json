@@ -1,0 +1,34 @@
+{
+  "command": [
+    "python3",
+    "-c",
+    "import json\nimport os\nimport shutil\nimport sys\nfrom pathlib import Path\n\ncodex = shutil.which(\"codex\")\nif codex is None:\n    sys.exit(\"codex executable not found on PATH\")\nbinary = str(Path(codex).resolve())\npaths = {\":minimal\": \"read\", \":workspace_roots\": \"read\", binary: \"read\"}\nrules = \", \".join(f\"{json.dumps(path)}={json.dumps(access)}\" for path, access in paths.items())\nprofile = \"permissions.slides_eval.filesystem={\" + rules + \"}\"\nos.execv(binary, [binary, \"-c\", profile, *sys.argv[1:]])\n",
+    "--ask-for-approval",
+    "never",
+    "exec",
+    "--json",
+    "--ephemeral",
+    "--ignore-user-config",
+    "--skip-git-repo-check",
+    "-c",
+    "default_permissions=\"slides_eval\"",
+    "-c",
+    "mcp_servers={}",
+    "-c",
+    "plugins={}",
+    "-c",
+    "web_search=\"disabled\"",
+    "--disable",
+    "apps",
+    "{prompt}"
+  ],
+  "skill_dir": ".agents/skills",
+  "env": {
+    "CODEX_HOME": "~/.codex",
+    "BROWSER": "/usr/bin/false",
+    "NO_BROWSER": "1"
+  },
+  "home_files": [
+    ".codex/auth.json"
+  ]
+}

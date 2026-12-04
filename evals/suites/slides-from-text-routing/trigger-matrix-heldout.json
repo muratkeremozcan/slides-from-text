@@ -1,0 +1,8 @@
+[
+  {"query":"I need a deck I can walk a steering committee through. Raw notes: switchboards swapped in May, follow-up audit found two loose labels, facilities replaces both next week.", "expect":"slides-from-text"},
+  {"query":"Could you turn the following scribbles into a presentation for new volunteers? Use the south gate, sign in by 8, grab a radio, ask the lead if supplies run low.", "expect":"slides-from-text"},
+  {"query":"Pull together Google Slides from the meeting dump for the help desk. The queue opened early, the wait stayed under ten minutes, and the Friday hours are undecided.", "expect":"slides-from-text"},
+  {"query":"Use ve-slides for an offline HTML slide deck. Notes: route moved to Oak Street and the stop across from the library reopens Friday.", "expect":"ve-slides"},
+  {"query":"Help me brainstorm talking points for a school presentation about why the community garden needs water on weekends.", "expect":"bmad-brainstorming"},
+  {"query":"Count the words in this presentation headline: 'Fewer people waited at the south gate in April.'", "expect":null}
+]

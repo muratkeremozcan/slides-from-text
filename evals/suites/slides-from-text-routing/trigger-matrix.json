@@ -1,0 +1,12 @@
+[
+  {"query":"make slides from my brainstorm. Pilot added 18 accounts. Setup was slow. Finance will decide on expansion next month.", "expect":"slides-from-text"},
+  {"query":"Turn this Slack thread into a slide deck for all-hands. Casey: 14 squads moved. Riley: one is blocked on QA. Dana: we check again Tuesday.", "expect":"slides-from-text"},
+  {"query":"Here are notes from our standup. Put them into a Google Slides deck. Exports passed review Tuesday, onboarding starts Friday, and the permissions review is unassigned.", "expect":"slides-from-text"},
+  {"query":"Make a presentation for the release retro from this: the queue took six minutes to recover, on-call rotated the primary, and we still need to pick a simulation date.", "expect":"slides-from-text"},
+  {"query":"Generate a deck from this rough outline: team trial starts Monday, only opt-in accounts are eligible, and we review the metrics after a week.", "expect":"slides-from-text"},
+  {"query":"Use ve-slides for a self-contained HTML deck from this: mainframe traffic moved overnight, reconciliation passed at 8 a.m.", "expect":"ve-slides"},
+  {"query":"Use visual-explainer for an HTML architecture diagram. A worker takes a job from the queue, writes a receipt, and a reconciler reads it.", "expect":"visual-explainer"},
+  {"query":"Help me brainstorm opening stories I could tell in a presentation about a checkout pilot. We learned people missed the save button.", "expect":"bmad-brainstorming"},
+  {"query":"Use CTO filter on this leadership update before I send it: rollout is complete, one team is waiting on Finance approval, and our next check is Monday.", "expect":"cto-filter"},
+  {"query":"How many slide titles are in this outline? Launch status; Pilot outcomes; Open questions.", "expect":null}
+]

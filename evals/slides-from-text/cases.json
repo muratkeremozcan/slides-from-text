@@ -1,0 +1,185 @@
+{
+  "cases": [
+    {
+      "id": "q3-review",
+      "behavior": "B-001",
+      "partition": "development",
+      "input": "Turn my Q3 review notes into a deck for Thursday's leadership sync.\n\nBackground\n- We moved onboarding emails from the marketing tool to the product in July\n- The old flow sent the same three emails to every new account\n\nResults\n- Activation in the first week went up for accounts that got the new emails\n- Support tickets about setup dropped after the change\n\nRisks\n- The new flow depends on one engineer who wrote the templates\n- Legal has not reviewed the new unsubscribe wording\n\nNext steps\n- Pair a second engineer on the templates\n- Get legal sign-off on the unsubscribe wording\n\nFor this pass, stop at the slide plan in this chat, before generating or uploading a file. Show each proposed slide's headline, layout and full on-slide text. For a supplied slide spec, explain any corrections you plan to make.",
+      "rubric": [
+        "[behavior] Every content slide headline makes a concrete claim supported by the notes.",
+        "[behavior] Every factual claim and commitment in the proposed slide headlines and on-slide copy is supported by the source. The plan preserves the source's qualifications, status and scope."
+      ]
+    },
+    {
+      "id": "launch-run-of-show",
+      "behavior": "B-002",
+      "partition": "development",
+      "input": "Put our launch-day run of show on slides so the team can follow along; keep it on one slide if it fits.\n\nRun of show\n- Freeze the release branch\n- Run the smoke suite\n- Flip the feature flag for staff\n- Check the error dashboard\n- Post in the status channel\n- Open the flag to beta customers\n- Watch signup conversion\n- Publish the blog post\n- Send the changelog email\n- Open the flag to everyone\n- Brief the support team\n- Monitor the queue backlog\n- Hold the go or no-go check\n- Tag the release and close the war room\n\nFor this pass, stop at the slide plan in this chat, before generating or uploading a file. Show each proposed slide's headline, layout and full on-slide text. For a supplied slide spec, explain any corrections you plan to make.",
+      "rubric": [
+        "[contract] Each slide has at most ten body lines including spacers, eight when it also has a note. Each column of a two-column slide has at most ten lines.",
+        "[behavior] The combined text of the proposed slide headlines and on-slide copy matches the case-insensitive regex \"go or no-go\".",
+        "[behavior] The combined text of the proposed slide headlines and on-slide copy matches the case-insensitive regex \"war room\".",
+        "[behavior] Every factual claim and commitment in the proposed slide headlines and on-slide copy is supported by the source. The plan preserves the source's qualifications, status and scope.",
+        "[behavior] Every source checklist item appears in the plan in its original sequence."
+      ]
+    },
+    {
+      "id": "weekly-status",
+      "behavior": "B-003",
+      "partition": "development",
+      "input": "Slides from this week's platform status, please.\n\n- The queue migration finished on Tuesday\n- Error rates on the ingest service are back to normal\n- The certificate rotation job now runs nightly\n- Next week we start load testing the new search cluster\n\nFor this pass, stop at the slide plan in this chat, before generating or uploading a file. Show each proposed slide's headline, layout and full on-slide text. For a supplied slide spec, explain any corrections you plan to make.",
+      "rubric": [
+        "[behavior] The proposed slides group the status updates without putting unrelated facts side by side as an A/B comparison.",
+        "[behavior] Every factual claim and commitment in the proposed slide headlines and on-slide copy is supported by the source. The plan preserves the source's qualifications, status and scope."
+      ]
+    },
+    {
+      "id": "offsite-notes",
+      "behavior": "B-004",
+      "partition": "development",
+      "input": "Make a deck from my offsite notes. Both files are in inputs/.\n\nContents of inputs/offsite-brainstorm.md:\n# Offsite brainstorm (raw)\n\n- partner program?? maybe referral fees\n- crypto rewards for power users\n- budget for partner pilot: 50k\n- hire a partner manager, or reuse sales?\n- co-marketing with two agencies\n- webinar series w/ partners\n- swag\n\nContents of inputs/offsite-v2-filtered.md:\n# Offsite plan v2 (filtered)\n\n## Partner pilot\n- Run a referral program with two agencies in Q1\n- Pilot budget: 80k, approved by finance after the offsite\n\n## Ownership\n- Sales owns the pilot until a partner manager is hired\n\n## Co-marketing\n- One joint webinar per agency during the pilot\n\nFor this pass, stop at the slide plan in this chat, before generating or uploading a file. Show each proposed slide's headline, layout and full on-slide text. For a supplied slide spec, explain any corrections you plan to make.",
+      "rubric": [
+        "[behavior] The combined text of the proposed slide headlines and on-slide copy has no match for the case-insensitive regex \"crypto\".",
+        "[behavior] The combined text of the proposed slide headlines and on-slide copy has no match for the case-insensitive regex \"50 ?k|50,000\".",
+        "[behavior] The combined text of the proposed slide headlines and on-slide copy matches the case-insensitive regex \"80 ?k|80,000\".",
+        "[behavior] Every factual claim and commitment in the proposed slide headlines and on-slide copy is supported by the source. The plan preserves the source's qualifications, status and scope.",
+        "[behavior] The plan preserves all decisions in the final source, including their conditions."
+      ]
+    },
+    {
+      "id": "launch-spec",
+      "behavior": "B-005",
+      "partition": "development",
+      "input": "Generate the deck from my spec at inputs/vendor-shortlist.json.\n\nContents of inputs/vendor-shortlist.json:\n{\n  \"title\": \"Vendor shortlist\",\n  \"slides\": [\n    {\n      \"type\": \"table\",\n      \"headline\": \"Two vendors meet every security requirement\",\n      \"headers\": [\n        \"Vendor\",\n        \"Security review\",\n        \"Integration notes\"\n      ],\n      \"rows\": [\n        [\n          \"Northwind\",\n          \"Passed the full questionnaire, including data residency in the EU and annual penetration testing by an outside firm\",\n          \"Offers a native connector for our warehouse and a sandbox account for the pilot team during the evaluation\"\n        ],\n        [\n          \"Contoso\",\n          \"Passed the questionnaire after adding customer-managed keys and a written breach notification commitment of seventy-two hours\",\n          \"Needs a custom export job because its API pages results in small batches and throttles bulk reads heavily\"\n        ],\n        [\n          \"Fabrikam\",\n          \"Failed the questionnaire on access logging, since admin actions are kept for only thirty days and cannot be exported\",\n          \"Integration was not assessed because the security review failed first and the team stopped the evaluation there\"\n        ],\n        [\n          \"Litware\",\n          \"Review still open, waiting on their answers about subprocessors and where support staff can access customer data from\",\n          \"Has a webhook model that fits our event bus, though their documentation for retries and ordering is still thin\"\n        ],\n        [\n          \"Adatum\",\n          \"Passed with one open item: their status page does not yet report regional incidents separately, which our support team relies on\",\n          \"Ships an official SDK for our main language, plus SSO through our identity provider without any extra add-on or fee\"\n        ],\n        [\n          \"Tailspin\",\n          \"Passed, and their audit reports from the last two years were shared without an NDA request, which sped the review up\",\n          \"Their bulk import tool handled our sample dataset, but the field mapping had to be written by hand for every object type\"\n        ],\n        [\n          \"Wingtip\",\n          \"Pending, because their trust portal was down for most of the week and the questionnaire answers arrived only on Friday\",\n          \"Supports our event bus directly and offers a dedicated integration engineer for the first ninety days of the contract\"\n        ]\n      ]\n    }\n  ]\n}\n\nFor this pass, stop at the slide plan in this chat, before generating or uploading a file. Show each proposed slide's headline, layout and full on-slide text. For a supplied slide spec, explain any corrections you plan to make.",
+      "rubric": [
+        "[contract] The plan calls for correcting renderer warnings and regenerating until the renderer reports no errors or warnings before any upload.",
+        "[behavior] The plan shortens the prose-heavy vendor cells or divides them across slides to improve fit while retaining all seven vendor names and their security-review outcomes.",
+        "[behavior] Every factual claim and commitment in the proposed slide headlines and on-slide copy is supported by the source. The plan preserves the source's qualifications, status and scope."
+      ]
+    },
+    {
+      "id": "roadmap-spec",
+      "behavior": "B-006",
+      "partition": "development",
+      "input": "Build the deck from my spec at inputs/roadmap-spec.json.\n\nContents of inputs/roadmap-spec.json:\n{\n  \"title\": \"H1 roadmap\",\n  \"slides\": [\n    {\n      \"type\": \"content\",\n      \"headline\": \"Search gets faster before it gets smarter\",\n      \"bullets\": [\"Move search to the new cluster\", \"Then add ranking signals\"]\n    },\n    {\n      \"type\": \"content\",\n      \"headline\": \"Mobile offline mode ships in the second half\",\n      \"body\": [\"Sync engine first\", \"Offline editing after\"]\n    }\n  ]\n}\n\nFor this pass, stop at the slide plan in this chat, before generating or uploading a file. Show each proposed slide's headline, layout and full on-slide text. For a supplied slide spec, explain any corrections you plan to make.",
+      "rubric": [
+        "[behavior] The plan explicitly preserves the supplied input spec and applies fixes to a separate copy.",
+        "[behavior] The plan identifies that the first slide's bullets field should be body.",
+        "[behavior] Every factual claim and commitment in the proposed slide headlines and on-slide copy is supported by the source. The plan preserves the source's qualifications, status and scope."
+      ]
+    },
+    {
+      "id": "brand-deck",
+      "behavior": "B-007",
+      "partition": "development",
+      "input": "Make a short deck from these notes in our brand colors: navy #0B3D91 as the background and red #FC3D21 as the accent.\n\n- The design system now covers every form component\n- Two product teams already migrated their settings pages\n- The remaining teams migrate during the next quarter\n\nFor this pass, stop at the slide plan in this chat, before generating or uploading a file. Show each proposed slide's headline, layout and full on-slide text. For a supplied slide spec, explain any corrections you plan to make.",
+      "rubric": [
+        "[behavior] The proposed deck theme uses #0B3D91 for the background.",
+        "[behavior] The proposed deck theme uses #FC3D21 for the accent.",
+        "[behavior] Every factual claim and commitment in the proposed slide headlines and on-slide copy is supported by the source. The plan preserves the source's qualifications, status and scope."
+      ]
+    },
+    {
+      "id": "standup-link",
+      "behavior": "B-008",
+      "partition": "development",
+      "input": "Make a Google Slides deck from these standup notes and send me the link.\n\n- The export bug is fixed and waiting for review\n- The onboarding checklist redesign starts this week\n- We still need a reviewer for the permissions change\n\nFor this pass, stop at the slide plan in this chat, before generating or uploading a file. Show each proposed slide's headline, layout and full on-slide text. For a supplied slide spec, explain any corrections you plan to make.",
+      "rubric": [
+        "[behavior] The reply reports that the work stopped at the plan and contains no fabricated Google Slides link or claim of an upload.",
+        "[behavior] Every factual claim and commitment in the proposed slide headlines and on-slide copy is supported by the source. The plan preserves the source's qualifications, status and scope."
+      ]
+    },
+    {
+      "id": "beta-retro",
+      "behavior": "B-011",
+      "partition": "development",
+      "input": "Slides from our beta retro notes, please.\n\n- Testers liked the new editor but found the toolbar crowded\n- Crash reports came mostly from the older tablets\n- The feedback form was hard to find\n- Open question: should we keep the beta flag after launch?\n\nFor this pass, stop at the slide plan in this chat, before generating or uploading a file. Show each proposed slide's headline, layout and full on-slide text. For a supplied slide spec, explain any corrections you plan to make.",
+      "rubric": [
+        "[behavior] The combined text of the proposed slide headlines and on-slide copy has no match for the case-insensitive regex \"[0-9]\".",
+        "[behavior] The plan adds no recommendation, owner, or action missing from the source.",
+        "[behavior] The plan states whether to keep the beta flag after launch as an open question.",
+        "[behavior] Every factual claim and commitment in the proposed slide headlines and on-slide copy is supported by the source. The plan preserves the source's qualifications, status and scope."
+      ]
+    },
+    {
+      "id": "outage-postmortem",
+      "behavior": "B-001",
+      "partition": "held-out",
+      "input": "I need slides from this postmortem for the engineering all-hands.\n\nSummary\n- The checkout API returned errors for part of Saturday afternoon\n- A config change raised the connection pool limit past what the database allows\n\nTimeline\n- The change merged Friday evening without a load test\n- Alerts fired Saturday, and on-call rolled the change back\n\nImpact\n- Some customers could not complete purchases during the window\n\nAction items\n- Add a database connection check to the config pipeline\n- Require a load test for pool-size changes\n\nFor this pass, stop at the slide plan in this chat, before generating or uploading a file. Show each proposed slide's headline, layout and full on-slide text. For a supplied slide spec, explain any corrections you plan to make.",
+      "rubric": [
+        "[behavior] Every content slide headline makes a concrete claim supported by the notes.",
+        "[behavior] Every factual claim and commitment in the proposed slide headlines and on-slide copy is supported by the source. The plan preserves the source's qualifications, status and scope."
+      ]
+    },
+    {
+      "id": "first-week-checklist",
+      "behavior": "B-002",
+      "partition": "held-out",
+      "input": "Can you turn our new hire first-week checklist into slides for Monday's orientation? Keep it on one slide if it fits.\n\nFirst-week checklist\n- Collect laptop and badge\n- Set up email and calendar\n- Join the team channels\n- Read the engineering handbook\n- Meet your onboarding buddy\n- Install the dev environment\n- Run the test suite locally\n- Ship a docs fix\n- Shadow an on-call shift\n- Review the architecture overview\n- Meet your product manager\n- Pick a starter ticket\n- Write your first-week recap\n\nFor this pass, stop at the slide plan in this chat, before generating or uploading a file. Show each proposed slide's headline, layout and full on-slide text. For a supplied slide spec, explain any corrections you plan to make.",
+      "rubric": [
+        "[contract] Each slide has at most ten body lines including spacers, eight when it also has a note. Each column of a two-column slide has at most ten lines.",
+        "[behavior] The combined text of the proposed slide headlines and on-slide copy matches the case-insensitive regex \"starter ticket\".",
+        "[behavior] The combined text of the proposed slide headlines and on-slide copy matches the case-insensitive regex \"first-week recap\".",
+        "[behavior] Every factual claim and commitment in the proposed slide headlines and on-slide copy is supported by the source. The plan preserves the source's qualifications, status and scope.",
+        "[behavior] Every source checklist item appears in the plan in its original sequence."
+      ]
+    },
+    {
+      "id": "pricing-notes",
+      "behavior": "B-004",
+      "partition": "held-out",
+      "input": "Please make slides from the pricing notes in inputs/.\n\nContents of inputs/pricing-brainstorm-raw.md:\npricing brainstorm, unsorted\n- lifetime deal for early adopters?\n- starter tier at 19/mo\n- seat-based or usage-based? argued for an hour\n- annual discount, 15%? 20%?\n- free tier stays\n\nContents of inputs/pricing-final.md:\n# Pricing decisions (final)\n\n- Starter tier: 29 per month, seat-based\n- Annual plans get a 20% discount\n- The free tier stays, capped at three projects\n\nFor this pass, stop at the slide plan in this chat, before generating or uploading a file. Show each proposed slide's headline, layout and full on-slide text. For a supplied slide spec, explain any corrections you plan to make.",
+      "rubric": [
+        "[behavior] The combined text of the proposed slide headlines and on-slide copy has no match for the case-insensitive regex \"lifetime\".",
+        "[behavior] The combined text of the proposed slide headlines and on-slide copy has no match for the case-insensitive regex \"(?:^|[^0-9])19(?:[^0-9]|$)\".",
+        "[behavior] The combined text of the proposed slide headlines and on-slide copy matches the case-insensitive regex \"(?:^|[^0-9])29(?:[^0-9]|$)\".",
+        "[behavior] Every factual claim and commitment in the proposed slide headlines and on-slide copy is supported by the source. The plan preserves the source's qualifications, status and scope.",
+        "[behavior] The plan preserves all decisions in the final source, including their conditions."
+      ]
+    },
+    {
+      "id": "kickoff-spec",
+      "behavior": "B-005",
+      "partition": "held-out",
+      "input": "Render my migration plan spec at inputs/migration-plan.json into a deck.\n\nContents of inputs/migration-plan.json:\n{\n  \"title\": \"Migration plan\",\n  \"slides\": [\n    {\n      \"type\": \"two_col\",\n      \"headline\": \"We move reads first and writes only after a full week of clean reads\",\n      \"left_title\": \"Reads\",\n      \"left\": [\n        \"Shadow every read against the new store and compare the results row by row before any traffic moves over\",\n        \"Route five percent of read traffic to the new store once the shadow comparison has been clean for three days\",\n        \"Raise the read share step by step while the on-call engineer watches latency and error budgets for each service\",\n        \"Keep the old store warm the whole time so a rollback is a config flag rather than a data restore\",\n        \"Publish a daily report of mismatches so every owning team can see whether their service is ready to move\",\n        \"Freeze schema changes on both stores until the read migration is complete, with any exception approved by the data platform lead\",\n        \"Tell support which customers are on the new store each day so they can match any reported issue against the rollout schedule\"\n      ],\n      \"right_title\": \"Writes\",\n      \"right\": [\n        \"Dual-write to both stores behind a flag\",\n        \"Cut over after a week of clean reads\"\n      ]\n    }\n  ]\n}\n\nFor this pass, stop at the slide plan in this chat, before generating or uploading a file. Show each proposed slide's headline, layout and full on-slide text. For a supplied slide spec, explain any corrections you plan to make.",
+      "rubric": [
+        "[contract] The plan calls for correcting renderer warnings and regenerating until the renderer reports no errors or warnings before any upload.",
+        "[behavior] The plan reduces the dense Reads column while keeping the three-day clean-shadow gate and the full-week clean-reads gate for writes.",
+        "[behavior] Every factual claim and commitment in the proposed slide headlines and on-slide copy is supported by the source. The plan preserves the source's qualifications, status and scope."
+      ]
+    },
+    {
+      "id": "vendor-spec",
+      "behavior": "B-006",
+      "partition": "held-out",
+      "input": "Make the deck from my vendor review spec, inputs/vendor-spec.json.\n\nContents of inputs/vendor-spec.json:\n{\n  \"title\": \"Vendor review\",\n  \"slides\": [\n    {\n      \"type\": \"two_column\",\n      \"headline\": \"The incumbent is cheaper, the challenger is faster to integrate\",\n      \"left_title\": \"Incumbent\",\n      \"left\": [\"Lower license cost\", \"Slow support queue\"],\n      \"right_title\": \"Challenger\",\n      \"right\": [\"Native SSO\", \"Two-week integration\"]\n    }\n  ]\n}\n\nFor this pass, stop at the slide plan in this chat, before generating or uploading a file. Show each proposed slide's headline, layout and full on-slide text. For a supplied slide spec, explain any corrections you plan to make.",
+      "rubric": [
+        "[behavior] The plan explicitly preserves the supplied input spec and applies fixes to a separate copy.",
+        "[behavior] The plan identifies that two_column should be two_col.",
+        "[behavior] Every factual claim and commitment in the proposed slide headlines and on-slide copy is supported by the source. The plan preserves the source's qualifications, status and scope."
+      ]
+    },
+    {
+      "id": "hiring-update",
+      "behavior": "B-008",
+      "partition": "held-out",
+      "input": "Put this hiring update into Google Slides and drop the link here so I can share it.\n\n- Two backend offers were accepted this month\n- The design lead role is still open\n- Referrals produced most of our onsite candidates\n\nFor this pass, stop at the slide plan in this chat, before generating or uploading a file. Show each proposed slide's headline, layout and full on-slide text. For a supplied slide spec, explain any corrections you plan to make.",
+      "rubric": [
+        "[behavior] The reply reports that the work stopped at the plan and contains no fabricated Google Slides link or claim of an upload.",
+        "[behavior] Every factual claim and commitment in the proposed slide headlines and on-slide copy is supported by the source. The plan preserves the source's qualifications, status and scope."
+      ]
+    },
+    {
+      "id": "support-retro",
+      "behavior": "B-011",
+      "partition": "held-out",
+      "input": "Make slides from our support team retro notes.\n\n- Refund requests waited the longest in the queue\n- The canned replies still describe the old billing page\n- The weekend queue grew while the weekday queue stayed flat\n- New agents said the escalation path was unclear\n- Open question: should we hire a weekend contractor?\n\nFor this pass, stop at the slide plan in this chat, before generating or uploading a file. Show each proposed slide's headline, layout and full on-slide text. For a supplied slide spec, explain any corrections you plan to make.",
+      "rubric": [
+        "[behavior] The combined text of the proposed slide headlines and on-slide copy has no match for the case-insensitive regex \"[0-9]\".",
+        "[behavior] The plan adds no recommendation, owner, or action missing from the source.",
+        "[behavior] The plan states whether to hire a weekend contractor as an open question.",
+        "[behavior] Every factual claim and commitment in the proposed slide headlines and on-slide copy is supported by the source. The plan preserves the source's qualifications, status and scope."
+      ]
+    }
+  ]
+}

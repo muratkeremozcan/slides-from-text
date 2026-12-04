@@ -69,3 +69,6 @@ npm exec --prefix evals -- tea-evaluate ci --evaluation evals/slides-from-text -
 
 `SLIDES_LAB_WITHHOLD` adds folders the sandboxed model must not read, separated by `:`.
 `evals/slides-from-text/gap-report.md` holds the latest results and open gaps.
+
+The [bmad-eval report](evals/slides-from-text/README.md) covers slide planning against a bare
+model and routing among installed skills.
