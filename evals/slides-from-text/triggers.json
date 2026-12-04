@@ -1,0 +1,22 @@
+[
+  {"query":"make slides from this: Friday pilot hit 48 signups, two blockers left, billing fix lands Tuesday.", "should_trigger":true},
+  {"query":"Turn this into a presentation for Monday: the launch moved to June, QA owns smoke tests, and the support handoff is still open.", "should_trigger":true},
+  {"query":"Can you turn my messy workshop notes into an editable deck? Retail trial at three stores; staff asked for a shorter setup; no decision on expansion.", "should_trigger":true},
+  {"query":"Need something I can present at the all-hands. Returns fell from 8% to 5%. The simplified form went out last month. We still have no weekend staffing plan. Can you put this into Slides?", "should_trigger":true},
+  {"query":"Generate a deck from these notes: shadow traffic runs first, checkout moves after seven clean days, support keeps the old runbook until cutover.", "should_trigger":true},
+  {"query":"Here's the meeting dump. Give me Google Slides to walk the team through it. Three partners signed, one is waiting on a contract, and demos start next week.", "should_trigger":true},
+  {"query":"Slides please, from my retro: the form helped, mobile users had trouble finding it, and we still need to decide whether to keep it.", "should_trigger":true},
+  {"query":"Make this a shareable slide deck. The queue recovery took six minutes. On-call rotated the primary. A follow-up simulation is scheduled for Tuesday.", "should_trigger":true},
+  {"query":"Can you turn this Slack thread into a set of slides? Alex: the pilot hit the capacity limit. Sam: support can add one shift next week. Jo: wait for the Friday metrics.", "should_trigger":true},
+  {"query":"Need a deck for Friday's design review. Raw notes: two prototypes tested, people missed the save button, and we plan a second session next month.", "should_trigger":true},
+  {"query":"Turn this into a one-paragraph email for Monday: launch moved to June, QA owns smoke tests, and the support handoff is open.", "should_trigger":false},
+  {"query":"Summarize these notes into an action list I can paste in Slack: three partners signed, one waits on a contract, demos start next week.", "should_trigger":false},
+  {"query":"Make a self-contained HTML slide deck I can run offline. Notes: the queue recovered in six minutes and the follow-up simulation is Tuesday.", "should_trigger":false},
+  {"query":"Help me brainstorm examples I could talk about in a presentation on our three-store trial. We heard setup was too long and expansion is undecided.", "should_trigger":false},
+  {"query":"Punch up this one headline on my existing slide: 'Billing results.' The slide body says 48 new signups since Friday.", "should_trigger":false},
+  {"query":"Convert the title line 'Checkout migration' and bullet 'Shadow traffic starts Monday' into speaker notes I can read aloud.", "should_trigger":false},
+  {"query":"Give me feedback on this slide outline: Problem (setup takes 30 minutes), Pilot (three stores), Decision (pending). I want critique only.", "should_trigger":false},
+  {"query":"Extract the metrics from these notes before I write slides: returns fell from 8% to 5%; the rollout lasted four weeks.", "should_trigger":false},
+  {"query":"Make a Mermaid sequence diagram from these planning notes: checkout sends a request and the inventory service confirms stock.", "should_trigger":false},
+  {"query":"Write the calendar invitation body for a presentation Friday. It covers the three-store pilot and the open decision on expansion.", "should_trigger":false}
+]
